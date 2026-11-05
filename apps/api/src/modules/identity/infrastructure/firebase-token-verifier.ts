@@ -8,11 +8,10 @@ import { Email } from '../domain/email.js';
 import { InvalidTokenError } from '../domain/errors.js';
 import { Role } from '../domain/role.js';
 import { FIREBASE_AUTH } from './firebase-admin.provider.js';
+import { withFirebaseDeadline } from './firebase-deadline.js';
+import { ROLE_CLAIM } from './firebase-role-claim.js';
 
 import { UpstreamUnavailableError } from '../../../shared/upstream-unavailable-error.js';
-
-const KEY_FETCH_TIMEOUT_MS = 10_000;
-const ROLE_CLAIM = 'role';
 
 // firebase-admin reports a failed signing-key fetch as auth/argument-error, the code a bad token
 // also gets; only the message tells them apart. A network failure carries the HTTP client's
@@ -54,18 +53,12 @@ export class FirebaseTokenVerifier implements TokenVerifier {
     return toVerifiedIdentity(await this.verifyWithinTimeout(token));
   }
 
-  // The SDK sets no deadline on the key fetch, so a dropped route would hang the request.
+  // The key fetch runs under the shared deadline, so a dropped route cannot hang the request.
   private async verifyWithinTimeout(token: string): Promise<DecodedIdToken> {
-    let timer: NodeJS.Timeout | undefined;
-    const deadline = new Promise<never>((_resolve, reject) => {
-      timer = setTimeout(() => reject(new UpstreamUnavailableError()), KEY_FETCH_TIMEOUT_MS);
-    });
     try {
-      return await Promise.race([this.auth.verifyIdToken(token), deadline]);
+      return await withFirebaseDeadline(this.auth.verifyIdToken(token));
     } catch (error) {
       throw translateVerifyError(error);
-    } finally {
-      clearTimeout(timer);
     }
   }
 }
