@@ -34,4 +34,9 @@ export class EnvironmentVariables {
   @Min(MIN_PORT)
   @Max(MAX_PORT)
   PORT?: number;
+
+  // The name the role commands write to the audit log; the OS user name when unset.
+  @IsOptional()
+  @IsString()
+  OPERATOR?: string;
 }
