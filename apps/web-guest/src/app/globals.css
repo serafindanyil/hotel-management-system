@@ -1,1 +1,67 @@
 @import 'tailwindcss';
+
+@theme {
+  --color-*: initial;
+  --color-primary-100: #d99981;
+  --color-primary-200: #c97b5d;
+  --color-primary-300: #b85c38;
+  --color-primary-400: #934a2d;
+  --color-primary-500: #6e3821;
+  --color-secondary-100: #f0e2d0;
+  --color-secondary-200: #e8d1b4;
+  --color-secondary-300: #e0c097;
+  --color-secondary-400: #b79161;
+  --color-secondary-500: #8d612a;
+  --color-neutral-100: #e8dfda;
+  --color-neutral-200: #a58d8d;
+  --color-neutral-300: #6f5d5d;
+  --color-neutral-400: #392d2d;
+  --color-neutral-500: #171212;
+  --color-surface-100: #ffffff;
+  --color-surface-200: #faf5ee;
+  --color-dark-100: #36241b;
+  --color-error-100: #f6e3e5;
+  --color-error-500: #9b2335;
+
+  --radius-*: initial;
+  --radius-none: 0;
+  --radius-sm: 0.125rem;
+  --radius-full: 9999px;
+
+  --text-*: initial;
+  --text-headline-md: 1.75rem;
+  --text-headline-md--line-height: 1.25;
+  --text-headline-md--font-weight: 300;
+  --text-headline-sm: 1.375rem;
+  --text-headline-sm--line-height: 1.3;
+  --text-headline-sm--font-weight: 400;
+  --text-title-md: 1.125rem;
+  --text-title-md--line-height: 1.4;
+  --text-title-md--font-weight: 400;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.7;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.65;
+  --text-body-md--font-weight: 400;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.6;
+  --text-body-sm--font-weight: 400;
+  --text-label-md: 0.9375rem;
+  --text-label-md--line-height: 1.2;
+  --text-label-md--font-weight: 500;
+  --text-label-sm: 0.8125rem;
+  --text-label-sm--line-height: 1.3;
+  --text-label-sm--font-weight: 400;
+
+  --spacing-touch-target: 2.75rem;
+  --container-card: 27.5rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-jost), sans-serif;
+}
+
+body {
+  @apply bg-surface-200 font-sans text-body-md text-neutral-400;
+}

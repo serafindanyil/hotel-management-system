@@ -1,0 +1,54 @@
+'use client';
+
+import type { TextFieldProps } from '../types/text-field-props';
+
+import { useId } from 'react';
+
+import { cn } from '@/shared/lib';
+
+const INPUT_CLASS =
+  'h-touch-target w-full rounded-sm border border-neutral-100 bg-surface-100 px-3 text-body-md text-neutral-400 focus-visible:border-primary-300 focus-visible:outline-none disabled:bg-neutral-100 disabled:text-neutral-300 aria-invalid:border-error-500';
+
+const buildDescribedBy = (ids: (string | false)[]): string | undefined =>
+  ids.filter(Boolean).join(' ') || undefined;
+
+export const TextField = ({
+  label,
+  error,
+  description,
+  endSlot,
+  className,
+  ...props
+}: TextFieldProps) => {
+  const id = useId();
+  const descriptionId = `${id}-description`;
+  const errorId = `${id}-error`;
+
+  return (
+    <div className={cn('flex flex-col gap-1', className)}>
+      <label htmlFor={id} className="text-label-sm text-neutral-400">
+        {label}
+      </label>
+      <div className="relative">
+        <input
+          id={id}
+          aria-invalid={Boolean(error)}
+          aria-describedby={buildDescribedBy([Boolean(description) && descriptionId, Boolean(error) && errorId])}
+          className={cn(INPUT_CLASS, Boolean(endSlot) && 'pr-24')}
+          {...props}
+        />
+        {endSlot && <div className="absolute inset-y-0 right-0 flex items-center">{endSlot}</div>}
+      </div>
+      {description && (
+        <p id={descriptionId} className="text-body-sm text-neutral-300">
+          {description}
+        </p>
+      )}
+      {error && (
+        <p id={errorId} className="text-body-sm text-error-500">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+};
