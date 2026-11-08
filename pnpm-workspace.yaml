@@ -4,6 +4,10 @@ packages:
 # Refuse installs on a Node version outside the root package's `engines`.
 engineStrict: true
 
+# Refuse to run a script while package.json and the lockfile disagree, instead of
+# installing first and rewriting the lockfile; run `pnpm install` to bring them in step.
+verifyDepsBeforeRun: error
+
 # Versions shared by the apps; a package references one as "catalog:".
 catalog:
   '@tanstack/react-query': ^5.108.4
