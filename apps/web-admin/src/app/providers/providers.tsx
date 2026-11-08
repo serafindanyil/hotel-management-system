@@ -1,0 +1,22 @@
+'use client';
+
+import type { ReactNode } from 'react';
+
+import { QueryClientProvider } from '@tanstack/react-query';
+import { useState } from 'react';
+
+import { createQueryClient } from '@/shared/api';
+
+import { AuthProvider } from './auth-provider';
+
+type ProvidersProps = { children: ReactNode };
+
+export const Providers = ({ children }: ProvidersProps) => {
+  const [queryClient] = useState(createQueryClient);
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>{children}</AuthProvider>
+    </QueryClientProvider>
+  );
+};
