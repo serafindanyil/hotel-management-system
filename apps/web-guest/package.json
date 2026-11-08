@@ -9,11 +9,16 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "@tanstack/react-form": "^1.33.6",
     "@tanstack/react-query": "catalog:",
+    "clsx": "^2.1.1",
+    "firebase": "^13.4.0",
     "next": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "zod": "catalog:"
+    "tailwind-merge": "^3.7.1",
+    "zod": "catalog:",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
