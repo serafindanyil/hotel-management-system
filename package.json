@@ -10,6 +10,8 @@
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "lint": "turbo run lint",
+    "check": "pnpm install --frozen-lockfile && turbo run typecheck lint && pnpm check:drift",
+    "check:drift": "node scripts/check-openapi-drift.mjs",
     "api:sync": "turbo run openapi:export --filter=api && for app in web-guest web-admin; do openapi-zod-client apps/api/openapi.json -t apps/api/openapi/client.hbs -p .prettierrc.json --export-schemas --additional-props-default-value false -o apps/$app/src/shared/types/generated-api.ts || exit 1; done"
   },
   "devDependencies": {
