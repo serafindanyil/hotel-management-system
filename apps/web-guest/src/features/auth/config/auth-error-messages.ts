@@ -1,0 +1,31 @@
+import type { AuthErrorKind, AuthErrorMessage } from '../types/auth-error';
+
+import { ROUTES } from '@/shared/config';
+
+export const AUTH_ERROR_MESSAGES: Record<AuthErrorKind, AuthErrorMessage> = {
+  wrongCredentials: { message: 'The email or password is incorrect.' },
+  emailInUse: {
+    message: 'An account with this email already exists.',
+    link: { label: 'Sign in', href: ROUTES.signIn },
+  },
+  emailTaken: {
+    message:
+      'This email is already used by another account. Sign in with the method you used before.',
+  },
+  tooManyAttempts: {
+    message: 'Too many attempts. Try again in a few minutes or reset your password.',
+    link: { label: 'Reset password', href: ROUTES.forgotPassword },
+  },
+  weakPassword: { message: 'Use at least 8 characters.' },
+  unavailable: { message: 'Sign-in is unavailable right now. Please try again shortly.' },
+};
+
+export const FIREBASE_ERROR_KINDS: Partial<Record<string, AuthErrorKind>> = {
+  'auth/invalid-credential': 'wrongCredentials',
+  'auth/invalid-email': 'wrongCredentials',
+  'auth/user-not-found': 'wrongCredentials',
+  'auth/wrong-password': 'wrongCredentials',
+  'auth/email-already-in-use': 'emailInUse',
+  'auth/too-many-requests': 'tooManyAttempts',
+  'auth/weak-password': 'weakPassword',
+};
