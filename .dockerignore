@@ -1,0 +1,17 @@
+**/node_modules
+**/.next
+**/.turbo
+**/dist
+**/*.tsbuildinfo
+**/next-env.d.ts
+apps/api/src/generated
+apps/api/openapi.json
+apps/api/.manual-*
+.env
+.env.*
+!.env.example
+.git
+.claude
+.agents
+specification
+temp.md
