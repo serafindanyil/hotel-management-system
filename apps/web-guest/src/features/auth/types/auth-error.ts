@@ -4,6 +4,10 @@ export type AuthErrorKind =
   | 'emailTaken'
   | 'tooManyAttempts'
   | 'weakPassword'
-  | 'unavailable';
+  | 'unavailable'
+  | 'tooManyRequests'
+  | 'sendFailed'
+  | 'resetUnavailable'
+  | 'expiredLink';
 
 export type AuthErrorMessage = { message: string; link?: { label: string; href: string } };

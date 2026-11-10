@@ -18,6 +18,15 @@ export const AUTH_ERROR_MESSAGES: Record<AuthErrorKind, AuthErrorMessage> = {
   },
   weakPassword: { message: 'Use at least 8 characters.' },
   unavailable: { message: 'Sign-in is unavailable right now. Please try again shortly.' },
+  tooManyRequests: { message: 'Too many requests. Please try again later.' },
+  sendFailed: { message: 'We could not send the email. Please try again.' },
+  resetUnavailable: {
+    message: 'Password reset is unavailable right now. Please try again shortly.',
+  },
+  expiredLink: {
+    message: 'This reset link has expired. Request a new one.',
+    link: { label: 'Request a new link', href: ROUTES.forgotPassword },
+  },
 };
 
 export const FIREBASE_ERROR_KINDS: Partial<Record<string, AuthErrorKind>> = {

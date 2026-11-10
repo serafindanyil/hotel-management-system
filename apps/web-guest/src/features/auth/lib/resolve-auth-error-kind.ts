@@ -4,9 +4,18 @@ import { FirebaseError } from 'firebase/app';
 
 import { FIREBASE_ERROR_KINDS } from '../config/auth-error-messages';
 
+type ErrorKindMap = Partial<Record<string, AuthErrorKind>>;
+
 const AUTH_ERROR_KIND_FALLBACK: AuthErrorKind = 'unavailable';
 
-export const resolveAuthErrorKind = (error: unknown): AuthErrorKind => {
-  if (!(error instanceof FirebaseError)) return AUTH_ERROR_KIND_FALLBACK;
-  return FIREBASE_ERROR_KINDS[error.code] ?? AUTH_ERROR_KIND_FALLBACK;
+export const resolveErrorKind = (
+  error: unknown,
+  kinds: ErrorKindMap,
+  fallback: AuthErrorKind,
+): AuthErrorKind => {
+  if (!(error instanceof FirebaseError)) return fallback;
+  return kinds[error.code] ?? fallback;
 };
+
+export const resolveAuthErrorKind = (error: unknown): AuthErrorKind =>
+  resolveErrorKind(error, FIREBASE_ERROR_KINDS, AUTH_ERROR_KIND_FALLBACK);

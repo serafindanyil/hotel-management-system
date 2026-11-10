@@ -19,3 +19,13 @@ export type AccountGuardProps = { children: ReactNode };
 export type SyncFailedPanelProps = { onRetry: () => void };
 
 export type AuthLinkPromptProps = { prompt: string; label: string; href: string };
+
+export type PasswordResetRequestFormProps = { initialEmail: string };
+
+export type NewPasswordFormProps = { oobCode: string | null };
+
+export type ResultPanelIcon = 'mail' | 'check';
+
+export type ResultPanelProps = { icon: ResultPanelIcon; title: string; children: ReactNode };
+
+export type ResultPanelIconProps = { icon: ResultPanelIcon };
