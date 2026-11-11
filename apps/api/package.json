@@ -9,6 +9,7 @@
     "dev": "prisma generate && dotenv -e ../../.env -- nest start --watch",
     "grant-manager": "prisma generate && tsc -p tsconfig.build.json && dotenv -e ../../.env -- node dist/cli/grant-manager.js",
     "revoke-manager": "prisma generate && tsc -p tsconfig.build.json && dotenv -e ../../.env -- node dist/cli/revoke-manager.js",
+    "migrate:dev": "dotenv -e ../../.env -- prisma migrate dev",
     "prisma:generate": "prisma generate",
     "typecheck": "tsc --noEmit",
     "lint": "eslint ."
