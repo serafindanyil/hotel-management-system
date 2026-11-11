@@ -1,5 +1,7 @@
 import type { z } from 'zod';
 
+import { PUBLIC_ENV } from '@/shared/config';
+
 import { buildApiError, buildUnexpectedResponseError } from './api-error';
 import { getIdToken } from './id-token';
 import { NetworkError } from './network-error';
@@ -33,7 +35,7 @@ export type EndpointArgs<TEndpoint extends Endpoint> = [
   options?: RequestOptions,
 ];
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = PUBLIC_ENV.apiUrl;
 const NO_CONTENT_STATUS = 204;
 const JSON_CONTENT_TYPE = 'application/json';
 const BODY_KEY = 'body';
@@ -44,10 +46,7 @@ const TRAILING_SLASH_PATTERN = /\/+$/;
 const isRecord = (value: unknown): value is InputValues =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
-const resolveBaseUrl = (): string => {
-  if (!API_URL) throw new Error('NEXT_PUBLIC_API_URL is not set');
-  return API_URL.replace(TRAILING_SLASH_PATTERN, '');
-};
+const resolveBaseUrl = (): string => API_URL.replace(TRAILING_SLASH_PATTERN, '');
 
 const buildPath = (path: string, values: InputValues): string =>
   path.replace(PATH_PARAM_PATTERN, (_match, name: string) =>
