@@ -64,7 +64,11 @@ const applySyncOutcome = async (outcome: SyncOutcome): Promise<void> => {
   if (outcome.kind === 'synced') return sessionActions.setSignedIn(outcome.user);
   if (outcome.kind === 'failed') return sessionActions.setSyncFailed();
   if (outcome.kind === 'conflict') sessionActions.showNotice('emailTaken');
-  await signOut(firebaseAuth);
+  try {
+    await signOut(firebaseAuth);
+  } catch {
+    sessionActions.setSyncFailed();
+  }
 };
 
 const syncSignedInUser = async (queryClient: QueryClient, user: User): Promise<void> => {
