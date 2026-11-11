@@ -3,7 +3,6 @@ import type { EnvironmentVariables } from '../config/environment-variables.js';
 import type { RoleCommandInput, RoleCommandResult } from '../modules/identity/index.js';
 
 import { userInfo } from 'node:os';
-
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 
