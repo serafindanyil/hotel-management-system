@@ -5,6 +5,7 @@ import type { ManagerGuardProps } from '../types/auth-ui-props';
 
 import { Loader2Icon } from 'lucide-react';
 
+import { SESSION_COPY } from '../config/auth-copy';
 import { useManagerGuard } from '../model/use-manager-guard';
 import { SyncFailedPanel } from './sync-failed-panel';
 
@@ -18,5 +19,10 @@ export const ManagerGuard = ({ children }: ManagerGuardProps) => {
   if (state.status === 'syncFailed') {
     return renderGuardFrame(<SyncFailedPanel onRetry={actions.retry} />);
   }
-  return renderGuardFrame(<Loader2Icon aria-hidden className="size-6 animate-spin text-muted-foreground" />);
+  return renderGuardFrame(
+    <div role="status">
+      <Loader2Icon aria-hidden className="size-6 animate-spin text-muted-foreground" />
+      <span className="sr-only">{SESSION_COPY.loading}</span>
+    </div>,
+  );
 };

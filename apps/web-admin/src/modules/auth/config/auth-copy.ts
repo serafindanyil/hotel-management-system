@@ -14,6 +14,7 @@ export const SIGN_IN_VALIDATION_MESSAGES = {
 export const SESSION_COPY = {
   signOut: 'Sign out',
   retry: 'Try again',
+  loading: 'Loading your account…',
   syncFailedTitle: 'Your account could not be loaded',
   syncFailed: 'The management service did not answer. Try again, or sign out.',
 } as const;
