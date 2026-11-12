@@ -79,7 +79,11 @@ const applySyncOutcome = async (outcome: SyncOutcome): Promise<void> => {
   if (outcome.kind === 'failed') return sessionActions.setSyncFailed();
   const notice = FAILURE_NOTICES[outcome.kind];
   if (notice) sessionActions.showNotice(notice);
-  await signOut(firebaseAuth);
+  try {
+    await signOut(firebaseAuth);
+  } catch {
+    sessionActions.setSyncFailed();
+  }
 };
 
 const syncSignedInUser = async (queryClient: QueryClient, user: User): Promise<void> => {
