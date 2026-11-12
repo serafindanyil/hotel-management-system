@@ -15,7 +15,7 @@ export const PasswordField = ({ showLabel, hideLabel, ...props }: PasswordFieldP
     <TextField
       type={isVisible ? 'text' : 'password'}
       endSlot={
-        <Button variant="secondary" aria-pressed={isVisible} onClick={handleToggle}>
+        <Button variant="secondary" onClick={handleToggle}>
           {isVisible ? hideLabel : showLabel}
         </Button>
       }

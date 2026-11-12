@@ -1,8 +1,7 @@
 import { z } from 'zod';
 
 import { AUTH_VALIDATION_MESSAGES } from '../config/auth-copy';
-
-export const MIN_NEW_PASSWORD_LENGTH = 8;
+import { MIN_NEW_PASSWORD_LENGTH } from '../config/password-rules';
 
 export const EMAIL_SCHEMA = z
   .string()

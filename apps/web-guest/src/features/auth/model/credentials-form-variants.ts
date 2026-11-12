@@ -6,7 +6,7 @@ import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'fire
 
 import { firebaseAuth } from '@/shared/firebase';
 
-import { AUTH_FIELD_COPY } from '../config/auth-copy';
+import { AUTH_FIELD_COPY, CREDENTIALS_FORM_COPY } from '../config/auth-copy';
 import { SIGN_IN_SCHEMA, SIGN_UP_SCHEMA } from '../lib/credentials-schema';
 
 type CredentialsFormSettings = {
@@ -23,16 +23,16 @@ export const CREDENTIALS_FORM_VARIANTS: Record<CredentialsFormVariant, Credentia
     schema: SIGN_IN_SCHEMA,
     submitCredentials: ({ email, password }) =>
       signInWithEmailAndPassword(firebaseAuth, email, password),
-    submitLabel: 'Sign in',
-    submittingLabel: 'Signing in…',
+    submitLabel: CREDENTIALS_FORM_COPY.signIn.submit,
+    submittingLabel: CREDENTIALS_FORM_COPY.signIn.submitting,
     passwordAutoComplete: 'current-password',
   },
   signUp: {
     schema: SIGN_UP_SCHEMA,
     submitCredentials: ({ email, password }) =>
       createUserWithEmailAndPassword(firebaseAuth, email, password),
-    submitLabel: 'Create account',
-    submittingLabel: 'Creating account…',
+    submitLabel: CREDENTIALS_FORM_COPY.signUp.submit,
+    submittingLabel: CREDENTIALS_FORM_COPY.signUp.submitting,
     passwordAutoComplete: 'new-password',
     passwordDescription: AUTH_FIELD_COPY.newPasswordHelp,
   },

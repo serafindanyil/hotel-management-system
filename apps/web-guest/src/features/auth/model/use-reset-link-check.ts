@@ -21,8 +21,14 @@ const resolveLinkStatus = (error: unknown): ResetLinkStatus => {
   return kind === 'expiredLink' ? 'expired' : 'unavailable';
 };
 
-export const useResetLinkCheck = (oobCode: string | null): ResetLinkStatus => {
+export const useResetLinkCheck = (oobCode: string | null) => {
   const [checkedStatus, setCheckedStatus] = useState<ResetLinkStatus>('checking');
+  const [attempt, setAttempt] = useState(0);
+
+  const retry = (): void => {
+    setCheckedStatus('checking');
+    setAttempt((count) => count + 1);
+  };
 
   useEffect(() => {
     if (!oobCode) return;
@@ -37,7 +43,7 @@ export const useResetLinkCheck = (oobCode: string | null): ResetLinkStatus => {
     return () => {
       isCurrent = false;
     };
-  }, [oobCode]);
+  }, [oobCode, attempt]);
 
-  return oobCode ? checkedStatus : 'expired';
+  return { status: oobCode ? checkedStatus : 'expired', retry };
 };

@@ -3,7 +3,7 @@
 import type { FormEvent } from 'react';
 import type { NewPasswordFormProps } from '../types/auth-ui-props';
 
-import { HOTEL_NAME, ROUTES } from '@/shared/config';
+import { ROUTES } from '@/shared/config';
 import { Button, LinkButton, PasswordField } from '@/shared/ui';
 
 import { AUTH_FIELD_COPY, NEW_PASSWORD_COPY } from '../config/auth-copy';
@@ -14,10 +14,8 @@ import { BackToSignInLink } from './back-to-sign-in-link';
 import { NewPasswordSkeleton } from './new-password-skeleton';
 import { ResultPanel } from './result-panel';
 
-const NEW_PASSWORD_DESCRIPTION = `Choose a new password of at least 8 characters for your ${HOTEL_NAME} account.`;
-
 export const NewPasswordForm = ({ oobCode }: NewPasswordFormProps) => {
-  const { form, state } = useNewPasswordForm({ oobCode });
+  const { form, state, actions } = useNewPasswordForm({ oobCode });
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
@@ -39,8 +37,13 @@ export const NewPasswordForm = ({ oobCode }: NewPasswordFormProps) => {
 
   return (
     <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <p className="text-body-md text-neutral-300">{NEW_PASSWORD_DESCRIPTION}</p>
+      <p className="text-body-md text-neutral-300">{NEW_PASSWORD_COPY.description}</p>
       <AuthErrorBanner kind={state.bannerKind} />
+      {state.linkStatus === 'unavailable' && (
+        <Button variant="secondary" onClick={actions.retryCheck} className="self-start">
+          {NEW_PASSWORD_COPY.retryCheck}
+        </Button>
+      )}
       <form.Field name="password">
         {(field) => (
           <PasswordField

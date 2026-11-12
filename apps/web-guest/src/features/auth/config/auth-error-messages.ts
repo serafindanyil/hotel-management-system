@@ -2,6 +2,8 @@ import type { AuthErrorKind, AuthErrorMessage } from '../types/auth-error';
 
 import { ROUTES } from '@/shared/config';
 
+import { MIN_NEW_PASSWORD_LENGTH } from './password-rules';
+
 export const AUTH_ERROR_MESSAGES: Record<AuthErrorKind, AuthErrorMessage> = {
   wrongCredentials: { message: 'The email or password is incorrect.' },
   emailInUse: {
@@ -16,7 +18,7 @@ export const AUTH_ERROR_MESSAGES: Record<AuthErrorKind, AuthErrorMessage> = {
     message: 'Too many attempts. Try again in a few minutes or reset your password.',
     link: { label: 'Reset password', href: ROUTES.forgotPassword },
   },
-  weakPassword: { message: 'Use at least 8 characters.' },
+  weakPassword: { message: `Use at least ${MIN_NEW_PASSWORD_LENGTH} characters.` },
   unavailable: { message: 'Sign-in is unavailable right now. Please try again shortly.' },
   tooManyRequests: { message: 'Too many requests. Please try again later.' },
   sendFailed: { message: 'We could not send the email. Please try again.' },

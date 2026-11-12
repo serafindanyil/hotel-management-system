@@ -1,4 +1,5 @@
 import type { AuthErrorKind } from '../types/auth-error';
+import type { ResetLinkStatus } from '../types/new-password';
 
 import { useForm, useStore } from '@tanstack/react-form';
 import { confirmPasswordReset } from 'firebase/auth';
@@ -18,13 +19,13 @@ type UseNewPasswordFormOptions = { oobCode: string | null };
 
 const NEW_PASSWORD_DEFAULTS = { password: '', confirmPassword: '' };
 
-const LINK_STATUS_BANNERS: Partial<Record<string, AuthErrorKind>> = {
+const LINK_STATUS_BANNERS: Partial<Record<ResetLinkStatus, AuthErrorKind>> = {
   expired: 'expiredLink',
   unavailable: 'resetUnavailable',
 };
 
 export const useNewPasswordForm = ({ oobCode }: UseNewPasswordFormOptions) => {
-  const linkStatus = useResetLinkCheck(oobCode);
+  const { status: linkStatus, retry: retryCheck } = useResetLinkCheck(oobCode);
   const [saveErrorKind, setSaveErrorKind] = useState<AuthErrorKind | null>(null);
   const [isDone, setIsDone] = useState(false);
 
@@ -57,5 +58,6 @@ export const useNewPasswordForm = ({ oobCode }: UseNewPasswordFormOptions) => {
       isBusy: isSubmitting,
       isLocked: linkStatus !== 'ready' || saveErrorKind === 'expiredLink',
     },
+    actions: { retryCheck },
   };
 };

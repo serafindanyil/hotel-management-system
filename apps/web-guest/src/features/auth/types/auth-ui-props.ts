@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-
 import type { AuthErrorKind } from './auth-error';
 import type { CredentialsFormVariant } from './credentials';
 

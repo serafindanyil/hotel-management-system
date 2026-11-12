@@ -6,8 +6,12 @@ import type { PasswordResetRequestFormProps } from '../types/auth-ui-props';
 import { ROUTES } from '@/shared/config';
 import { Button, LinkButton, TextField } from '@/shared/ui';
 
-import { AUTH_FIELD_COPY, PASSWORD_RESET_COPY } from '../config/auth-copy';
-import { formatResendCountdown, formatSentMessage } from '../lib/format-password-reset-copy';
+import {
+  AUTH_FIELD_COPY,
+  formatResendCountdown,
+  formatSentMessage,
+  PASSWORD_RESET_COPY,
+} from '../config/auth-copy';
 import { resolveFieldError } from '../lib/resolve-field-error';
 import { usePasswordResetRequestForm } from '../model/use-password-reset-request-form';
 import { AuthErrorBanner } from './auth-error-banner';

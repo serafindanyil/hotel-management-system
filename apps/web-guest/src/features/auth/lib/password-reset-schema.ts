@@ -1,7 +1,8 @@
 import { z } from 'zod';
 
 import { AUTH_VALIDATION_MESSAGES } from '../config/auth-copy';
-import { EMAIL_SCHEMA, MIN_NEW_PASSWORD_LENGTH } from './credentials-schema';
+import { MIN_NEW_PASSWORD_LENGTH } from '../config/password-rules';
+import { EMAIL_SCHEMA } from './credentials-schema';
 
 export const PASSWORD_RESET_REQUEST_SCHEMA = z.object({ email: EMAIL_SCHEMA });
 
