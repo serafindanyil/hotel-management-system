@@ -28,3 +28,5 @@ allowBuilds:
   '@firebase/util': false
   # Prints a version-scheme warning only.
   protobufjs: false
+  # Only checks its platform binary, which arrives as an optional dependency.
+  esbuild: false

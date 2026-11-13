@@ -11,10 +11,12 @@
     "revoke-manager": "prisma generate && tsc -p tsconfig.build.json && dotenv -e ../../.env -- node dist/cli/revoke-manager.js",
     "migrate:dev": "dotenv -e ../../.env -- prisma migrate dev",
     "prisma:generate": "prisma generate",
+    "seed": "prisma generate && dotenv -e ../../.env -- prisma db seed",
     "typecheck": "tsc --noEmit",
     "lint": "eslint ."
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1181.0",
     "@nestjs/common": "^12.6.0",
     "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.6.0",
@@ -37,6 +39,7 @@
     "dotenv-cli": "^11.1.0",
     "eslint": "^9.39.0",
     "prisma": "^7.10.1",
+    "tsx": "^4.23.15",
     "typescript": "catalog:",
     "typescript-eslint": "^8.74.0"
   }
