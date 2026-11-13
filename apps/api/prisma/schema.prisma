@@ -29,3 +29,69 @@ model RoleChange {
   operator  String
   changedAt DateTime @default(now()) @db.Timestamptz(3)
 }
+
+enum RoomCategory {
+  ECONOMY
+  STANDARD
+  LUXURY
+}
+
+enum Amenity {
+  WIFI
+  AIR_CONDITIONING
+  TV
+  MINIBAR
+  BALCONY
+  SAFE
+  KETTLE
+  BATHTUB
+}
+
+enum ServiceKind {
+  MEALS
+  TRANSFER
+  SPA
+}
+
+enum PricingUnit {
+  PER_NIGHT
+  PER_STAY
+}
+
+model Room {
+  id                String       @id @db.Uuid
+  number            String       @unique @db.VarChar(10)
+  category          RoomCategory
+  nightlyPriceMinor Int
+  capacity          Int
+  beds              Int
+  amenities         Amenity[]
+  description       String
+  onSale            Boolean      @default(true)
+  photos            RoomPhoto[]
+}
+
+model RoomPhoto {
+  id         String   @id @db.Uuid
+  roomId     String   @db.Uuid
+  room       Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  storageKey String   @unique
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+}
+
+model AdditionalService {
+  id         String      @id @db.Uuid
+  name       String
+  kind       ServiceKind
+  priceMinor Int
+  unit       PricingUnit
+  onSale     Boolean     @default(true)
+}
+
+model HotelSettings {
+  id                      Int @id
+  checkInHour             Int
+  checkOutHour            Int
+  cancellationWindowHours Int
+  bonusRateUah            Int
+}
