@@ -1,0 +1,143 @@
+import type { Money } from '../../../shared/money.js';
+import type { Amenity } from './amenity.js';
+import type { RoomCategory } from './room-category.js';
+import type { RoomPhoto } from './room-photo.js';
+
+import { PhotoRuleError, RoomPhotoNotFoundError, RoomRuleError } from './errors.js';
+import { AMENITIES } from './amenity.js';
+
+export const MAX_ROOM_PHOTOS = 10;
+
+export type RoomValues = {
+  id: string;
+  number: string;
+  category: RoomCategory;
+  nightlyPrice: Money;
+  capacity: number;
+  beds: number;
+  amenities: readonly Amenity[];
+  description: string;
+  onSale: boolean;
+  photos: readonly RoomPhoto[];
+};
+
+// What a manager sets on a room; the rest of a room's values are not edited here.
+export type RoomDetails = Pick<
+  RoomValues,
+  'number' | 'category' | 'nightlyPrice' | 'capacity' | 'beds' | 'amenities' | 'description'
+>;
+
+const assertValidDetails = (details: RoomDetails): void => {
+  if (details.capacity < 1 || details.beds < 1) {
+    throw new RoomRuleError('Capacity and beds must be at least 1.');
+  }
+  if (details.nightlyPrice.amountMinor < 1) {
+    throw new RoomRuleError('The nightly price must be positive.');
+  }
+};
+
+const byAmenityOrder = (a: Amenity, b: Amenity): number =>
+  AMENITIES.indexOf(a) - AMENITIES.indexOf(b);
+
+const byUploadOrder = (a: RoomPhoto, b: RoomPhoto): number =>
+  a.createdAt.getTime() - b.createdAt.getTime() || a.id.localeCompare(b.id);
+
+// A bookable room with its photos; amenities read in the list's order, photos in upload order.
+export class Room {
+  private constructor(private values: RoomValues) {}
+
+  // A new room is on sale and has no photos.
+  static create(id: string, details: RoomDetails): Room {
+    assertValidDetails(details);
+    return Room.restore({ ...details, id, onSale: true, photos: [] });
+  }
+
+  static restore(values: RoomValues): Room {
+    return new Room({
+      ...values,
+      amenities: [...values.amenities].sort(byAmenityOrder),
+      photos: [...values.photos].sort(byUploadOrder),
+    });
+  }
+
+  get id(): string {
+    return this.values.id;
+  }
+
+  get number(): string {
+    return this.values.number;
+  }
+
+  get category(): RoomCategory {
+    return this.values.category;
+  }
+
+  get nightlyPrice(): Money {
+    return this.values.nightlyPrice;
+  }
+
+  get capacity(): number {
+    return this.values.capacity;
+  }
+
+  get beds(): number {
+    return this.values.beds;
+  }
+
+  get amenities(): readonly Amenity[] {
+    return this.values.amenities;
+  }
+
+  get description(): string {
+    return this.values.description;
+  }
+
+  get onSale(): boolean {
+    return this.values.onSale;
+  }
+
+  get photos(): readonly RoomPhoto[] {
+    return this.values.photos;
+  }
+
+  // Changes the given details and keeps the others; nothing changes when a value is invalid.
+  updateDetails(changes: Partial<RoomDetails>): void {
+    const details: RoomDetails = {
+      number: changes.number ?? this.values.number,
+      category: changes.category ?? this.values.category,
+      nightlyPrice: changes.nightlyPrice ?? this.values.nightlyPrice,
+      capacity: changes.capacity ?? this.values.capacity,
+      beds: changes.beds ?? this.values.beds,
+      amenities: changes.amenities ?? this.values.amenities,
+      description: changes.description ?? this.values.description,
+    };
+    assertValidDetails(details);
+    this.values = { ...this.values, ...details, amenities: [...details.amenities].sort(byAmenityOrder) };
+  }
+
+  // Taking a room off sale twice changes nothing.
+  withdraw(): void {
+    this.values = { ...this.values, onSale: false };
+  }
+
+  // Putting a room on sale twice changes nothing.
+  restore(): void {
+    this.values = { ...this.values, onSale: true };
+  }
+
+  // Adds the photo as the room's last one.
+  addPhoto(photo: RoomPhoto): void {
+    if (this.values.photos.length >= MAX_ROOM_PHOTOS) {
+      throw new PhotoRuleError(`A room holds at most ${MAX_ROOM_PHOTOS} photos.`);
+    }
+    this.values = { ...this.values, photos: [...this.values.photos, photo] };
+  }
+
+  // Returns the removed photo so the caller can delete its file.
+  removePhoto(photoId: string): RoomPhoto {
+    const photo = this.values.photos.find((candidate) => candidate.id === photoId);
+    if (photo === undefined) throw new RoomPhotoNotFoundError();
+    this.values = { ...this.values, photos: this.values.photos.filter((candidate) => candidate !== photo) };
+    return photo;
+  }
+}

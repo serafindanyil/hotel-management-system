@@ -1,0 +1,26 @@
+export type RoomPhotoValues = {
+  id: string;
+  storageKey: string;
+  createdAt: Date;
+};
+
+// A stored picture of a room; the file lives in object storage under the key.
+export class RoomPhoto {
+  private constructor(private readonly values: RoomPhotoValues) {}
+
+  static restore(values: RoomPhotoValues): RoomPhoto {
+    return new RoomPhoto({ ...values });
+  }
+
+  get id(): string {
+    return this.values.id;
+  }
+
+  get storageKey(): string {
+    return this.values.storageKey;
+  }
+
+  get createdAt(): Date {
+    return this.values.createdAt;
+  }
+}

@@ -35,6 +35,27 @@ export class EnvironmentVariables {
   @Max(MAX_PORT)
   PORT?: number;
 
+  @IsString()
+  @IsNotEmpty()
+  R2_ACCOUNT_ID: string;
+
+  @IsString()
+  @IsNotEmpty()
+  R2_ACCESS_KEY_ID: string;
+
+  @IsString()
+  @IsNotEmpty()
+  R2_SECRET_ACCESS_KEY: string;
+
+  @IsString()
+  @IsNotEmpty()
+  R2_BUCKET: string;
+
+  // Where the room photos are served from, without a trailing slash.
+  @IsString()
+  @Matches(/^https?:\/\/[^\s]+[^\s/]$/)
+  PHOTO_PUBLIC_BASE_URL: string;
+
   // The name the role commands write to the audit log; the OS user name when unset.
   @IsOptional()
   @IsString()

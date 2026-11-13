@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
 
+import { CatalogModule } from './modules/catalog/index.js';
 import { AuthGuard, IdentityModule, RolesGuard } from './modules/identity/index.js';
 
 import { HealthModule } from './health/health.module.js';
@@ -16,6 +17,7 @@ import { validateEnvironment } from './config/validate-environment.js';
     ConfigModule.forRoot({ isGlobal: true, ignoreEnvFile: true, validate: validateEnvironment }),
     PrismaModule,
     IdentityModule,
+    CatalogModule,
     HealthModule,
   ],
   providers: [
