@@ -5,6 +5,7 @@ export const SITE_FOOTER_COPY = {
     'Quiet boutique stays in wood, linen, and warm stone. Book directly and pay at the hotel.',
   exploreTitle: 'Explore',
   accountTitle: 'Guest account',
+  deskTitle: 'Hotel desk',
   copyrightSuffix: `${HOTEL_NAME}. All rights reserved.`,
   settingsLoading: 'Loading hotel hours',
 } as const;

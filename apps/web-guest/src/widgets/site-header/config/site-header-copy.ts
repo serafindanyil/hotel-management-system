@@ -5,6 +5,8 @@ export const SITE_HEADER_COPY = {
   menuOpen: 'Open menu',
   menuClose: 'Close menu',
   navLabel: 'Main',
+  menuId: 'site-header-nav',
+  scrollThresholdPx: 160,
   rooms: 'Rooms',
   signIn: 'Sign in',
   signUp: 'Sign up',

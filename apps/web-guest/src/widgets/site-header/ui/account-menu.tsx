@@ -13,12 +13,12 @@ export const AccountMenu = () => {
   const menu = usePathScopedOpen();
 
   return (
-    <div className="relative">
+    <div className="relative w-full lg:w-auto">
       <button
         type="button"
         aria-expanded={menu.isOpen}
         onClick={menu.toggle}
-        className="inline-flex h-touch-target items-center gap-2 text-label-md text-neutral-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300"
+        className="inline-flex h-touch-target items-center gap-2 text-label-md text-surface-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-100"
       >
         <span
           aria-hidden
@@ -29,16 +29,19 @@ export const AccountMenu = () => {
         {SITE_HEADER_COPY.accountMenu}
       </button>
       {menu.isOpen && (
-        <ul className="flex flex-col gap-1 border border-neutral-100 bg-surface-100 p-2 lg:absolute lg:top-full lg:right-0 lg:z-10 lg:min-w-48">
+        <ul className="flex flex-col gap-xs border border-neutral-400 bg-neutral-500 p-sm lg:absolute lg:top-full lg:right-0 lg:z-10 lg:min-w-48">
           {ACCOUNT_MENU_LINKS.map(({ href, label }) => (
             <li key={href}>
-              <TextLink href={href} className="flex min-h-touch-target items-center px-3">
+              <TextLink
+                href={href}
+                className="flex min-h-touch-target items-center px-3 text-surface-100"
+              >
                 {label}
               </TextLink>
             </li>
           ))}
           <li>
-            <SignOutButton className="w-full justify-start" />
+            <SignOutButton className="w-full justify-start text-surface-100 lg:hover:bg-surface-100/15" />
           </li>
         </ul>
       )}
