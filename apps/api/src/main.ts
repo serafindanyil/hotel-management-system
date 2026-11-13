@@ -9,6 +9,7 @@ import { SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module.js';
 
 import { applyApiPrefix } from './infrastructure/http/api-prefix.js';
+import { createValidationPipe } from './infrastructure/http/validation-pipe.js';
 import { createOpenApiDocument, OPENAPI_PATH } from './infrastructure/http/openapi-document.js';
 
 import { parseCorsOrigins } from './config/cors-origins.js';
@@ -26,6 +27,7 @@ const bootstrap = async (): Promise<void> => {
     allowedHeaders: CORS_ALLOWED_HEADERS,
   });
   applyApiPrefix(app);
+  app.useGlobalPipes(createValidationPipe());
   SwaggerModule.setup(OPENAPI_PATH, app, () => createOpenApiDocument(app), {
     ui: false,
     raw: ['json'],

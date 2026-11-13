@@ -7,6 +7,7 @@ import { Catch, HttpException, HttpStatus, Logger } from '@nestjs/common';
 
 import { DomainError } from '../../shared/domain-error.js';
 import { getErrorClass } from '../../shared/error-class.js';
+import { ValidationFailedException } from './validation-failed.exception.js';
 
 type ErrorReply = { status: number; body: ErrorResponse };
 
@@ -86,6 +87,8 @@ export class DomainErrorFilter implements ExceptionFilter {
         `${code}: ${getErrorClass(exception)} on ${request.method} ${request.path}`,
       );
     }
-    return { status, body: { code, message: resolveMessage(exception, code) } };
+    const body: ErrorResponse = { code, message: resolveMessage(exception, code) };
+    if (exception instanceof ValidationFailedException) body.fieldErrors = exception.fieldErrors;
+    return { status, body };
   }
 }
