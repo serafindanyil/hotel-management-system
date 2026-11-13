@@ -9,7 +9,8 @@ import {
 
 import { AdminPingResponse } from './admin-ping.response.js';
 import { Roles } from './decorators.js';
-import { errorReply } from './error-reply.js';
+
+import { errorReply } from '../../../shared/error-reply.js';
 
 const PING_OK: AdminPingResponse = { status: 'ok' };
 

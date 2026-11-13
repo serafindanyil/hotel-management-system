@@ -12,7 +12,8 @@ const BEARER_TOKEN_PATTERN = /^Bearer\s+(\S+)$/i;
 const readBearerToken = (request: AuthenticatedRequest): string | null =>
   BEARER_TOKEN_PATTERN.exec(request.headers.authorization ?? '')?.[1] ?? null;
 
-// Registered globally: every endpoint requires a verified token unless it is marked @Public().
+// Registered globally: every endpoint requires a verified token unless it is marked @Public(),
+// where a token is optional but verified when sent.
 @Injectable()
 export class AuthGuard implements CanActivate {
   constructor(
@@ -21,11 +22,13 @@ export class AuthGuard implements CanActivate {
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    if (this.isMarked(IS_PUBLIC_KEY, context)) return true;
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
+    const isPublic = this.isMarked(IS_PUBLIC_KEY, context);
+    // A public endpoint admits a request without the header, but checks one it receives.
+    if (isPublic && request.headers.authorization === undefined) return true;
     request.identity = await this.authenticateCaller.execute(
       readBearerToken(request),
-      !this.isMarked(ALLOWS_UNSYNCED_KEY, context),
+      !isPublic && !this.isMarked(ALLOWS_UNSYNCED_KEY, context),
     );
     return true;
   }

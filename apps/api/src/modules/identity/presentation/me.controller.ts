@@ -11,8 +11,9 @@ import {
 
 import { SyncUserHandler } from '../application/sync-user.handler.js';
 import { AllowUnsynced, CurrentIdentity } from './decorators.js';
-import { errorReply } from './error-reply.js';
 import { UserResponse } from './user.response.js';
+
+import { errorReply } from '../../../shared/error-reply.js';
 
 @ApiBearerAuth()
 @Controller('me')

@@ -1,6 +1,6 @@
 import type { ExecutionContext } from '@nestjs/common';
 import type { Role } from '../domain/role.js';
-import type { VerifiedIdentity } from '../domain/verified-identity.js';
+import type { AuthenticatedCaller } from '../domain/verified-identity.js';
 import type { AuthenticatedRequest } from './authenticated-request.js';
 
 import { createParamDecorator, SetMetadata } from '@nestjs/common';
@@ -18,6 +18,6 @@ export const AllowUnsynced = () => SetMetadata(ALLOWS_UNSYNCED_KEY, true);
 export const Roles = (...roles: Role[]) => SetMetadata(ROLES_KEY, roles);
 
 export const CurrentIdentity = createParamDecorator(
-  (_data: unknown, context: ExecutionContext): VerifiedIdentity | undefined =>
+  (_data: unknown, context: ExecutionContext): AuthenticatedCaller | undefined =>
     context.switchToHttp().getRequest<AuthenticatedRequest>().identity,
 );

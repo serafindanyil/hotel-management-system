@@ -1,4 +1,4 @@
-import type { VerifiedIdentity } from '../domain/verified-identity.js';
+import type { AuthenticatedCaller } from '../domain/verified-identity.js';
 
 import { Injectable } from '@nestjs/common';
 
@@ -15,12 +15,11 @@ export class AuthenticateCallerHandler {
   ) {}
 
   // Verifies the token and, unless the endpoint admits unsynced callers, requires a user record.
-  async execute(token: string | null, requireUser: boolean): Promise<VerifiedIdentity> {
+  async execute(token: string | null, requireUser: boolean): Promise<AuthenticatedCaller> {
     if (!token) throw new InvalidTokenError();
     const identity = await this.verifier.verify(token);
-    if (requireUser && !(await this.users.findByFirebaseUid(identity.firebaseUid))) {
-      throw new UserNotSyncedError();
-    }
-    return identity;
+    const user = await this.users.findByFirebaseUid(identity.firebaseUid);
+    if (requireUser && !user) throw new UserNotSyncedError();
+    return { ...identity, userId: user?.id ?? null };
   }
 }

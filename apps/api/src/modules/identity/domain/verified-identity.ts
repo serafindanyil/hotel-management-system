@@ -8,3 +8,12 @@ export interface VerifiedIdentity {
   readonly displayName: string | null;
   readonly role: Role;
 }
+
+// What another context reads about the caller; userId is null until the first sync.
+export interface CallerIdentity {
+  readonly firebaseUid: string;
+  readonly role: Role;
+  readonly userId: string | null;
+}
+
+export type AuthenticatedCaller = VerifiedIdentity & CallerIdentity;
