@@ -18,6 +18,7 @@ export type {{@key}} = z.infer<typeof {{@key}}>;
 const {{alias}}Endpoint = {
   method: '{{method}}',
   path: '{{path}}',
+  requestFormat: '{{requestFormat}}',
   queryParams: [{{#each parameters}}{{#ifeq type "Query"}}'{{name}}', {{/ifeq}}{{/each}}],
   input: z.object({ {{#each parameters}}{{#ifeq type "Body"}}body: {{{schema}}}, {{else}}{{#ifeq type "Header"}}{{else}}'{{name}}': {{{schema}}}, {{/ifeq}}{{/ifeq}}{{/each}} }),
   response: {{{response}}},

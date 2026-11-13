@@ -1,16 +1,16 @@
 import { NetworkError } from './network-error';
 
-const REQUEST_TIMEOUT_MS = 10_000;
+const DEFAULT_TIMEOUT_MS = 10_000;
 const TIMEOUT_CAUSE = 'timeout';
 
 type RequestSignal = { signal: AbortSignal; release: () => void };
 
-export const createRequestSignal = (callerSignal?: AbortSignal): RequestSignal => {
+export const createRequestSignal = (
+  callerSignal?: AbortSignal,
+  timeoutMs: number = DEFAULT_TIMEOUT_MS,
+): RequestSignal => {
   const controller = new AbortController();
-  const timer = setTimeout(
-    () => controller.abort(new NetworkError(TIMEOUT_CAUSE)),
-    REQUEST_TIMEOUT_MS,
-  );
+  const timer = setTimeout(() => controller.abort(new NetworkError(TIMEOUT_CAUSE)), timeoutMs);
   const forwardCallerAbort = (): void => controller.abort(callerSignal?.reason);
   callerSignal?.addEventListener('abort', forwardCallerAbort, { once: true });
   if (callerSignal?.aborted) forwardCallerAbort();

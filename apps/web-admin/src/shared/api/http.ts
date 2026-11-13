@@ -9,6 +9,7 @@ import { createRequestSignal, raceSignal } from './request-signal';
 
 type HttpMethod = 'get' | 'post' | 'put' | 'patch' | 'delete';
 type InputValues = Record<string, unknown>;
+type RequestFormat = 'json' | 'form-data';
 
 export type Endpoint<
   TInput extends z.ZodType = z.ZodType,
@@ -16,12 +17,13 @@ export type Endpoint<
 > = {
   method: HttpMethod;
   path: string;
+  requestFormat: RequestFormat;
   queryParams: readonly string[];
   input: TInput;
   response: TResponse;
 };
 
-export type RequestOptions = { signal?: AbortSignal };
+export type RequestOptions = { signal?: AbortSignal; timeoutMs?: number };
 
 export type EndpointInput<TEndpoint extends Endpoint> = z.input<TEndpoint['input']>;
 
@@ -38,6 +40,7 @@ export type EndpointArgs<TEndpoint extends Endpoint> = [
 const API_URL = PUBLIC_ENV.apiUrl;
 const NO_CONTENT_STATUS = 204;
 const JSON_CONTENT_TYPE = 'application/json';
+const FORM_DATA_FORMAT = 'form-data';
 const BODY_KEY = 'body';
 const INVALID_BODY = Symbol('invalid body');
 const PATH_PARAM_PATTERN = /:([A-Za-z0-9_]+)/g;
@@ -69,13 +72,27 @@ const buildQuery = (names: readonly string[], values: InputValues): string => {
 const buildUrl = (endpoint: Endpoint, values: InputValues): string =>
   `${resolveBaseUrl()}${buildPath(endpoint.path, values)}${buildQuery(endpoint.queryParams, values)}`;
 
-const resolveHeaders = async (hasBody: boolean, signal: AbortSignal): Promise<Headers> => {
+const resolveHeaders = async (sendsJson: boolean, signal: AbortSignal): Promise<Headers> => {
   const headers = new Headers({ accept: JSON_CONTENT_TYPE });
-  if (hasBody) headers.set('content-type', JSON_CONTENT_TYPE);
+  if (sendsJson) headers.set('content-type', JSON_CONTENT_TYPE);
   const token = await raceSignal(getIdToken(), signal);
   if (token) headers.set('authorization', `Bearer ${token}`);
   return headers;
 };
+
+const buildFormData = (body: unknown): FormData => {
+  const formData = new FormData();
+  if (!isRecord(body)) return formData;
+  for (const [name, value] of Object.entries(body)) {
+    if (value === undefined || value === null) continue;
+    if (value instanceof Blob) formData.append(name, value);
+    else formData.append(name, String(value));
+  }
+  return formData;
+};
+
+const encodeBody = (endpoint: Endpoint, body: unknown): FormData | string =>
+  endpoint.requestFormat === FORM_DATA_FORMAT ? buildFormData(body) : JSON.stringify(body);
 
 const resolveInit = async (
   endpoint: Endpoint,
@@ -84,10 +101,11 @@ const resolveInit = async (
 ): Promise<RequestInit> => {
   const body = values[BODY_KEY];
   const hasBody = body !== undefined;
+  const sendsJson = hasBody && endpoint.requestFormat !== FORM_DATA_FORMAT;
   return {
     method: endpoint.method.toUpperCase(),
-    headers: await resolveHeaders(hasBody, signal),
-    body: hasBody ? JSON.stringify(body) : undefined,
+    headers: await resolveHeaders(sendsJson, signal),
+    body: hasBody ? encodeBody(endpoint, body) : undefined,
     signal,
   };
 };
@@ -135,7 +153,7 @@ export const callEndpoint = async <TInput extends z.ZodType, TResponse extends z
   options: RequestOptions = {},
 ): Promise<z.output<TResponse>> => {
   const values = parseInputValues(endpoint, input);
-  const request = createRequestSignal(options.signal);
+  const request = createRequestSignal(options.signal, options.timeoutMs);
   try {
     const init = await resolveInit(endpoint, values, request.signal);
     const response = await sendRequest(buildUrl(endpoint, values), init, request.signal);

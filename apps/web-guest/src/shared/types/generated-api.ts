@@ -18,6 +18,9 @@ export const UserResponse = z.object({
 });
 export type UserResponse = z.infer<typeof UserResponse>;
 
+export const FieldError = z.object({ field: z.string(), message: z.string() });
+export type FieldError = z.infer<typeof FieldError>;
+
 export const ErrorResponse = z.object({
   code: z.enum([
     'VALIDATION_FAILED',
@@ -32,6 +35,7 @@ export const ErrorResponse = z.object({
     'UPSTREAM_UNAVAILABLE',
   ]),
   message: z.string(),
+  fieldErrors: z.array(FieldError).optional(),
 });
 export type ErrorResponse = z.infer<typeof ErrorResponse>;
 
@@ -40,6 +44,126 @@ export type AdminPingStatus = z.infer<typeof AdminPingStatus>;
 
 export const AdminPingResponse = z.object({ status: AdminPingStatus });
 export type AdminPingResponse = z.infer<typeof AdminPingResponse>;
+
+export const HotelSettingsResponse = z.object({
+  checkInHour: z.number(),
+  checkOutHour: z.number(),
+  cancellationWindowHours: z.number(),
+  bonusRateUah: z.number(),
+});
+export type HotelSettingsResponse = z.infer<typeof HotelSettingsResponse>;
+
+export const UpdateSettingsRequest = z.object({
+  checkInHour: z.number().int(),
+  checkOutHour: z.number().int(),
+  cancellationWindowHours: z.number().int(),
+  bonusRateUah: z.number().int(),
+});
+export type UpdateSettingsRequest = z.infer<typeof UpdateSettingsRequest>;
+
+export const MoneyResponse = z.object({ amountMinor: z.number(), currency: z.literal('UAH') });
+export type MoneyResponse = z.infer<typeof MoneyResponse>;
+
+export const RoomPhotoResponse = z.object({ id: z.string(), url: z.string() });
+export type RoomPhotoResponse = z.infer<typeof RoomPhotoResponse>;
+
+export const RoomSummaryResponse = z.object({
+  id: z.string(),
+  number: z.string(),
+  category: z.enum(['ECONOMY', 'STANDARD', 'LUXURY']),
+  nightlyPrice: MoneyResponse,
+  capacity: z.number(),
+  beds: z.number(),
+  amenities: z.array(
+    z.enum(['WIFI', 'AIR_CONDITIONING', 'TV', 'MINIBAR', 'BALCONY', 'SAFE', 'KETTLE', 'BATHTUB']),
+  ),
+  firstPhoto: RoomPhotoResponse.nullable(),
+  onSale: z.boolean(),
+});
+export type RoomSummaryResponse = z.infer<typeof RoomSummaryResponse>;
+
+export const CreateRoomRequest = z.object({
+  number: z
+    .string()
+    .min(1)
+    .max(10)
+    .regex(/^[A-Za-z0-9-]+$/),
+  category: z.enum(['ECONOMY', 'STANDARD', 'LUXURY']),
+  nightlyPriceMinor: z.number().int().gte(1).lte(10000000),
+  capacity: z.number().int().gte(1).lte(10),
+  beds: z.number().int().gte(1).lte(10),
+  amenities: z.array(
+    z.enum(['WIFI', 'AIR_CONDITIONING', 'TV', 'MINIBAR', 'BALCONY', 'SAFE', 'KETTLE', 'BATHTUB']),
+  ),
+  description: z.string().min(1).max(2000),
+});
+export type CreateRoomRequest = z.infer<typeof CreateRoomRequest>;
+
+export const RoomDetailsResponse = z.object({
+  id: z.string(),
+  number: z.string(),
+  category: z.enum(['ECONOMY', 'STANDARD', 'LUXURY']),
+  nightlyPrice: MoneyResponse,
+  capacity: z.number(),
+  beds: z.number(),
+  amenities: z.array(
+    z.enum(['WIFI', 'AIR_CONDITIONING', 'TV', 'MINIBAR', 'BALCONY', 'SAFE', 'KETTLE', 'BATHTUB']),
+  ),
+  onSale: z.boolean(),
+  description: z.string(),
+  photos: z.array(RoomPhotoResponse),
+});
+export type RoomDetailsResponse = z.infer<typeof RoomDetailsResponse>;
+
+export const UpdateRoomRequest = z
+  .object({
+    number: z
+      .string()
+      .min(1)
+      .max(10)
+      .regex(/^[A-Za-z0-9-]+$/),
+    category: z.enum(['ECONOMY', 'STANDARD', 'LUXURY']),
+    nightlyPriceMinor: z.number().int().gte(1).lte(10000000),
+    capacity: z.number().int().gte(1).lte(10),
+    beds: z.number().int().gte(1).lte(10),
+    amenities: z.array(
+      z.enum(['WIFI', 'AIR_CONDITIONING', 'TV', 'MINIBAR', 'BALCONY', 'SAFE', 'KETTLE', 'BATHTUB']),
+    ),
+    description: z.string().min(1).max(2000),
+  })
+  .partial();
+export type UpdateRoomRequest = z.infer<typeof UpdateRoomRequest>;
+
+export const UploadPhotoRequest = z.object({ file: z.instanceof(File) });
+export type UploadPhotoRequest = z.infer<typeof UploadPhotoRequest>;
+
+export const ServiceResponse = z.object({
+  id: z.string(),
+  name: z.string(),
+  kind: z.enum(['MEALS', 'TRANSFER', 'SPA']),
+  price: MoneyResponse,
+  unit: z.enum(['PER_NIGHT', 'PER_STAY']),
+  onSale: z.boolean(),
+});
+export type ServiceResponse = z.infer<typeof ServiceResponse>;
+
+export const CreateServiceRequest = z.object({
+  name: z.string().min(1).max(100),
+  kind: z.enum(['MEALS', 'TRANSFER', 'SPA']),
+  priceMinor: z.number().int().gte(1).lte(10000000),
+  unit: z.enum(['PER_NIGHT', 'PER_STAY']),
+});
+export type CreateServiceRequest = z.infer<typeof CreateServiceRequest>;
+
+export const UpdateServiceRequest = z
+  .object({
+    name: z.string().min(1).max(100),
+    kind: z.enum(['MEALS', 'TRANSFER', 'SPA']),
+    priceMinor: z.number().int().gte(1).lte(10000000),
+    unit: z.enum(['PER_NIGHT', 'PER_STAY']),
+  })
+  .partial();
+export type UpdateServiceRequest = z.infer<typeof UpdateServiceRequest>;
 
 export const HealthStatus = z.enum(['ok', 'unavailable']);
 export type HealthStatus = z.infer<typeof HealthStatus>;
@@ -50,6 +174,7 @@ export type HealthResponse = z.infer<typeof HealthResponse>;
 const adminPingCheckEndpoint = {
   method: 'get',
   path: '/api/v1/admin/ping',
+  requestFormat: 'json',
   queryParams: [],
   input: z.object({}),
   response: AdminPingResponse,
@@ -69,6 +194,7 @@ export const adminPingCheckQueryOptions = (
 const meSyncEndpoint = {
   method: 'post',
   path: '/api/v1/me',
+  requestFormat: 'json',
   queryParams: [],
   input: z.object({}),
   response: UserResponse,
@@ -83,9 +209,337 @@ export const meSyncMutationOptions = () =>
       callEndpoint(meSyncEndpoint, input),
   });
 
+const roomsListEndpoint = {
+  method: 'get',
+  path: '/api/v1/rooms',
+  requestFormat: 'json',
+  queryParams: [
+    'category',
+    'minPriceMinor',
+    'maxPriceMinor',
+    'guests',
+    'amenities',
+    'includeOffSale',
+  ],
+  input: z.object({
+    category: z.enum(['ECONOMY', 'STANDARD', 'LUXURY']).optional(),
+    minPriceMinor: z.number().int().gte(0).lte(10000000).optional(),
+    maxPriceMinor: z.number().int().gte(0).lte(10000000).optional(),
+    guests: z.number().int().gte(1).lte(10).optional(),
+    amenities: z
+      .array(
+        z.enum([
+          'WIFI',
+          'AIR_CONDITIONING',
+          'TV',
+          'MINIBAR',
+          'BALCONY',
+          'SAFE',
+          'KETTLE',
+          'BATHTUB',
+        ]),
+      )
+      .optional(),
+    includeOffSale: z.boolean().optional(),
+  }),
+  response: z.array(RoomSummaryResponse),
+} satisfies Endpoint;
+
+export const roomsList = (...args: EndpointArgs<typeof roomsListEndpoint>) =>
+  callEndpoint(roomsListEndpoint, ...args);
+
+export const roomsListQueryOptions = (...[input]: EndpointInputArgs<typeof roomsListEndpoint>) =>
+  queryOptions({
+    queryKey: queryKeys.endpoint('roomsList', input),
+    queryFn: ({ signal }) => callEndpoint(roomsListEndpoint, input, { signal }),
+  });
+
+const roomManagementCreateEndpoint = {
+  method: 'post',
+  path: '/api/v1/rooms',
+  requestFormat: 'json',
+  queryParams: [],
+  input: z.object({ body: CreateRoomRequest }),
+  response: RoomDetailsResponse,
+} satisfies Endpoint;
+
+export const roomManagementCreate = (...args: EndpointArgs<typeof roomManagementCreateEndpoint>) =>
+  callEndpoint(roomManagementCreateEndpoint, ...args);
+
+export const roomManagementCreateMutationOptions = () =>
+  mutationOptions({
+    mutationFn: (input: EndpointInput<typeof roomManagementCreateEndpoint>) =>
+      callEndpoint(roomManagementCreateEndpoint, input),
+  });
+
+const roomsGetEndpoint = {
+  method: 'get',
+  path: '/api/v1/rooms/:roomId',
+  requestFormat: 'json',
+  queryParams: [],
+  input: z.object({ roomId: z.string() }),
+  response: RoomDetailsResponse,
+} satisfies Endpoint;
+
+export const roomsGet = (...args: EndpointArgs<typeof roomsGetEndpoint>) =>
+  callEndpoint(roomsGetEndpoint, ...args);
+
+export const roomsGetQueryOptions = (...[input]: EndpointInputArgs<typeof roomsGetEndpoint>) =>
+  queryOptions({
+    queryKey: queryKeys.endpoint('roomsGet', input),
+    queryFn: ({ signal }) => callEndpoint(roomsGetEndpoint, input, { signal }),
+  });
+
+const roomManagementUpdateEndpoint = {
+  method: 'patch',
+  path: '/api/v1/rooms/:roomId',
+  requestFormat: 'json',
+  queryParams: [],
+  input: z.object({ body: UpdateRoomRequest, roomId: z.string() }),
+  response: RoomDetailsResponse,
+} satisfies Endpoint;
+
+export const roomManagementUpdate = (...args: EndpointArgs<typeof roomManagementUpdateEndpoint>) =>
+  callEndpoint(roomManagementUpdateEndpoint, ...args);
+
+export const roomManagementUpdateMutationOptions = () =>
+  mutationOptions({
+    mutationFn: (input: EndpointInput<typeof roomManagementUpdateEndpoint>) =>
+      callEndpoint(roomManagementUpdateEndpoint, input),
+  });
+
+const roomPhotosUploadEndpoint = {
+  method: 'post',
+  path: '/api/v1/rooms/:roomId/photos',
+  requestFormat: 'form-data',
+  queryParams: [],
+  input: z.object({ body: z.object({ file: z.instanceof(File) }), roomId: z.string() }),
+  response: RoomPhotoResponse,
+} satisfies Endpoint;
+
+export const roomPhotosUpload = (...args: EndpointArgs<typeof roomPhotosUploadEndpoint>) =>
+  callEndpoint(roomPhotosUploadEndpoint, ...args);
+
+export const roomPhotosUploadMutationOptions = () =>
+  mutationOptions({
+    mutationFn: (input: EndpointInput<typeof roomPhotosUploadEndpoint>) =>
+      callEndpoint(roomPhotosUploadEndpoint, input),
+  });
+
+const roomPhotosRemoveEndpoint = {
+  method: 'delete',
+  path: '/api/v1/rooms/:roomId/photos/:photoId',
+  requestFormat: 'json',
+  queryParams: [],
+  input: z.object({ roomId: z.string(), photoId: z.string() }),
+  response: z.void(),
+} satisfies Endpoint;
+
+export const roomPhotosRemove = (...args: EndpointArgs<typeof roomPhotosRemoveEndpoint>) =>
+  callEndpoint(roomPhotosRemoveEndpoint, ...args);
+
+export const roomPhotosRemoveMutationOptions = () =>
+  mutationOptions({
+    mutationFn: (input: EndpointInput<typeof roomPhotosRemoveEndpoint>) =>
+      callEndpoint(roomPhotosRemoveEndpoint, input),
+  });
+
+const roomManagementRestoreEndpoint = {
+  method: 'post',
+  path: '/api/v1/rooms/:roomId/restore',
+  requestFormat: 'json',
+  queryParams: [],
+  input: z.object({ roomId: z.string() }),
+  response: RoomDetailsResponse,
+} satisfies Endpoint;
+
+export const roomManagementRestore = (
+  ...args: EndpointArgs<typeof roomManagementRestoreEndpoint>
+) => callEndpoint(roomManagementRestoreEndpoint, ...args);
+
+export const roomManagementRestoreMutationOptions = () =>
+  mutationOptions({
+    mutationFn: (input: EndpointInput<typeof roomManagementRestoreEndpoint>) =>
+      callEndpoint(roomManagementRestoreEndpoint, input),
+  });
+
+const roomManagementWithdrawEndpoint = {
+  method: 'post',
+  path: '/api/v1/rooms/:roomId/withdraw',
+  requestFormat: 'json',
+  queryParams: [],
+  input: z.object({ roomId: z.string() }),
+  response: RoomDetailsResponse,
+} satisfies Endpoint;
+
+export const roomManagementWithdraw = (
+  ...args: EndpointArgs<typeof roomManagementWithdrawEndpoint>
+) => callEndpoint(roomManagementWithdrawEndpoint, ...args);
+
+export const roomManagementWithdrawMutationOptions = () =>
+  mutationOptions({
+    mutationFn: (input: EndpointInput<typeof roomManagementWithdrawEndpoint>) =>
+      callEndpoint(roomManagementWithdrawEndpoint, input),
+  });
+
+const servicesListEndpoint = {
+  method: 'get',
+  path: '/api/v1/services',
+  requestFormat: 'json',
+  queryParams: ['includeOffSale'],
+  input: z.object({ includeOffSale: z.boolean().optional() }),
+  response: z.array(ServiceResponse),
+} satisfies Endpoint;
+
+export const servicesList = (...args: EndpointArgs<typeof servicesListEndpoint>) =>
+  callEndpoint(servicesListEndpoint, ...args);
+
+export const servicesListQueryOptions = (
+  ...[input]: EndpointInputArgs<typeof servicesListEndpoint>
+) =>
+  queryOptions({
+    queryKey: queryKeys.endpoint('servicesList', input),
+    queryFn: ({ signal }) => callEndpoint(servicesListEndpoint, input, { signal }),
+  });
+
+const serviceManagementCreateEndpoint = {
+  method: 'post',
+  path: '/api/v1/services',
+  requestFormat: 'json',
+  queryParams: [],
+  input: z.object({ body: CreateServiceRequest }),
+  response: ServiceResponse,
+} satisfies Endpoint;
+
+export const serviceManagementCreate = (
+  ...args: EndpointArgs<typeof serviceManagementCreateEndpoint>
+) => callEndpoint(serviceManagementCreateEndpoint, ...args);
+
+export const serviceManagementCreateMutationOptions = () =>
+  mutationOptions({
+    mutationFn: (input: EndpointInput<typeof serviceManagementCreateEndpoint>) =>
+      callEndpoint(serviceManagementCreateEndpoint, input),
+  });
+
+const serviceManagementUpdateEndpoint = {
+  method: 'patch',
+  path: '/api/v1/services/:serviceId',
+  requestFormat: 'json',
+  queryParams: [],
+  input: z.object({ body: UpdateServiceRequest, serviceId: z.string() }),
+  response: ServiceResponse,
+} satisfies Endpoint;
+
+export const serviceManagementUpdate = (
+  ...args: EndpointArgs<typeof serviceManagementUpdateEndpoint>
+) => callEndpoint(serviceManagementUpdateEndpoint, ...args);
+
+export const serviceManagementUpdateMutationOptions = () =>
+  mutationOptions({
+    mutationFn: (input: EndpointInput<typeof serviceManagementUpdateEndpoint>) =>
+      callEndpoint(serviceManagementUpdateEndpoint, input),
+  });
+
+const serviceManagementRestoreEndpoint = {
+  method: 'post',
+  path: '/api/v1/services/:serviceId/restore',
+  requestFormat: 'json',
+  queryParams: [],
+  input: z.object({ serviceId: z.string() }),
+  response: ServiceResponse,
+} satisfies Endpoint;
+
+export const serviceManagementRestore = (
+  ...args: EndpointArgs<typeof serviceManagementRestoreEndpoint>
+) => callEndpoint(serviceManagementRestoreEndpoint, ...args);
+
+export const serviceManagementRestoreMutationOptions = () =>
+  mutationOptions({
+    mutationFn: (input: EndpointInput<typeof serviceManagementRestoreEndpoint>) =>
+      callEndpoint(serviceManagementRestoreEndpoint, input),
+  });
+
+const serviceManagementWithdrawEndpoint = {
+  method: 'post',
+  path: '/api/v1/services/:serviceId/withdraw',
+  requestFormat: 'json',
+  queryParams: [],
+  input: z.object({ serviceId: z.string() }),
+  response: ServiceResponse,
+} satisfies Endpoint;
+
+export const serviceManagementWithdraw = (
+  ...args: EndpointArgs<typeof serviceManagementWithdrawEndpoint>
+) => callEndpoint(serviceManagementWithdrawEndpoint, ...args);
+
+export const serviceManagementWithdrawMutationOptions = () =>
+  mutationOptions({
+    mutationFn: (input: EndpointInput<typeof serviceManagementWithdrawEndpoint>) =>
+      callEndpoint(serviceManagementWithdrawEndpoint, input),
+  });
+
+const settingsReadEndpoint = {
+  method: 'get',
+  path: '/api/v1/settings',
+  requestFormat: 'json',
+  queryParams: [],
+  input: z.object({}),
+  response: HotelSettingsResponse,
+} satisfies Endpoint;
+
+export const settingsRead = (...args: EndpointArgs<typeof settingsReadEndpoint>) =>
+  callEndpoint(settingsReadEndpoint, ...args);
+
+export const settingsReadQueryOptions = (
+  ...[input]: EndpointInputArgs<typeof settingsReadEndpoint>
+) =>
+  queryOptions({
+    queryKey: queryKeys.endpoint('settingsRead', input),
+    queryFn: ({ signal }) => callEndpoint(settingsReadEndpoint, input, { signal }),
+  });
+
+const settingsSaveEndpoint = {
+  method: 'put',
+  path: '/api/v1/settings',
+  requestFormat: 'json',
+  queryParams: [],
+  input: z.object({ body: UpdateSettingsRequest }),
+  response: HotelSettingsResponse,
+} satisfies Endpoint;
+
+export const settingsSave = (...args: EndpointArgs<typeof settingsSaveEndpoint>) =>
+  callEndpoint(settingsSaveEndpoint, ...args);
+
+export const settingsSaveMutationOptions = () =>
+  mutationOptions({
+    mutationFn: (input: EndpointInput<typeof settingsSaveEndpoint>) =>
+      callEndpoint(settingsSaveEndpoint, input),
+  });
+
+const settingsReadPublicEndpoint = {
+  method: 'get',
+  path: '/api/v1/settings/public',
+  requestFormat: 'json',
+  queryParams: [],
+  input: z.object({}),
+  response: HotelSettingsResponse,
+} satisfies Endpoint;
+
+export const settingsReadPublic = (...args: EndpointArgs<typeof settingsReadPublicEndpoint>) =>
+  callEndpoint(settingsReadPublicEndpoint, ...args);
+
+export const settingsReadPublicQueryOptions = (
+  ...[input]: EndpointInputArgs<typeof settingsReadPublicEndpoint>
+) =>
+  queryOptions({
+    queryKey: queryKeys.endpoint('settingsReadPublic', input),
+    queryFn: ({ signal }) => callEndpoint(settingsReadPublicEndpoint, input, { signal }),
+  });
+
 const healthCheckEndpoint = {
   method: 'get',
   path: '/health',
+  requestFormat: 'json',
   queryParams: [],
   input: z.object({}),
   response: HealthResponse,
