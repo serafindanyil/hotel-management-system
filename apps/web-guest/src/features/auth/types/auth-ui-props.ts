@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { ButtonProps } from '@/shared/ui';
 import type { AuthErrorKind } from './auth-error';
 import type { CredentialsFormVariant } from './credentials';
 
@@ -28,3 +29,5 @@ export type ResultPanelIcon = 'mail' | 'check';
 export type ResultPanelProps = { icon: ResultPanelIcon; title: string; children: ReactNode };
 
 export type ResultPanelIconProps = { icon: ResultPanelIcon };
+
+export type SignOutButtonProps = Pick<ButtonProps, 'variant' | 'className'>;

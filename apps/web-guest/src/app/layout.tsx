@@ -5,6 +5,8 @@ import type { ReactNode } from 'react';
 
 import { Jost } from 'next/font/google';
 
+import { SiteFooter } from '@/widgets/site-footer';
+import { SiteHeader } from '@/widgets/site-header';
 import { HOTEL_NAME } from '@/shared/config';
 
 import { Providers } from './providers';
@@ -19,8 +21,12 @@ type RootLayoutProps = Readonly<{ children: ReactNode }>;
 
 const RootLayout = ({ children }: RootLayoutProps) => (
   <html lang="en" className={jost.variable}>
-    <body>
-      <Providers>{children}</Providers>
+    <body className="flex min-h-screen flex-col">
+      <Providers>
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+      </Providers>
     </body>
   </html>
 );

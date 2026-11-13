@@ -1,5 +1,5 @@
 export { parseInitialEmail, parseResetCode } from './lib/reset-link-params';
-export { parseReturnPath } from './lib/return-path';
+export { buildPathWithReturn, parseReturnPath } from './lib/return-path';
 export { watchSession } from './model/session-sync';
 export { AccountGuard } from './ui/account-guard';
 export { NewPasswordForm } from './ui/new-password-form';

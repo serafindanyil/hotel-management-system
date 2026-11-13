@@ -10,7 +10,7 @@ import { useAccountGuard } from '../model/use-account-guard';
 import { SyncFailedPanel } from './sync-failed-panel';
 
 const renderGuardFrame = (content: ReactNode) => (
-  <main className="flex min-h-screen items-center justify-center px-4">{content}</main>
+  <main className="flex flex-1 items-center justify-center px-4">{content}</main>
 );
 
 export const AccountGuard = ({ children }: AccountGuardProps) => {
