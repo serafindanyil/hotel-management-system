@@ -1,3 +1,7 @@
-import { HomePage } from '@/page/home';
+import type { Metadata } from 'next';
 
-export default HomePage;
+import { LANDING_METADATA, LandingPage } from '@/page/landing';
+
+export const metadata: Metadata = LANDING_METADATA;
+
+export default LandingPage;
