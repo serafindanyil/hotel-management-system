@@ -1,3 +1,7 @@
-import { HomePage } from '@/page/home';
+import { redirect } from 'next/navigation';
 
-export default HomePage;
+import { ROUTES } from '@/shared/config';
+
+const ManagementHomeRoute = () => redirect(ROUTES.rooms);
+
+export default ManagementHomeRoute;

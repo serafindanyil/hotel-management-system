@@ -1,7 +1,10 @@
 import { ManagerGuard } from '@/modules/auth';
+import { ManagementShell } from '@/modules/navigation';
 
 const ManagementLayout = ({ children }: LayoutProps<'/'>) => (
-  <ManagerGuard>{children}</ManagerGuard>
+  <ManagerGuard>
+    <ManagementShell>{children}</ManagementShell>
+  </ManagerGuard>
 );
 
 export default ManagementLayout;

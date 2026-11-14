@@ -10,9 +10,16 @@ const SECURITY_HEADERS = [
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
 ];
 
+const PHOTO_BASE_URL = process.env.PHOTO_PUBLIC_BASE_URL;
+const TRAILING_SLASH_PATTERN = /\/+$/;
+
+const buildPhotoPatterns = (): URL[] =>
+  PHOTO_BASE_URL ? [new URL(`${PHOTO_BASE_URL.replace(TRAILING_SLASH_PATTERN, '')}/**`)] : [];
+
 const nextConfig: NextConfig = {
   output: 'standalone',
   outputFileTracingRoot: WORKSPACE_ROOT,
+  images: { remotePatterns: buildPhotoPatterns() },
   headers: async () => [{ source: '/:path*', headers: SECURITY_HEADERS }],
 };
 

@@ -2,10 +2,10 @@
 
 import type { FormEvent } from 'react';
 
+import { resolveFieldError } from '@/shared/lib';
 import { Button, TextField } from '@/shared/ui';
 
 import { SIGN_IN_FORM_COPY } from '../config/auth-copy';
-import { resolveFieldError } from '../lib/resolve-field-error';
 import { useSignInForm } from '../model/use-sign-in-form';
 import { AuthErrorBanner } from './auth-error-banner';
 
