@@ -21,7 +21,15 @@ export const RoomPhoto = ({
 }: RoomPhotoProps) => (
   <div className={cn('relative w-full overflow-hidden', RATIO_CLASSES[ratio], className)}>
     {src ? (
-      <Image src={src} alt={alt} fill sizes={sizes} priority={isPriority} className="object-cover" />
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes={sizes}
+        priority={isPriority}
+        draggable={false}
+        className="object-cover"
+      />
     ) : (
       <RoomPhotoPlaceholder />
     )}

@@ -1,5 +1,4 @@
 export const ROOM_CARD_COPY = {
-  viewRoom: 'View room',
   more: 'more',
   roomWord: 'room',
   guestsPrefix: 'Up to',

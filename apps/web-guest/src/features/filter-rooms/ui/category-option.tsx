@@ -5,7 +5,7 @@ const OPTION_STYLES = {
     label:
       'inline-flex min-h-touch-target cursor-pointer items-center gap-sm text-body-md text-neutral-300',
     input:
-      'size-5 shrink-0 cursor-pointer accent-primary-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300',
+      'size-4 shrink-0 cursor-pointer accent-primary-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300',
     text: '',
   },
   sheet: {

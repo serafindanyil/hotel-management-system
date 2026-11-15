@@ -49,14 +49,11 @@ export const RoomCard = ({ room }: RoomCardProps) => {
             )}
           </ul>
         </div>
-        <div className="flex items-baseline justify-between gap-sm">
-          <Price
-            amountMinor={room.nightlyPrice.amountMinor}
-            isPerNight
-            className="text-body-lg font-medium text-primary-300 tabular-nums"
-          />
-          <span className="text-label-md text-primary-400">{ROOM_CARD_COPY.viewRoom}</span>
-        </div>
+        <Price
+          amountMinor={room.nightlyPrice.amountMinor}
+          isPerNight
+          className="whitespace-nowrap text-price-md font-semibold text-primary-300 tabular-nums"
+        />
       </div>
     </Link>
   );
