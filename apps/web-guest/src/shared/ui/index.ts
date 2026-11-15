@@ -8,6 +8,7 @@ export { CenteredCard } from './centered-card';
 export { Checkbox } from './checkbox';
 export { Dialog } from './dialog';
 export { Icon } from './icon';
+export { LogoMark } from './logo-mark';
 export { LinkButton } from './link-button';
 export { NumberStepper } from './number-stepper';
 export { PasswordField } from './password-field';

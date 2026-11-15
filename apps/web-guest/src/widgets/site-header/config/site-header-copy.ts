@@ -11,7 +11,6 @@ export const SITE_HEADER_COPY = {
   signIn: 'Sign in',
   signUp: 'Sign up',
   accountMenu: 'My account',
-  sessionLoading: 'Loading your account',
 } as const;
 
 export const ACCOUNT_MENU_LINKS = [

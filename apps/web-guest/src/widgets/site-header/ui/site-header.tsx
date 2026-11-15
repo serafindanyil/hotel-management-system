@@ -17,14 +17,15 @@ export const SiteHeader = () => {
   return (
     <header
       className={cn(
-        'sticky top-0 z-30 border-b transition-colors duration-200 ease-state-change',
+        'sticky top-0 z-30 h-header border-b',
+        state.animatesColour && 'transition-colors duration-state-change ease-state-change',
         state.isOverHero && '-mb-header',
         state.isSolid
           ? 'border-neutral-400 bg-neutral-500'
           : 'border-surface-100/20 bg-transparent',
       )}
     >
-      <div className="mx-auto flex h-header max-w-container items-center justify-between px-margin-sm lg:px-margin">
+      <div className="mx-auto flex h-full max-w-container items-center justify-between px-margin-sm lg:px-margin">
         <HeaderLogo />
         <MenuToggle isOpen={state.isMenuOpen} onToggle={actions.toggleMenu} />
         <nav
