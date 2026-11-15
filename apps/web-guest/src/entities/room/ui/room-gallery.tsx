@@ -24,7 +24,7 @@ export const RoomGallery = ({ photos, title }: RoomGalleryProps) => {
         aria-label={`${ROOM_GALLERY_COPY.openViewer}, ${counter}`}
         onClick={gallery.actions.openViewer}
         {...gallery.actions.swipeHandlers}
-        className="relative block w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300"
+        className="relative block w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300"
       >
         <RoomPhoto
           src={photo.url}

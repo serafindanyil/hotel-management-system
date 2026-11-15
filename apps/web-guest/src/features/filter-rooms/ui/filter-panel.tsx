@@ -17,7 +17,7 @@ export const FilterPanel = () => {
         <button
           type="button"
           onClick={actions.clear}
-          className="text-body-sm text-primary-400 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300 lg:hover:underline"
+          className="text-body-sm text-primary-400 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300 lg:hover:underline"
         >
           {FILTER_ROOMS_COPY.clear}
         </button>

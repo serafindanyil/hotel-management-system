@@ -7,7 +7,7 @@ export const StatusPage = ({ title, text, children }: StatusPageProps) => (
         aria-hidden
         viewBox="0 0 240 280"
         fill="none"
-        className="mx-auto w-full max-w-75 lg:col-span-5 lg:max-w-105"
+        className="mx-auto w-full max-w-[18.75rem] lg:col-span-5 lg:max-w-[26.25rem]"
       >
         <rect x="20" y="20" width="200" height="240" className="fill-secondary-100" />
         <path

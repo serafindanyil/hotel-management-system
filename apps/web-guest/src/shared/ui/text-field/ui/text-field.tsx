@@ -7,7 +7,7 @@ import { useId } from 'react';
 import { cn } from '@/shared/lib';
 
 const INPUT_CLASS =
-  'h-touch-target w-full rounded-sm border border-neutral-100 bg-surface-100 px-3 text-body-md text-neutral-400 focus-visible:border-primary-300 focus-visible:outline-none disabled:bg-neutral-100 disabled:text-neutral-300 aria-invalid:border-error-500';
+  'h-touch-target w-full rounded-sm border border-neutral-100 bg-surface-100 px-3 text-body-md text-neutral-400 focus-visible:border-primary-300 focus-visible:outline-none disabled:bg-neutral-100 disabled:text-neutral-300 aria-[invalid=true]:border-error-500';
 
 const buildDescribedBy = (ids: (string | false)[]): string | undefined =>
   ids.filter(Boolean).join(' ') || undefined;

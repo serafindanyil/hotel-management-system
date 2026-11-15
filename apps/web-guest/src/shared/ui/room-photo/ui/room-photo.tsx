@@ -7,8 +7,8 @@ import { cn } from '@/shared/lib';
 import { RoomPhotoPlaceholder } from './room-photo-placeholder';
 
 const RATIO_CLASSES = {
-  card: 'aspect-4/3',
-  gallery: 'aspect-3/2',
+  card: 'aspect-[4/3]',
+  gallery: 'aspect-[3/2]',
 } as const satisfies Record<RoomPhotoRatio, string>;
 
 export const RoomPhoto = ({

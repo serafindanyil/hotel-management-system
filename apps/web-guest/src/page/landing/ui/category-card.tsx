@@ -7,9 +7,9 @@ import { cn } from '@/shared/lib';
 
 import { CategoryCardBody } from './category-card-body';
 
-const CARD_CLASS = 'group relative block aspect-4/3 overflow-hidden bg-dark-100';
+const CARD_CLASS = 'group relative block aspect-[4/3] overflow-hidden bg-dark-100';
 const LINK_CLASS =
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300';
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300';
 
 export const CategoryCard = (props: CategoryCardProps) => {
   if (props.state === 'comingSoon') {

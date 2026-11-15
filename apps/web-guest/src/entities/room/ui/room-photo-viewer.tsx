@@ -9,7 +9,7 @@ import { ROOM_GALLERY_COPY } from '../config/room-gallery-copy';
 import { formatPhotoAlt } from '../lib/format-room-gallery';
 
 const CONTROL_CLASS =
-  'flex size-touch-target items-center justify-center rounded-full border border-surface-100 text-surface-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-100 lg:hover:bg-surface-100/15';
+  'flex size-touch-target items-center justify-center rounded-full border border-surface-100 text-surface-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-100 lg:hover:bg-surface-100/15';
 const ARROW_CLASS = 'absolute top-1/2 -translate-y-1/2 bg-neutral-500/60 lg:bg-transparent';
 
 export const RoomPhotoViewer = ({ title, photo, gallery }: RoomPhotoViewerProps) => {

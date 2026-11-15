@@ -10,7 +10,7 @@ export const MenuToggle = ({ isOpen, onToggle }: MenuToggleProps) => (
     aria-expanded={isOpen}
     aria-controls={SITE_HEADER_COPY.menuId}
     onClick={onToggle}
-    className="inline-flex size-touch-target items-center justify-center rounded-sm text-surface-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-100 lg:hidden"
+    className="inline-flex size-touch-target items-center justify-center rounded-sm text-surface-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-100 lg:hidden"
   >
     {isOpen ? (
       <X aria-hidden strokeWidth={1.5} className="size-8" />

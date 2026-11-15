@@ -18,7 +18,7 @@ export const AccountMenu = () => {
         type="button"
         aria-expanded={menu.isOpen}
         onClick={menu.toggle}
-        className="inline-flex h-touch-target items-center gap-2 text-label-md text-surface-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-100"
+        className="inline-flex h-touch-target items-center gap-2 text-label-md text-surface-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-100"
       >
         <span
           aria-hidden

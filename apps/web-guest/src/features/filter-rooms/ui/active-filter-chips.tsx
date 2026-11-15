@@ -6,7 +6,7 @@ import { FILTER_ROOMS_COPY } from '../config/filter-rooms-copy';
 import { useRoomFilters } from '../model/use-room-filters';
 
 const CHIP_CLASS =
-  'inline-flex min-h-touch-target items-center gap-xs rounded-sm border border-neutral-100 bg-surface-100 px-sm text-label-sm text-neutral-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300 lg:min-h-8 lg:hover:border-neutral-200';
+  'inline-flex min-h-touch-target items-center gap-xs rounded-sm border border-neutral-100 bg-surface-100 px-sm text-label-sm text-neutral-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300 lg:min-h-8 lg:hover:border-neutral-200';
 
 export const ActiveFilterChips = () => {
   const { state, actions } = useRoomFilters();

@@ -20,10 +20,10 @@ export const AmenityOption = ({ amenity, isChecked, layout, onToggle }: AmenityO
       type="checkbox"
       checked={isChecked}
       onChange={onToggle}
-      className={`size-5 shrink-0 cursor-pointer accent-primary-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300 ${INPUT_CLASSES[layout]}`}
+      className={`size-5 shrink-0 cursor-pointer accent-primary-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300 ${INPUT_CLASSES[layout]}`}
     />
     <span className="inline-flex items-center gap-sm">
-      <Icon name={AMENITY_ICONS[amenity]} className="size-4.5 text-primary-300" />
+      <Icon name={AMENITY_ICONS[amenity]} className="size-[1.125rem] text-primary-300" />
       {AMENITY_LABELS[amenity]}
     </span>
   </label>

@@ -25,9 +25,9 @@ export const FilterSheet = ({ resultCount }: FilterSheetProps) => {
         type="button"
         aria-haspopup="dialog"
         onClick={sheet.actions.open}
-        className="inline-flex h-touch-target items-center justify-center gap-sm rounded-sm border border-neutral-200 bg-surface-100 px-md text-label-md text-neutral-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300 lg:hidden"
+        className="inline-flex h-touch-target items-center justify-center gap-sm rounded-sm border border-neutral-200 bg-surface-100 px-md text-label-md text-neutral-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300 lg:hidden"
       >
-        <Icon name="tune" className="size-4.5 text-primary-300" />
+        <Icon name="tune" className="size-[1.125rem] text-primary-300" />
         {buttonLabel}
       </button>
       <Dialog
@@ -45,7 +45,7 @@ export const FilterSheet = ({ resultCount }: FilterSheetProps) => {
             <button
               type="button"
               onClick={actions.clear}
-              className="min-h-touch-target text-body-md text-primary-400 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300"
+              className="min-h-touch-target text-body-md text-primary-400 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300"
             >
               {FILTER_ROOMS_COPY.clearAll}
             </button>
@@ -53,7 +53,7 @@ export const FilterSheet = ({ resultCount }: FilterSheetProps) => {
               type="button"
               aria-label={FILTER_ROOMS_COPY.closeSheet}
               onClick={sheet.actions.close}
-              className="inline-flex size-touch-target items-center justify-center rounded-sm text-neutral-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300"
+              className="inline-flex size-touch-target items-center justify-center rounded-sm text-neutral-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300"
             >
               <Icon name="close" className="size-6" />
             </button>

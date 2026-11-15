@@ -8,7 +8,7 @@ import { Icon } from '@/shared/ui';
 import { EXTRA_ICONS, LANDING_PAGE_COPY as COPY } from '../config/landing-page-copy';
 
 const PANEL_CLASS =
-  'flex aspect-square items-center justify-center bg-linear-to-br from-primary-500 to-neutral-500 text-primary-200';
+  'flex aspect-square items-center justify-center bg-gradient-to-br from-primary-500 to-neutral-500 text-primary-200';
 
 export const ExtrasSection = () => (
   <section className="bg-dark-100 py-2xl">

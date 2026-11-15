@@ -5,13 +5,13 @@ const OPTION_STYLES = {
     label:
       'inline-flex min-h-touch-target cursor-pointer items-center gap-sm text-body-md text-neutral-300',
     input:
-      'size-5 shrink-0 cursor-pointer accent-primary-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300',
+      'size-5 shrink-0 cursor-pointer accent-primary-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300',
     text: '',
   },
   sheet: {
     label: 'cursor-pointer',
     input: 'peer sr-only',
-    text: 'flex h-touch-target items-center justify-center rounded-sm border border-neutral-200 bg-surface-100 px-3 text-label-md text-neutral-300 transition-colors peer-checked:border-primary-300 peer-checked:bg-primary-300 peer-checked:text-surface-100 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary-300',
+    text: 'flex h-touch-target items-center justify-center rounded-sm border border-neutral-200 bg-surface-100 px-3 text-label-md text-neutral-300 transition-colors peer-checked:border-primary-300 peer-checked:bg-primary-300 peer-checked:text-surface-100 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary-300',
   },
 } as const;
 

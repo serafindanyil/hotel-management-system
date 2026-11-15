@@ -8,7 +8,7 @@ export const HeaderLogo = () => (
   <Link
     href={ROUTES.home}
     aria-label={SITE_HEADER_COPY.logoLabel}
-    className="inline-flex h-touch-target items-center gap-3 text-surface-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-100"
+    className="inline-flex h-touch-target items-center gap-3 text-surface-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-100"
   >
     <svg
       aria-hidden

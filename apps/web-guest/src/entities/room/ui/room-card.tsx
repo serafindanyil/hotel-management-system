@@ -26,7 +26,7 @@ export const RoomCard = ({ room }: RoomCardProps) => {
   return (
     <Link
       href={`${ROUTES.rooms}/${room.id}`}
-      className="flex h-full flex-col border border-neutral-100 bg-surface-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300"
+      className="flex h-full flex-col border border-neutral-100 bg-surface-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300"
     >
       <RoomPhoto src={room.firstPhoto?.url} alt={title} sizes={PHOTO_SIZES} />
       <div className="flex flex-1 flex-col justify-between gap-md p-lg">

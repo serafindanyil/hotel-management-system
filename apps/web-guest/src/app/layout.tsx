@@ -11,7 +11,7 @@ import { HOTEL_NAME } from '@/shared/config';
 
 import { Providers } from './providers';
 
-const jost = Jost({ subsets: ['latin'], weight: ['300', '400', '500'], variable: '--font-jost' });
+const jost = Jost({ subsets: ['latin'], weight: ['300', '400', '500', '600'], variable: '--font-jost' });
 
 export const metadata: Metadata = {
   title: HOTEL_NAME,

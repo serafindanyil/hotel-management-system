@@ -18,14 +18,14 @@ export const RoomFacts = ({ room }: RoomFactsProps) => (
       </h1>
       <p className="flex flex-wrap items-center gap-x-md gap-y-xs text-body-lg font-medium text-neutral-400">
         <span className="inline-flex items-center gap-sm">
-          <Icon name="bed" className="size-5.5 text-primary-300" />
+          <Icon name="bed" className="size-[1.375rem] text-primary-300" />
           {formatBedCount(room.beds)}
         </span>
         <span aria-hidden className="text-neutral-200">
           ·
         </span>
         <span className="inline-flex items-center gap-sm">
-          <Icon name="guests" className="size-5.5 text-primary-300" />
+          <Icon name="guests" className="size-[1.375rem] text-primary-300" />
           {formatGuestCapacity(room.capacity)}
         </span>
       </p>
@@ -38,7 +38,7 @@ export const RoomFacts = ({ room }: RoomFactsProps) => (
             <li key={amenity} className="flex items-center gap-sm lg:gap-md">
               <Icon
                 name={AMENITY_ICONS[amenity]}
-                className="size-5.5 shrink-0 text-primary-300 lg:size-6"
+                className="size-[1.375rem] shrink-0 text-primary-300 lg:size-6"
               />
               {AMENITY_LABELS[amenity]}
             </li>

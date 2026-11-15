@@ -9,7 +9,7 @@ export const RoomDetailsSkeleton = () => (
     </div>
     <div className="mx-auto grid max-w-container items-start lg:grid-cols-12 lg:gap-gutter lg:px-margin">
       <div className="flex flex-col gap-lg lg:col-span-8 lg:gap-2xl">
-        <Skeleton className="aspect-3/2 w-full rounded-none" />
+        <Skeleton className="aspect-[3/2] w-full rounded-none" />
         <div className="flex flex-col gap-md px-margin-sm lg:px-0">
           <Skeleton className="h-5 w-20" />
           <Skeleton className="h-9 w-64" />

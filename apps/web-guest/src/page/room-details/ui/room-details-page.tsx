@@ -26,10 +26,10 @@ export const RoomDetailsPage = async ({ roomId }: RoomDetailsPageProps) => {
           href={ROUTES.rooms}
           className="-ml-2.5 inline-flex min-h-touch-target items-center gap-xs rounded-sm px-2.5 text-title-md font-medium lg:-ml-3 lg:gap-sm lg:px-3 lg:hover:bg-secondary-100"
         >
-          <Icon name="arrowBack" className="size-5 lg:size-5.5" />
+          <Icon name="arrowBack" className="size-5 lg:size-[1.375rem]" />
           {COPY.rooms}
         </TextLink>
-        <Icon name="chevronRight" className="size-5 shrink-0 text-neutral-300 lg:size-5.5" />
+        <Icon name="chevronRight" className="size-5 shrink-0 text-neutral-300 lg:size-[1.375rem]" />
         <span aria-current="page" className="min-w-0 truncate text-neutral-300">
           {title}
         </span>

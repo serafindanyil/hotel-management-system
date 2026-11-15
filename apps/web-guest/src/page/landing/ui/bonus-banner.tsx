@@ -16,7 +16,7 @@ export const BonusBanner = () => {
       <div className="mx-auto grid max-w-container items-center gap-md px-margin-sm lg:grid-cols-2 lg:gap-gutter lg:px-margin">
         <div
           aria-hidden
-          className="flex aspect-square items-center justify-center bg-linear-to-br from-secondary-200 to-secondary-300 text-secondary-500"
+          className="flex aspect-square items-center justify-center bg-gradient-to-br from-secondary-200 to-secondary-300 text-secondary-500"
         >
           <Icon name="star" className="size-20" />
         </div>
