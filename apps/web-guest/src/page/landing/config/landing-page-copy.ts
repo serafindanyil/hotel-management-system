@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { AdditionalServiceKind } from '@/entities/additional-service';
+import type { RoomCategory } from '@/entities/room';
 import type { IconName } from '@/shared/ui';
 
 import { HOTEL_NAME } from '@/shared/config';
@@ -7,6 +8,7 @@ import { HOTEL_NAME } from '@/shared/config';
 export const LANDING_PAGE_COPY = {
   heroTitle: `Your stay at ${HOTEL_NAME}`,
   heroSubtitle: 'Book online in a minute. Pay when you arrive.',
+  searchRooms: 'Search rooms',
   browseRooms: 'Browse all rooms',
   stepsLabel: 'How booking works',
   categoriesTitle: 'Rooms for every trip',
@@ -44,6 +46,21 @@ export const CATEGORY_DESCRIPTIONS = {
   STANDARD: 'More space and comfort for a relaxed stay.',
   LUXURY: 'Our most spacious rooms, with every amenity.',
 } as const;
+
+export const CATEGORY_FALLBACK_PHOTOS = {
+  ECONOMY: '/images/room-economy.jpg',
+  STANDARD: '/images/room-standard.jpg',
+  LUXURY: '/images/room-deluxe.jpg',
+} as const satisfies Record<RoomCategory, string>;
+
+export const EXTRA_PHOTOS = {
+  breakfast: '/images/extras-breakfast.jpg',
+  spa: '/images/extras-spa.jpg',
+} as const;
+
+export const HERO_PHOTO = '/images/hero-lobby.jpg';
+
+export const REWARDS_PHOTO = '/images/rewards-tray.jpg';
 
 export const LANDING_METADATA = {
   title: `${HOTEL_NAME} — book your room online`,

@@ -1,27 +1,39 @@
-import { ROUTES } from '@/shared/config';
-import { cn } from '@/shared/lib';
-import { Icon, LinkButton } from '@/shared/ui';
+import Image from 'next/image';
 
-import { LANDING_PAGE_COPY as COPY } from '../config/landing-page-copy';
+import { DateSearchForm } from '@/features/search-dates';
+import { ROUTES } from '@/shared/config';
+import { LinkButton, Icon } from '@/shared/ui';
+
+import { HERO_PHOTO, LANDING_PAGE_COPY as COPY } from '../config/landing-page-copy';
+
+const HERO_SECTION_CLASS =
+  'relative flex min-h-hero-mobile flex-col justify-center overflow-hidden pt-header text-surface-100 lg:min-h-hero-desktop';
+const BROWSE_LINK_CLASS =
+  'w-full text-body-md lg:w-auto lg:self-start lg:border-0 lg:px-0 lg:hover:bg-transparent lg:hover:underline';
 
 export const HeroSection = () => (
-  <section className="relative flex min-h-[54.5rem] flex-col justify-center bg-gradient-to-br from-dark-100 via-neutral-500 to-neutral-500 pt-header text-surface-100 lg:min-h-[46.25rem]">
-    <div className="absolute inset-0 bg-overlay" aria-hidden />
-    <div className="relative mx-auto flex w-full max-w-container flex-col items-start gap-lg px-margin-sm py-lg lg:px-margin lg:py-2xl">
-      <div className="flex max-w-hero flex-col gap-sm lg:gap-md">
-        <h1 className="text-display-mobile text-balance lg:text-display">{COPY.heroTitle}</h1>
-        <p className="text-body-lg text-secondary-100 lg:text-title-md">{COPY.heroSubtitle}</p>
+  <section className={HERO_SECTION_CLASS}>
+    <Image
+      src={HERO_PHOTO}
+      alt=""
+      fill
+      priority
+      sizes="100vw"
+      className="object-cover"
+    />
+    <div aria-hidden className="absolute inset-0 bg-overlay" />
+    <div className="relative mx-auto flex w-full max-w-container flex-col px-margin-sm py-lg lg:px-margin lg:py-2xl">
+      <div className="flex w-full max-w-hero flex-col gap-lg">
+        <div className="flex flex-col gap-sm lg:gap-md">
+          <h1 className="text-display-mobile text-balance lg:text-display">{COPY.heroTitle}</h1>
+          <p className="text-body-lg text-secondary-100 lg:text-title-md">{COPY.heroSubtitle}</p>
+        </div>
+        <DateSearchForm submitLabel={COPY.searchRooms} />
+        <LinkButton href={ROUTES.rooms} variant="outlineLight" className={BROWSE_LINK_CLASS}>
+          {COPY.browseRooms}
+          <Icon name="arrow" className="size-5" />
+        </LinkButton>
       </div>
-      <LinkButton
-        href={ROUTES.rooms}
-        variant="outlineLight"
-        className={cn(
-          'w-full lg:w-auto lg:border-0 lg:px-0 lg:hover:bg-transparent lg:hover:underline',
-        )}
-      >
-        {COPY.browseRooms}
-        <Icon name="arrow" className="size-5" />
-      </LinkButton>
     </div>
   </section>
 );

@@ -8,7 +8,7 @@ export const StepsSection = () => (
       {BOOKING_STEPS.map(({ key, title, icon }) => (
         <li key={key} className="flex justify-center px-lg py-sm lg:py-xs">
           <div className="flex w-64 items-center gap-md lg:w-auto">
-            <Icon name={icon} className="size-7 shrink-0 text-secondary-500 lg:size-8" />
+            <Icon name={icon} className="size-7 shrink-0 text-secondary-500 lg:size-6" />
             <h2 className="flex-1 text-center text-title-md font-medium text-secondary-500 lg:flex-none lg:text-label-md lg:tracking-wide lg:uppercase">
               {title}
             </h2>

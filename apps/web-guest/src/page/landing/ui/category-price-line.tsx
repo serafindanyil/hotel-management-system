@@ -7,7 +7,7 @@ import { Price, Skeleton } from '@/shared/ui';
 import { LANDING_PAGE_COPY as COPY } from '../config/landing-page-copy';
 
 const BADGE_CLASS =
-  'absolute top-md right-md z-10 rounded-sm px-sm py-xs text-label-sm text-surface-100 tabular-nums lg:top-4 lg:right-4';
+  'absolute top-md right-md z-10 rounded-sm px-sm py-xs text-label-sm text-surface-100 tabular-nums';
 
 export const CategoryPriceLine = ({ state, amountMinor }: PriceLineProps): ReactNode => {
   if (state === 'loading') return <Skeleton className="absolute top-md right-md z-10 h-6 w-28" />;
@@ -17,7 +17,7 @@ export const CategoryPriceLine = ({ state, amountMinor }: PriceLineProps): React
   return (
     <p className={`${BADGE_CLASS} bg-error-500`}>
       {`${COPY.fromPrice} `}
-      <Price amountMinor={amountMinor} isPerNight />
+      <Price amountMinor={amountMinor} />
     </p>
   );
 };

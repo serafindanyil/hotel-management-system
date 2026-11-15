@@ -1,8 +1,10 @@
 'use client';
 
-import { Icon, Skeleton } from '@/shared/ui';
+import Image from 'next/image';
 
-import { LANDING_PAGE_COPY as COPY } from '../config/landing-page-copy';
+import { Skeleton } from '@/shared/ui';
+
+import { LANDING_PAGE_COPY as COPY, REWARDS_PHOTO } from '../config/landing-page-copy';
 import { formatBonusRate } from '../lib/format-bonus-rate';
 import { useBonusBanner } from '../model/use-bonus-banner';
 import { BonusAction } from './bonus-action';
@@ -13,14 +15,17 @@ export const BonusBanner = () => {
 
   return (
     <section className="bg-surface-100 py-2xl">
-      <div className="mx-auto grid max-w-container items-center gap-md px-margin-sm lg:grid-cols-2 lg:gap-gutter lg:px-margin">
-        <div
-          aria-hidden
-          className="flex aspect-square items-center justify-center bg-gradient-to-br from-secondary-200 to-secondary-300 text-secondary-500"
-        >
-          <Icon name="star" className="size-20" />
+      <div className="mx-auto grid max-w-container items-center gap-md px-margin-sm lg:grid-cols-12 lg:gap-gutter lg:px-margin">
+        <div aria-hidden className="relative aspect-square overflow-hidden lg:col-span-6">
+          <Image
+            src={REWARDS_PHOTO}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover"
+          />
         </div>
-        <div className="flex flex-col items-stretch gap-lg lg:items-start lg:pl-lg">
+        <div className="flex flex-col items-stretch gap-lg lg:col-span-6 lg:items-start lg:pl-lg">
           <div className="flex flex-col gap-sm">
             <h2 className="text-headline-md-sm text-neutral-400 lg:text-headline-md">
               {COPY.bonusTitle}

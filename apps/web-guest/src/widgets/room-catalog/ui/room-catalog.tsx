@@ -1,28 +1,44 @@
 'use client';
 
+import Image from 'next/image';
+
 import type { RoomCatalogProps } from '../types/room-catalog-view';
 
-import { ActiveFilterChips, FilterPanel, FilterSheet } from '@/features/filter-rooms';
+import { useSearchParams } from 'next/navigation';
 
+import { ActiveFilterChips, FilterPanel, FilterSheet } from '@/features/filter-rooms';
+import { DateSearchForm, parseSearchDates } from '@/features/search-dates';
+
+import { CATALOG_BANNER_PHOTO, ROOM_CATALOG_COPY } from '../config/room-catalog-copy';
 import { formatRoomCount } from '../lib/format-room-count';
 import { useRoomCatalog } from '../model/use-room-catalog';
 import { RoomResults } from './room-results';
 
 export const RoomCatalog = ({ title }: RoomCatalogProps) => {
   const { state, actions } = useRoomCatalog();
+  const searchParams = useSearchParams();
   const count = state.view === 'ready' ? formatRoomCount(state.rooms.length) : '';
 
   return (
     <>
-      <section className="border-b border-neutral-400 bg-dark-100 py-2xl lg:py-xl">
-        <div className="mx-auto flex max-w-container items-baseline justify-between gap-lg px-margin-sm lg:px-margin">
-          <h1 className="text-headline-md text-surface-100 lg:text-headline-lg">{title}</h1>
-          <p
-            aria-live="polite"
-            className="hidden text-body-lg font-medium text-secondary-100 tabular-nums lg:block"
-          >
-            {count}
-          </p>
+      <section className="relative overflow-hidden border-b border-neutral-400 bg-dark-100 py-2xl lg:py-xl">
+        <Image src={CATALOG_BANNER_PHOTO} alt="" fill sizes="100vw" className="object-cover" />
+        <div aria-hidden className="absolute inset-0 bg-overlay" />
+        <div className="relative mx-auto flex max-w-container flex-col gap-lg px-margin-sm lg:px-margin">
+          <div className="flex items-baseline justify-between gap-lg">
+            <h1 className="text-headline-md text-surface-100 lg:text-headline-lg">{title}</h1>
+            <p
+              aria-live="polite"
+              className="hidden text-body-lg font-medium text-secondary-100 tabular-nums lg:block"
+            >
+              {count}
+            </p>
+          </div>
+          <DateSearchForm
+            submitLabel={ROOM_CATALOG_COPY.search}
+            initialDates={parseSearchDates(searchParams)}
+            currentQuery={searchParams.toString()}
+          />
         </div>
       </section>
       <section className="flex-1 py-2xl">

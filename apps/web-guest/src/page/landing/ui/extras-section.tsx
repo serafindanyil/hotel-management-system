@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 import {
   ADDITIONAL_SERVICE_KINDS,
   ADDITIONAL_SERVICE_LABELS,
@@ -5,15 +7,19 @@ import {
 } from '@/entities/additional-service';
 import { Icon } from '@/shared/ui';
 
-import { EXTRA_ICONS, LANDING_PAGE_COPY as COPY } from '../config/landing-page-copy';
+import { EXTRA_ICONS, EXTRA_PHOTOS, LANDING_PAGE_COPY as COPY } from '../config/landing-page-copy';
 
-const PANEL_CLASS =
-  'flex aspect-square items-center justify-center bg-gradient-to-br from-primary-500 to-neutral-500 text-primary-200';
+const PHOTO_BOX_CLASS = 'relative aspect-square overflow-hidden';
+const PHOTO_SIZES = '(min-width: 1024px) 28vw, 100vw';
 
 export const ExtrasSection = () => (
-  <section className="bg-dark-100 py-2xl">
-    <div className="mx-auto grid max-w-container items-center gap-lg px-margin-sm lg:grid-cols-12 lg:gap-gutter lg:px-margin">
-      <div className="flex flex-col gap-lg lg:col-span-5">
+  <section className="relative overflow-hidden bg-dark-100 py-2xl">
+    <div aria-hidden className="absolute inset-x-0 top-0 h-1/2 lg:hidden">
+      <Image src={EXTRA_PHOTOS.breakfast} alt="" fill sizes="100vw" className="object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-b from-dark-100/20 via-dark-100/70 to-dark-100" />
+    </div>
+    <div className="relative mx-auto grid max-w-container items-center gap-lg px-margin-sm lg:grid-cols-12 lg:gap-gutter lg:px-margin">
+      <div className="flex flex-col gap-lg pt-section lg:col-span-5 lg:pt-0">
         <h2 className="text-headline-md-sm text-surface-100 lg:text-headline-md">
           {COPY.extrasTitle}
         </h2>
@@ -41,11 +47,11 @@ export const ExtrasSection = () => (
         </p>
       </div>
       <div aria-hidden className="hidden grid-cols-2 items-start gap-md lg:col-span-7 lg:grid">
-        <div className={PANEL_CLASS}>
-          <Icon name="meals" className="size-16" />
+        <div className={PHOTO_BOX_CLASS}>
+          <Image src={EXTRA_PHOTOS.breakfast} alt="" fill sizes={PHOTO_SIZES} className="object-cover" />
         </div>
-        <div className={`${PANEL_CLASS} mt-6`}>
-          <Icon name="spa" className="size-16" />
+        <div className={`${PHOTO_BOX_CLASS} mt-6`}>
+          <Image src={EXTRA_PHOTOS.spa} alt="" fill sizes={PHOTO_SIZES} className="object-cover" />
         </div>
       </div>
     </div>

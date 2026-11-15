@@ -26,6 +26,8 @@ export const MAX_WIDTH_TOKENS: Record<string, string> = {
 export const HEIGHT_TOKENS: Record<string, string> = {
   'screen-safe': '100dvh',
   'screen-small': '100svh',
+  'hero-mobile': '54.5rem',
+  'hero-desktop': '46.25rem',
 };
 
 export const BOX_SHADOW_TOKENS: Record<string, string> = {
