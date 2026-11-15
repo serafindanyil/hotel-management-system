@@ -9,12 +9,13 @@ import { useState } from 'react';
 
 import { NetworkError } from '@/shared/api';
 import { buildRoomRoute } from '@/shared/config';
-import { removeFieldError } from '@/shared/lib';
+import { notifyError, notifySuccess, removeFieldError } from '@/shared/lib';
 import {
   roomManagementCreateMutationOptions,
   roomManagementUpdateMutationOptions,
 } from '@/shared/types';
 
+import { ROOM_NOTICE_COPY } from '../config/room-copy';
 import { mapRoomError } from '../lib/map-room-error';
 import { ROOM_FORM_SCHEMA } from '../lib/room-form-schema';
 import { buildRoomFormValues, buildRoomRequest, ROOM_FORM_DEFAULTS } from '../lib/room-form-values';
@@ -26,7 +27,6 @@ export const useRoomForm = ({ room }: RoomFormProps) => {
   const router = useRouter();
   const queryClient = useQueryClient();
   const [failure, setFailure] = useState<RoomFormFailure>(EMPTY_FAILURE);
-  const [isSaved, setIsSaved] = useState(false);
   const createRoom = useMutation(roomManagementCreateMutationOptions());
   const updateRoom = useMutation(roomManagementUpdateMutationOptions());
 
@@ -36,27 +36,43 @@ export const useRoomForm = ({ room }: RoomFormProps) => {
   const finishSave = async (saved: RoomDetailsResponse): Promise<void> => {
     queryClient.setQueryData(adminRoomQueryOptions(saved.id).queryKey, saved);
     await invalidateRoomQueries(queryClient);
-    if (room) setIsSaved(true);
-    else router.push(buildRoomRoute(saved.id));
+    if (room) {
+      notifySuccess(ROOM_NOTICE_COPY.saved(saved.number));
+      return;
+    }
+    notifySuccess(ROOM_NOTICE_COPY.created(saved.number));
+    router.push(buildRoomRoute(saved.id));
+  };
+
+  const applyFailure = (next: RoomFormFailure): void => {
+    setFailure({ fieldErrors: next.fieldErrors });
+    if (next.message) notifyError(next.message);
   };
 
   const submitValues = async (values: RoomFormValues): Promise<void> => {
     setFailure(EMPTY_FAILURE);
-    setIsSaved(false);
     try {
       await finishSave(await saveRoom(buildRoomRequest(values)));
     } catch (error) {
       if (error instanceof NetworkError) await invalidateRoomQueries(queryClient);
-      setFailure(mapRoomError(error));
+      applyFailure(mapRoomError(error));
     }
   };
 
   const form = useForm({
     defaultValues: room ? buildRoomFormValues(room) : ROOM_FORM_DEFAULTS,
-    validators: { onBlur: ROOM_FORM_SCHEMA, onSubmit: ROOM_FORM_SCHEMA },
+    validators: {
+      onChange: ROOM_FORM_SCHEMA,
+      onBlur: ROOM_FORM_SCHEMA,
+      onSubmit: ROOM_FORM_SCHEMA,
+    },
     onSubmit: ({ value }) => submitValues(value),
   });
   const isSubmitting = useStore(form.store, (state) => state.isSubmitting);
+  const isSchemaValid = useStore(
+    form.store,
+    (state) => ROOM_FORM_SCHEMA.safeParse(state.values).success,
+  );
 
   const handleSubmit = (): void => {
     if (!isSubmitting) void form.handleSubmit();
@@ -64,7 +80,6 @@ export const useRoomForm = ({ room }: RoomFormProps) => {
 
   const handleFieldChange = (name: RoomFieldName): void => {
     setFailure((current) => removeFieldError(current, name));
-    setIsSaved(false);
   };
 
   return {
@@ -72,8 +87,7 @@ export const useRoomForm = ({ room }: RoomFormProps) => {
     state: {
       isEdit: Boolean(room),
       isSubmitting,
-      isSaved,
-      message: failure.message,
+      isSubmitDisabled: isSubmitting || !isSchemaValid,
       fieldErrors: failure.fieldErrors,
     },
     actions: { submit: handleSubmit, changeField: handleFieldChange },

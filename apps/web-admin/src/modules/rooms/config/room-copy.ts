@@ -1,3 +1,5 @@
+import { ROOM_DESCRIPTION_MAX_LENGTH, ROOM_PEOPLE_RANGE } from './room-form-rules';
+
 export const ROOMS_COPY = {
   title: 'Rooms',
   newRoom: 'New room',
@@ -36,12 +38,27 @@ export const ROOM_FORM_COPY = {
   creating: 'Creating…',
   save: 'Save',
   saving: 'Saving…',
-  saved: 'Room saved.',
+} as const;
+
+export const ROOM_NOTICE_COPY = {
+  created: (number: string) => `Room ${number} created.`,
+  saved: (number: string) => `Room ${number} saved.`,
+  withdrawn: (number: string) => `Room ${number} withdrawn.`,
+  restored: (number: string) => `Room ${number} back on sale.`,
+  photoUploaded: 'Photo uploaded.',
+  photoRemoved: 'Photo removed.',
 } as const;
 
 export const ROOM_VALIDATION_MESSAGES = {
+  numberRequired: 'Enter a room number.',
+  numberInvalid: 'Use 1 to 10 letters, digits or hyphens.',
+  descriptionRequired: 'Enter a description.',
+  descriptionTooLong: `Use at most ${ROOM_DESCRIPTION_MAX_LENGTH} characters.`,
   priceInvalid: 'Enter the price in hryvnias, like 1500 or 1500.50.',
+  priceRange: 'Enter a price from 0.01 to 100000 hryvnias.',
   wholeNumber: 'Enter a whole number.',
+  peopleRange: `Enter a number from ${ROOM_PEOPLE_RANGE.min} to ${ROOM_PEOPLE_RANGE.max}.`,
+  amenitiesRepeated: 'Choose each amenity once.',
 } as const;
 
 export const ROOM_STATUS_COPY = {

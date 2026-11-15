@@ -12,7 +12,7 @@ export const ServiceStatusButton = ({
   serviceName,
   isOnSale,
 }: ServiceStatusButtonProps) => {
-  const { state, actions } = useServiceStatusAction({ serviceId, isOnSale });
+  const { state, actions } = useServiceStatusAction({ serviceId, serviceName, isOnSale });
 
   return (
     <StatusActionButton

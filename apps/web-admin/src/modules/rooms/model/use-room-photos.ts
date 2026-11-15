@@ -6,9 +6,10 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import { NetworkError } from '@/shared/api';
+import { notifyError, notifySuccess } from '@/shared/lib';
 import { roomPhotosRemoveMutationOptions, roomPhotosUpload } from '@/shared/types';
 
-import { ROOM_ERROR_FALLBACK } from '../config/room-copy';
+import { ROOM_ERROR_FALLBACK, ROOM_NOTICE_COPY } from '../config/room-copy';
 import { MAX_ROOM_PHOTOS, PHOTO_UPLOAD_TIMEOUT_MS } from '../config/room-photo-rules';
 import { checkPhotoFile } from '../lib/check-photo-file';
 import { mapRoomError } from '../lib/map-room-error';
@@ -35,14 +36,20 @@ export const useRoomPhotos = ({ roomId, photos }: RoomPhotoManagerProps) => {
         throw error;
       }
     },
-    onSuccess: () => invalidateRoomQueries(queryClient),
+    onSuccess: async () => {
+      notifySuccess(ROOM_NOTICE_COPY.photoUploaded);
+      await invalidateRoomQueries(queryClient);
+    },
+    onError: (error) => notifyError(describeError(error)),
   });
   const remove = useMutation({
     ...roomPhotosRemoveMutationOptions(),
     onSuccess: async () => {
+      notifySuccess(ROOM_NOTICE_COPY.photoRemoved);
       await invalidateRoomQueries(queryClient);
       setPhotoToRemove(undefined);
     },
+    onError: (error) => notifyError(describeError(error)),
   });
 
   const startUpload = (file: File): void => {
@@ -80,18 +87,16 @@ export const useRoomPhotos = ({ roomId, photos }: RoomPhotoManagerProps) => {
   };
 
   const isLimitReached = photos.length >= MAX_ROOM_PHOTOS;
-  const uploadError = upload.error ? describeError(upload.error) : undefined;
 
   return {
     state: {
       isUploadDisabled: upload.isPending || isLimitReached,
       isLimitReached,
       isUploading: upload.isPending,
-      canRetry: Boolean(uploadError),
-      uploadError: checkError ?? uploadError,
+      canRetry: upload.isError,
+      checkError,
       photoToRemove,
       isRemoving: remove.isPending,
-      removeError: remove.error ? describeError(remove.error) : undefined,
     },
     actions: {
       fileChange: handleFileChange,

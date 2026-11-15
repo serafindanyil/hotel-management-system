@@ -12,6 +12,9 @@ export {
   DialogTitle,
 } from './dialog';
 export { ErrorState } from './error-state';
+export { FieldError } from './field-error';
+export { FieldFrame } from './field-frame';
+export { FieldLabel } from './field-label';
 export { Input } from './input';
 export { Label } from './label';
 export { LoadingState } from './loading-state';

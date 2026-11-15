@@ -15,8 +15,10 @@ export type StatusActionButtonProps = {
   isOnSale: boolean;
   subject: string;
   copy: StatusActionCopy;
-  state: { isOpen: boolean; isPending: boolean; errorMessage?: string };
+  state: { isOpen: boolean; isPending: boolean };
   actions: { openChange: (open: boolean) => void; confirm: () => void };
 };
 
 export type StatusBadgeProps = { isOnSale: boolean; onSaleLabel: string; offSaleLabel: string };
+
+export type StatusActionMessages = { withdrawn: string; restored: string };

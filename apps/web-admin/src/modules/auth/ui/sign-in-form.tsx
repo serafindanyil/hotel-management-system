@@ -24,6 +24,7 @@ export const SignInForm = () => {
         {(field) => (
           <TextField
             label={SIGN_IN_FORM_COPY.emailLabel}
+            isRequired
             type="email"
             autoComplete="email"
             autoFocus
@@ -39,6 +40,7 @@ export const SignInForm = () => {
         {(field) => (
           <TextField
             label={SIGN_IN_FORM_COPY.passwordLabel}
+            isRequired
             type="password"
             autoComplete="current-password"
             name={field.name}

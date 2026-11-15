@@ -4,7 +4,7 @@ import type { FormEvent } from 'react';
 import type { RoomFormProps } from '../types/room-ui-props';
 
 import { resolveFieldError } from '@/shared/lib';
-import { Alert, AlertDescription, Button, TextField } from '@/shared/ui';
+import { Button, TextField } from '@/shared/ui';
 
 import { ROOM_FORM_COPY } from '../config/room-copy';
 import { useRoomForm } from '../model/use-room-form';
@@ -31,17 +31,13 @@ export const RoomForm = ({ room }: RoomFormProps) => {
 
   return (
     <form noValidate onSubmit={handleSubmit} className="grid max-w-xl gap-4">
-      {state.message && (
-        <Alert variant="destructive">
-          <AlertDescription>{state.message}</AlertDescription>
-        </Alert>
-      )}
       {TEXT_FIELDS.map(({ name, label, inputMode }) => (
         <form.Field key={name} name={name}>
           {(field) => (
             <TextField
               label={label}
               inputMode={inputMode}
+              isRequired
               name={field.name}
               value={field.state.value}
               onChange={(event) => {
@@ -58,7 +54,8 @@ export const RoomForm = ({ room }: RoomFormProps) => {
         {(field) => (
           <RoomCategoryField
             value={field.state.value}
-            error={state.fieldErrors.category}
+            error={state.fieldErrors.category ?? resolveFieldError(field.state.meta)}
+            isRequired
             onChange={(value) => {
               actions.changeField('category');
               field.handleChange(value);
@@ -70,7 +67,7 @@ export const RoomForm = ({ room }: RoomFormProps) => {
         {(field) => (
           <RoomAmenitiesField
             value={field.state.value}
-            error={state.fieldErrors.amenities}
+            error={state.fieldErrors.amenities ?? resolveFieldError(field.state.meta)}
             onChange={(value) => {
               actions.changeField('amenities');
               field.handleChange(value);
@@ -82,7 +79,8 @@ export const RoomForm = ({ room }: RoomFormProps) => {
         {(field) => (
           <RoomDescriptionField
             value={field.state.value}
-            error={state.fieldErrors.description}
+            error={state.fieldErrors.description ?? resolveFieldError(field.state.meta)}
+            isRequired
             onChange={(value) => {
               actions.changeField('description');
               field.handleChange(value);
@@ -91,15 +89,10 @@ export const RoomForm = ({ room }: RoomFormProps) => {
           />
         )}
       </form.Field>
-      <div className="flex items-center gap-3">
-        <Button type="submit" disabled={state.isSubmitting}>
+      <div>
+        <Button type="submit" disabled={state.isSubmitDisabled}>
           {state.isSubmitting ? busyLabel : submitLabel}
         </Button>
-        {state.isSaved && (
-          <span role="status" className="text-sm text-muted-foreground">
-            {ROOM_FORM_COPY.saved}
-          </span>
-        )}
       </div>
     </form>
   );

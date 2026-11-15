@@ -66,15 +66,15 @@ export const RoomPhotoManager = ({ roomId, photos }: RoomPhotoManagerProps) => {
         {state.isLimitReached && (
           <p className="text-sm text-muted-foreground">{ROOM_PHOTO_COPY.limitReached}</p>
         )}
+        {state.canRetry && (
+          <Button type="button" variant="outline" size="sm" onClick={actions.retry}>
+            {ROOM_PHOTO_COPY.retry}
+          </Button>
+        )}
       </div>
-      {state.uploadError && (
+      {state.checkError && (
         <Alert variant="destructive">
-          <AlertDescription>{state.uploadError}</AlertDescription>
-          {state.canRetry && (
-            <Button type="button" variant="outline" size="sm" onClick={actions.retry}>
-              {ROOM_PHOTO_COPY.retry}
-            </Button>
-          )}
+          <AlertDescription>{state.checkError}</AlertDescription>
         </Alert>
       )}
       <Dialog open={Boolean(state.photoToRemove)} onOpenChange={actions.removeOpenChange}>
@@ -83,11 +83,6 @@ export const RoomPhotoManager = ({ roomId, photos }: RoomPhotoManagerProps) => {
             <DialogTitle>{ROOM_PHOTO_COPY.removeTitle}</DialogTitle>
             <DialogDescription>{ROOM_PHOTO_COPY.removeDescription}</DialogDescription>
           </DialogHeader>
-          {state.removeError && (
-            <Alert variant="destructive">
-              <AlertDescription>{state.removeError}</AlertDescription>
-            </Alert>
-          )}
           <DialogFooter>
             <Button
               variant="outline"

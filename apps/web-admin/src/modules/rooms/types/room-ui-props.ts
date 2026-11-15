@@ -12,6 +12,7 @@ export type RoomStatusBadgeProps = { isOnSale: boolean };
 export type RoomCategoryFieldProps = {
   value: RoomCategory;
   error?: string;
+  isRequired?: boolean;
   onChange: (value: RoomCategory) => void;
 };
 
@@ -24,6 +25,7 @@ export type RoomAmenitiesFieldProps = {
 export type RoomDescriptionFieldProps = {
   value: string;
   error?: string;
+  isRequired?: boolean;
   onChange: (value: string) => void;
   onBlur: () => void;
 };

@@ -2,32 +2,26 @@
 
 import type { RoomDescriptionFieldProps } from '../types/room-ui-props';
 
-import { useId } from 'react';
-
-import { Label, Textarea } from '@/shared/ui';
+import { FieldFrame, Textarea } from '@/shared/ui';
 
 import { ROOM_FORM_COPY } from '../config/room-copy';
 
 export const RoomDescriptionField = ({
   value,
   error,
+  isRequired,
   onChange,
   onBlur,
-}: RoomDescriptionFieldProps) => {
-  const id = useId();
-
-  return (
-    <div className="grid gap-2">
-      <Label htmlFor={id}>{ROOM_FORM_COPY.description}</Label>
+}: RoomDescriptionFieldProps) => (
+  <FieldFrame label={ROOM_FORM_COPY.description} error={error} isRequired={isRequired}>
+    {(control) => (
       <Textarea
-        id={id}
+        {...control}
         rows={5}
         value={value}
-        aria-invalid={Boolean(error)}
         onChange={(event) => onChange(event.target.value)}
         onBlur={onBlur}
       />
-      {error && <p className="text-sm text-destructive">{error}</p>}
-    </div>
-  );
-};
+    )}
+  </FieldFrame>
+);

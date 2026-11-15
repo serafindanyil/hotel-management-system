@@ -2,7 +2,6 @@
 
 import type { StatusActionButtonProps } from '@/shared/types';
 
-import { Alert, AlertDescription } from './alert';
 import { Button } from './button';
 import {
   Dialog,
@@ -37,11 +36,6 @@ export const StatusActionButton = ({
             <DialogTitle>{title}</DialogTitle>
             <DialogDescription>{description}</DialogDescription>
           </DialogHeader>
-          {state.errorMessage && (
-            <Alert variant="destructive">
-              <AlertDescription>{state.errorMessage}</AlertDescription>
-            </Alert>
-          )}
           <DialogFooter>
             <Button
               variant="outline"

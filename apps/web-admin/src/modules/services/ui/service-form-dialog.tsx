@@ -5,8 +5,6 @@ import type { ServiceFormDialogProps } from '../types/service-ui-props';
 
 import { resolveFieldError } from '@/shared/lib';
 import {
-  Alert,
-  AlertDescription,
   Button,
   Dialog,
   DialogContent,
@@ -41,15 +39,11 @@ export const ServiceFormDialog = ({ service, onClose }: ServiceFormDialogProps) 
           <DialogDescription>{SERVICE_FORM_COPY.description}</DialogDescription>
         </DialogHeader>
         <form noValidate onSubmit={handleSubmit} className="grid gap-4">
-          {state.message && (
-            <Alert variant="destructive">
-              <AlertDescription>{state.message}</AlertDescription>
-            </Alert>
-          )}
           <form.Field name="name">
             {(field) => (
               <TextField
                 label={SERVICE_FORM_COPY.name}
+                isRequired
                 name={field.name}
                 value={field.state.value}
                 onChange={(event) => {
@@ -65,7 +59,8 @@ export const ServiceFormDialog = ({ service, onClose }: ServiceFormDialogProps) 
             {(field) => (
               <ServiceKindField
                 value={field.state.value}
-                error={state.fieldErrors.kind}
+                error={state.fieldErrors.kind ?? resolveFieldError(field.state.meta)}
+                isRequired
                 onChange={(value) => {
                   actions.changeField('kind');
                   field.handleChange(value);
@@ -77,6 +72,7 @@ export const ServiceFormDialog = ({ service, onClose }: ServiceFormDialogProps) 
             {(field) => (
               <TextField
                 label={SERVICE_FORM_COPY.price}
+                isRequired
                 inputMode="decimal"
                 name={field.name}
                 value={field.state.value}
@@ -93,7 +89,8 @@ export const ServiceFormDialog = ({ service, onClose }: ServiceFormDialogProps) 
             {(field) => (
               <ServiceUnitField
                 value={field.state.value}
-                error={state.fieldErrors.unit}
+                error={state.fieldErrors.unit ?? resolveFieldError(field.state.meta)}
+                isRequired
                 onChange={(value) => {
                   actions.changeField('unit');
                   field.handleChange(value);
@@ -105,7 +102,7 @@ export const ServiceFormDialog = ({ service, onClose }: ServiceFormDialogProps) 
             <Button type="button" variant="outline" disabled={state.isSubmitting} onClick={onClose}>
               {SERVICE_FORM_COPY.cancel}
             </Button>
-            <Button type="submit" disabled={state.isSubmitting}>
+            <Button type="submit" disabled={state.isSubmitDisabled}>
               {state.isSubmitting ? busyLabel : submitLabel}
             </Button>
           </DialogFooter>

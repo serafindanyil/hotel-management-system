@@ -22,12 +22,14 @@ export type ServiceStatusBadgeProps = { isOnSale: boolean };
 export type ServiceKindFieldProps = {
   value: ServiceKind;
   error?: string;
+  isRequired?: boolean;
   onChange: (value: ServiceKind) => void;
 };
 
 export type ServiceUnitFieldProps = {
   value: PricingUnit;
   error?: string;
+  isRequired?: boolean;
   onChange: (value: PricingUnit) => void;
 };
 

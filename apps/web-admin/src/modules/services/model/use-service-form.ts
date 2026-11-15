@@ -1,4 +1,4 @@
-import type { CreateServiceRequest } from '@/shared/types';
+import type { CreateServiceRequest, ServiceResponse } from '@/shared/types';
 import type {
   ServiceFieldName,
   ServiceFormFailure,
@@ -10,12 +10,13 @@ import { useForm, useStore } from '@tanstack/react-form';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 
-import { removeFieldError } from '@/shared/lib';
+import { notifyError, notifySuccess, removeFieldError } from '@/shared/lib';
 import {
   serviceManagementCreateMutationOptions,
   serviceManagementUpdateMutationOptions,
 } from '@/shared/types';
 
+import { SERVICE_NOTICE_COPY } from '../config/service-copy';
 import { mapServiceError } from '../lib/map-service-error';
 import { SERVICE_FORM_SCHEMA } from '../lib/service-form-schema';
 import {
@@ -38,23 +39,43 @@ export const useServiceForm = ({ service, onClose }: ServiceFormDialogProps) => 
       ? updateService.mutateAsync({ serviceId: service.id, body })
       : createService.mutateAsync({ body });
 
+  const announceSaved = (saved: ServiceResponse): void => {
+    notifySuccess(
+      service ? SERVICE_NOTICE_COPY.saved(saved.name) : SERVICE_NOTICE_COPY.created(saved.name),
+    );
+  };
+
+  const applyFailure = (next: ServiceFormFailure): void => {
+    setFailure({ fieldErrors: next.fieldErrors });
+    if (next.message) notifyError(next.message);
+  };
+
   const submitValues = async (values: ServiceFormValues): Promise<void> => {
     setFailure(EMPTY_FAILURE);
     try {
-      await saveService(buildServiceRequest(values));
+      const saved = await saveService(buildServiceRequest(values));
       await invalidateServiceQueries(queryClient);
+      announceSaved(saved);
       onClose();
     } catch (error) {
-      setFailure(mapServiceError(error));
+      applyFailure(mapServiceError(error));
     }
   };
 
   const form = useForm({
     defaultValues: service ? buildServiceFormValues(service) : SERVICE_FORM_DEFAULTS,
-    validators: { onBlur: SERVICE_FORM_SCHEMA, onSubmit: SERVICE_FORM_SCHEMA },
+    validators: {
+      onChange: SERVICE_FORM_SCHEMA,
+      onBlur: SERVICE_FORM_SCHEMA,
+      onSubmit: SERVICE_FORM_SCHEMA,
+    },
     onSubmit: ({ value }) => submitValues(value),
   });
   const isSubmitting = useStore(form.store, (state) => state.isSubmitting);
+  const isSchemaValid = useStore(
+    form.store,
+    (state) => SERVICE_FORM_SCHEMA.safeParse(state.values).success,
+  );
 
   const handleSubmit = (): void => {
     if (!isSubmitting) void form.handleSubmit();
@@ -73,7 +94,7 @@ export const useServiceForm = ({ service, onClose }: ServiceFormDialogProps) => 
     state: {
       isEdit: Boolean(service),
       isSubmitting,
-      message: failure.message,
+      isSubmitDisabled: isSubmitting || !isSchemaValid,
       fieldErrors: failure.fieldErrors,
     },
     actions: { submit: handleSubmit, changeField: handleFieldChange, openChange: handleOpenChange },
