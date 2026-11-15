@@ -7,7 +7,6 @@ export const SITE_FOOTER_COPY = {
   accountTitle: 'Guest account',
   deskTitle: 'Hotel desk',
   copyrightSuffix: `${HOTEL_NAME}. All rights reserved.`,
-  settingsLoading: 'Loading hotel hours',
   checkInLabel: 'Check-in',
   checkOutLabel: 'Check-out',
   payAtHotel: 'Pay at the hotel',

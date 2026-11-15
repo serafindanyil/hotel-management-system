@@ -6,7 +6,7 @@ export const FooterLink = ({ href, label }: FooterLinkProps) => (
   <li>
     <TextLink
       href={href}
-      className="inline-flex min-h-touch-target items-center text-neutral-200 lg:hover:text-secondary-100"
+      className="inline-flex min-h-touch-target items-center text-body-lg text-neutral-200 hover:text-secondary-100 hover:underline lg:min-h-0"
     >
       {label}
     </TextLink>

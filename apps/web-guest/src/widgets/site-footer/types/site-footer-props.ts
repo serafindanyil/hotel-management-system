@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import type { PublicSettings } from './public-settings';
+
 export type FooterLinkProps = { href: string; label: string };
 
 export type FooterLinkGroupProps = {
@@ -8,3 +10,5 @@ export type FooterLinkGroupProps = {
   className?: string;
   children?: ReactNode;
 };
+
+export type SiteFooterProps = { settings: PublicSettings | null };

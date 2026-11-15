@@ -24,7 +24,11 @@ export type Endpoint<
   response: TResponse;
 };
 
-export type RequestOptions = { signal?: AbortSignal; timeoutMs?: number };
+export type RequestOptions = {
+  signal?: AbortSignal;
+  timeoutMs?: number;
+  revalidateSeconds?: number;
+};
 
 export type EndpointInput<TEndpoint extends Endpoint> = z.input<TEndpoint['input']>;
 
@@ -114,6 +118,9 @@ const resolveInit = async (
   };
 };
 
+const withRevalidation = (init: RequestInit, revalidateSeconds?: number): RequestInit =>
+  revalidateSeconds === undefined ? init : { ...init, next: { revalidate: revalidateSeconds } };
+
 const parseInputValues = (endpoint: Endpoint, input: unknown): InputValues => {
   const values: unknown = endpoint.input.parse(input ?? {});
   return isRecord(values) ? values : {};
@@ -159,7 +166,10 @@ export const callEndpoint = async <TInput extends z.ZodType, TResponse extends z
   const values = parseInputValues(endpoint, input);
   const request = createRequestSignal(options.signal, options.timeoutMs);
   try {
-    const init = await resolveInit(endpoint, values, request.signal);
+    const init = withRevalidation(
+      await resolveInit(endpoint, values, request.signal),
+      options.revalidateSeconds,
+    );
     const response = await sendRequest(buildUrl(endpoint, values), init, request.signal);
     if (!response.ok) throw await buildApiError(response, request.signal);
     return await parseResponse(endpoint.response, response, request.signal);
