@@ -8,4 +8,10 @@ export const NOT_FOUND_PAGE_COPY = {
   metadataTitle: 'Page not found',
 } as const;
 
+export const NOT_FOUND_ILLUSTRATION = {
+  src: '/images/not-found.svg',
+  width: 778,
+  height: 915,
+} as const;
+
 export const NOT_FOUND_PAGE_METADATA = buildPrivatePageMetadata(NOT_FOUND_PAGE_COPY.metadataTitle);
