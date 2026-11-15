@@ -1,15 +1,15 @@
 import { useQuery } from '@tanstack/react-query';
 
 import { useSession } from '@/entities/user';
+import { SETTINGS_STALE_TIME_MS } from '@/shared/config';
 import { settingsReadPublicQueryOptions } from '@/shared/types';
 
-import { LANDING_STALE_TIME_MS } from '../config/landing-page-copy';
 
 export const useBonusBanner = () => {
   const { status } = useSession();
   const { data, isError } = useQuery({
     ...settingsReadPublicQueryOptions(),
-    staleTime: LANDING_STALE_TIME_MS,
+    staleTime: SETTINGS_STALE_TIME_MS,
   });
 
   return {

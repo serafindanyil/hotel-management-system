@@ -2,23 +2,14 @@
 
 import type { RoomDetailsErrorProps } from '../types/room-details-page-props';
 
-import { useRouter } from 'next/navigation';
-import { startTransition } from 'react';
-
 import { ROUTES } from '@/shared/config';
+import { useRetryRender } from '@/shared/lib';
 import { Button, CenteredCard, LinkButton } from '@/shared/ui';
 
 import { ROOM_DETAILS_PAGE_COPY as COPY } from '../config/room-details-page-copy';
 
 export const RoomDetailsError = ({ reset }: RoomDetailsErrorProps) => {
-  const router = useRouter();
-
-  const handleRetry = (): void => {
-    startTransition(() => {
-      router.refresh();
-      reset();
-    });
-  };
+  const handleRetry = useRetryRender(reset);
 
   return (
     <CenteredCard title={COPY.errorTitle}>

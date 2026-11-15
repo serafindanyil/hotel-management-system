@@ -1,4 +1,6 @@
-const KOPIYKAS_PER_UAH = 100;
+export const KOPIYKAS_PER_UAH = 100;
+export const toMinor = (uah: number): number => uah * KOPIYKAS_PER_UAH;
+
 const NBSP = ' ';
 const CURRENCY_CODE = 'UAH';
 const THOUSANDS_PATTERN = /\B(?=(\d{3})+(?!\d))/g;

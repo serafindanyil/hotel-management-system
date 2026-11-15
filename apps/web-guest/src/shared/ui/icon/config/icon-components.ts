@@ -1,23 +1,32 @@
 import {
   ArrowLeft,
+  ArrowRight,
   Bath,
   Bed,
+  Bus,
+  CalendarDays,
   ChevronLeft,
   ChevronRight,
   Coffee,
   Fence,
+  Flower2,
   Images,
   Info,
+  KeyRound,
   Refrigerator,
   SearchX,
   Snowflake,
   SlidersHorizontal,
+  Star,
   Tv,
   User,
+  Utensils,
   Vault,
   Wifi,
   X,
 } from 'lucide-react';
+
+export const ICON_STROKE_WIDTH = 1.5;
 
 export const ICON_COMPONENTS = {
   bed: Bed,
@@ -38,4 +47,11 @@ export const ICON_COMPONENTS = {
   chevronRight: ChevronRight,
   photos: Images,
   info: Info,
+  calendar: CalendarDays,
+  key: KeyRound,
+  meals: Utensils,
+  shuttle: Bus,
+  spa: Flower2,
+  arrow: ArrowRight,
+  star: Star,
 } as const;

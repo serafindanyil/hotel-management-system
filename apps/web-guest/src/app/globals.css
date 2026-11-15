@@ -89,6 +89,7 @@
 
   --ease-state-change: ease;
   --ease-carousel-slide: ease-in-out;
+  --scale-card-hover: 1.02;
 }
 
 @theme inline {

@@ -4,9 +4,9 @@ import type { CategoryCardState, CategoryStarts } from '../types/landing-page-ty
 import { useQuery } from '@tanstack/react-query';
 
 import { ROOM_CATEGORIES } from '@/entities/room';
+import { ROOMS_STALE_TIME_MS } from '@/shared/config';
 import { roomsListQueryOptions } from '@/shared/types';
 
-import { LANDING_STALE_TIME_MS } from '../config/landing-page-copy';
 import { getCategoryStarts } from '../lib/get-category-starts';
 
 type CardFlags = { isError: boolean; isPending: boolean };
@@ -24,7 +24,7 @@ const resolveCardState = (
 export const useCategoryCards = () => {
   const { data, isError, isPending } = useQuery({
     ...roomsListQueryOptions(),
-    staleTime: LANDING_STALE_TIME_MS,
+    staleTime: ROOMS_STALE_TIME_MS,
   });
   const starts = getCategoryStarts(data ?? []);
 

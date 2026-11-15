@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { CategoryCardProps } from '../types/landing-page-types';
 
 import { buildRoomsHref } from '@/features/filter-rooms';
+import { cn } from '@/shared/lib';
 
 import { CategoryCardBody } from './category-card-body';
 
@@ -22,7 +23,7 @@ export const CategoryCard = (props: CategoryCardProps) => {
   return (
     <Link
       href={buildRoomsHref({ category: props.category })}
-      className={`${CARD_CLASS} ${LINK_CLASS}`}
+      className={cn(CARD_CLASS, LINK_CLASS)}
     >
       <CategoryCardBody {...props} />
     </Link>

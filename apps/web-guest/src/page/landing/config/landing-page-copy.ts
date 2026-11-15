@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import type { AdditionalServiceKind } from '@/entities/additional-service';
-
-import type { LandingIconName } from './landing-icons';
+import type { IconName } from '@/shared/ui';
 
 import { HOTEL_NAME } from '@/shared/config';
 
@@ -32,13 +31,13 @@ export const BOOKING_STEPS = [
   { key: 'dates', title: 'Choose your dates', icon: 'calendar' },
   { key: 'room', title: 'Pick room & extras', icon: 'bed' },
   { key: 'pay', title: 'Pay at the hotel', icon: 'key' },
-] as const satisfies readonly { key: string; title: string; icon: LandingIconName }[];
+] as const satisfies readonly { key: string; title: string; icon: IconName }[];
 
 export const EXTRA_ICONS = {
   MEALS: 'meals',
   TRANSFER: 'shuttle',
   SPA: 'spa',
-} as const satisfies Record<AdditionalServiceKind, LandingIconName>;
+} as const satisfies Record<AdditionalServiceKind, IconName>;
 
 export const CATEGORY_DESCRIPTIONS = {
   ECONOMY: 'Compact and comfortable for short stays.',
@@ -52,4 +51,3 @@ export const LANDING_METADATA = {
     'Choose from Economy, Standard and Luxury rooms, add meals, a transfer or SPA, and pay at the hotel.',
 } as const satisfies Metadata;
 
-export const LANDING_STALE_TIME_MS = 60_000;

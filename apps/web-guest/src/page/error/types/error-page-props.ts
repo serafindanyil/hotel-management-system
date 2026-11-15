@@ -1,1 +1,1 @@
-export type ErrorPageProps = { onRetry: () => void };
+export type ErrorPageProps = { reset: () => void };

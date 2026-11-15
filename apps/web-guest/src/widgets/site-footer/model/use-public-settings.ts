@@ -1,8 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 
+import { SETTINGS_STALE_TIME_MS } from '@/shared/config';
 import { settingsReadPublicQueryOptions } from '@/shared/types';
-
-const SETTINGS_STALE_TIME_MS = 60_000;
 
 export const usePublicSettings = () => {
   const { data, isError } = useQuery({

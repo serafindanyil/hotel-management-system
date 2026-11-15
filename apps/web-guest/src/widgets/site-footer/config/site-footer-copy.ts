@@ -8,6 +8,11 @@ export const SITE_FOOTER_COPY = {
   deskTitle: 'Hotel desk',
   copyrightSuffix: `${HOTEL_NAME}. All rights reserved.`,
   settingsLoading: 'Loading hotel hours',
+  checkInLabel: 'Check-in',
+  checkOutLabel: 'Check-out',
+  payAtHotel: 'Pay at the hotel',
+  freeCancellationPrefix: 'Free cancellation',
+  freeCancellationSuffix: 'before check-in',
 } as const;
 
 export const EXPLORE_LINKS = [

@@ -4,6 +4,6 @@ import { ErrorPage } from '@/page/error';
 
 type ErrorRouteProps = { error: Error & { digest?: string }; reset: () => void };
 
-const ErrorRoute = ({ reset }: ErrorRouteProps) => <ErrorPage onRetry={reset} />;
+const ErrorRoute = ({ reset }: ErrorRouteProps) => <ErrorPage reset={reset} />;
 
 export default ErrorRoute;

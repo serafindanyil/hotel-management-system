@@ -3,9 +3,9 @@ import {
   ADDITIONAL_SERVICE_LABELS,
   ADDITIONAL_SERVICE_TEASERS,
 } from '@/entities/additional-service';
+import { Icon } from '@/shared/ui';
 
 import { EXTRA_ICONS, LANDING_PAGE_COPY as COPY } from '../config/landing-page-copy';
-import { LandingIcon } from './landing-icon';
 
 const PANEL_CLASS =
   'flex aspect-square items-center justify-center bg-linear-to-br from-primary-500 to-neutral-500 text-primary-200';
@@ -20,7 +20,7 @@ export const ExtrasSection = () => (
         <ul className="flex flex-col gap-md">
           {ADDITIONAL_SERVICE_KINDS.map((kind) => (
             <li key={kind} className="flex items-start gap-md">
-              <LandingIcon
+              <Icon
                 name={EXTRA_ICONS[kind]}
                 className="mt-0.5 size-7 shrink-0 text-primary-100"
               />
@@ -36,16 +36,16 @@ export const ExtrasSection = () => (
           ))}
         </ul>
         <p className="inline-flex items-center gap-sm text-body-lg text-secondary-100">
-          <LandingIcon name="info" className="size-5 shrink-0 text-primary-100" />
+          <Icon name="info" className="size-5 shrink-0 text-primary-100" />
           {COPY.extrasNote}
         </p>
       </div>
       <div aria-hidden className="hidden grid-cols-2 items-start gap-md lg:col-span-7 lg:grid">
         <div className={PANEL_CLASS}>
-          <LandingIcon name="meals" className="size-16" />
+          <Icon name="meals" className="size-16" />
         </div>
         <div className={`${PANEL_CLASS} mt-6`}>
-          <LandingIcon name="spa" className="size-16" />
+          <Icon name="spa" className="size-16" />
         </div>
       </div>
     </div>

@@ -3,9 +3,9 @@ import type { RoomCatalogView } from '../types/room-catalog-view';
 import { useQuery } from '@tanstack/react-query';
 
 import { getRoomsListInput, useRoomFilters } from '@/features/filter-rooms';
+import { ROOMS_STALE_TIME_MS } from '@/shared/config';
 import { roomsListQueryOptions } from '@/shared/types';
 
-import { ROOMS_STALE_TIME_MS } from '../config/room-catalog-copy';
 
 const NO_ROOMS: never[] = [];
 

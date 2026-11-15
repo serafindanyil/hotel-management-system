@@ -24,6 +24,5 @@ export const ROOM_NOT_AVAILABLE_METADATA = buildPrivatePageMetadata(
 );
 
 export const ROOM_FETCH_TIMEOUT_MS = 10_000;
-export const SETTINGS_STALE_TIME_MS = 60_000;
 export const META_DESCRIPTION_LENGTH = 155;
 export const NOT_FOUND_STATUS = 404;

@@ -1,12 +1,11 @@
 'use client';
 
-import { Skeleton } from '@/shared/ui';
+import { Icon, Skeleton } from '@/shared/ui';
 
 import { LANDING_PAGE_COPY as COPY } from '../config/landing-page-copy';
 import { formatBonusRate } from '../lib/format-bonus-rate';
 import { useBonusBanner } from '../model/use-bonus-banner';
 import { BonusAction } from './bonus-action';
-import { LandingIcon } from './landing-icon';
 
 export const BonusBanner = () => {
   const { state } = useBonusBanner();
@@ -19,7 +18,7 @@ export const BonusBanner = () => {
           aria-hidden
           className="flex aspect-square items-center justify-center bg-linear-to-br from-secondary-200 to-secondary-300 text-secondary-500"
         >
-          <LandingIcon name="star" className="size-20" />
+          <Icon name="star" className="size-20" />
         </div>
         <div className="flex flex-col items-stretch gap-lg lg:items-start lg:pl-lg">
           <div className="flex flex-col gap-sm">

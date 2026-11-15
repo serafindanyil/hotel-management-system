@@ -2,6 +2,7 @@ import Image from 'next/image';
 
 import type { RoomPhotoViewerProps } from '../types/room-gallery-props';
 
+import { cn } from '@/shared/lib';
 import { Dialog, Icon } from '@/shared/ui';
 
 import { ROOM_GALLERY_COPY } from '../config/room-gallery-copy';
@@ -9,6 +10,7 @@ import { formatPhotoAlt } from '../lib/format-room-gallery';
 
 const CONTROL_CLASS =
   'flex size-touch-target items-center justify-center rounded-full border border-surface-100 text-surface-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-100 lg:hover:bg-surface-100/15';
+const ARROW_CLASS = 'absolute top-1/2 -translate-y-1/2 bg-neutral-500/60 lg:bg-transparent';
 
 export const RoomPhotoViewer = ({ title, photo, gallery }: RoomPhotoViewerProps) => {
   const { state, actions } = gallery;
@@ -58,7 +60,7 @@ export const RoomPhotoViewer = ({ title, photo, gallery }: RoomPhotoViewerProps)
                 type="button"
                 aria-label={ROOM_GALLERY_COPY.previous}
                 onClick={actions.showPrevious}
-                className={`${CONTROL_CLASS} absolute top-1/2 left-0 -translate-y-1/2 bg-neutral-500/60 lg:bg-transparent`}
+                className={cn(CONTROL_CLASS, ARROW_CLASS, 'left-0')}
               >
                 <Icon name="chevronLeft" className="size-6" />
               </button>
@@ -66,7 +68,7 @@ export const RoomPhotoViewer = ({ title, photo, gallery }: RoomPhotoViewerProps)
                 type="button"
                 aria-label={ROOM_GALLERY_COPY.next}
                 onClick={actions.showNext}
-                className={`${CONTROL_CLASS} absolute top-1/2 right-0 -translate-y-1/2 bg-neutral-500/60 lg:bg-transparent`}
+                className={cn(CONTROL_CLASS, ARROW_CLASS, 'right-0')}
               >
                 <Icon name="chevronRight" className="size-6" />
               </button>

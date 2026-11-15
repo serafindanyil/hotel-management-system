@@ -1,14 +1,13 @@
 import type { RoomFilterChip, RoomFilters } from '../types/room-filters';
 
 import { AMENITY_LABELS, ROOM_CATEGORY_LABELS } from '@/entities/room';
-import { formatMoney, pluralize } from '@/shared/lib';
+import { formatMoney, pluralize, toMinor } from '@/shared/lib';
 
 import { FILTER_ROOMS_COPY } from '../config/filter-rooms-copy';
-import { KOPIYKAS_PER_UAH } from '../config/filter-rooms-config';
 import { getEffectiveFilters } from './price-range';
 
 const formatPriceBound = (prefix: string, uah: number): string =>
-  `${prefix} ${formatMoney(uah * KOPIYKAS_PER_UAH)}`;
+  `${prefix} ${formatMoney(toMinor(uah))}`;
 
 const buildCategoryChips = ({ category }: RoomFilters): RoomFilterChip[] =>
   category
