@@ -2,7 +2,7 @@ import type { QueryClient } from '@tanstack/react-query';
 
 import { settingsReadQueryOptions } from '@/shared/types';
 
-const SETTINGS_QUERY_ROOTS = [['settingsRead']] as const;
+const SETTINGS_QUERY_ROOTS = [[settingsReadQueryOptions().queryKey[0]]] as const;
 
 export const adminSettingsQueryOptions = () => ({
   ...settingsReadQueryOptions(),

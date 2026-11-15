@@ -1,4 +1,5 @@
-const KOPIYKAS_PER_UAH = 100;
+import { KOPIYKAS_PER_UAH } from './kopiykas-per-uah';
+
 const NBSP = ' ';
 const CURRENCY_CODE = 'UAH';
 const THOUSANDS_PATTERN = /\B(?=(\d{3})+(?!\d))/g;

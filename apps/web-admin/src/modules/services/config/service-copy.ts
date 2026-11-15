@@ -15,8 +15,6 @@ export const SERVICES_COPY = {
   edit: 'Edit',
   onSale: 'On sale',
   offSale: 'Off sale',
-  withdraw: 'Withdraw',
-  restore: 'Restore',
 } as const;
 
 export const SERVICE_FORM_COPY = {
@@ -45,6 +43,8 @@ export const SERVICE_STATUS_COPY = {
     `${name} disappears from the guest catalog until you restore it.`,
   restoreDescription: (name: string) => `${name} returns to the guest catalog.`,
   cancel: 'Cancel',
+  withdrawLabel: 'Withdraw',
+  restoreLabel: 'Restore',
   withdrawConfirm: 'Withdraw',
   restoreConfirm: 'Restore',
   working: 'Working…',

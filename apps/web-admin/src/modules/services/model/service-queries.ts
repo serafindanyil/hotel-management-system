@@ -2,7 +2,7 @@ import type { QueryClient } from '@tanstack/react-query';
 
 import { servicesListQueryOptions } from '@/shared/types';
 
-const SERVICE_QUERY_ROOTS = [['servicesList']] as const;
+const SERVICE_QUERY_ROOTS = [[servicesListQueryOptions().queryKey[0]]] as const;
 
 export const adminServicesQueryOptions = () => ({
   ...servicesListQueryOptions({ includeOffSale: true }),

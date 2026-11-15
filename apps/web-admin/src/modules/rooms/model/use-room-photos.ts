@@ -79,12 +79,13 @@ export const useRoomPhotos = ({ roomId, photos }: RoomPhotoManagerProps) => {
     setPhotoToRemove(photo);
   };
 
+  const isLimitReached = photos.length >= MAX_ROOM_PHOTOS;
   const uploadError = upload.error ? describeError(upload.error) : undefined;
 
   return {
     state: {
-      isUploadDisabled: upload.isPending || photos.length >= MAX_ROOM_PHOTOS,
-      isLimitReached: photos.length >= MAX_ROOM_PHOTOS,
+      isUploadDisabled: upload.isPending || isLimitReached,
+      isLimitReached,
       isUploading: upload.isPending,
       canRetry: Boolean(uploadError),
       uploadError: checkError ?? uploadError,

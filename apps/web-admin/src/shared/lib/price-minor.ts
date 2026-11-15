@@ -1,4 +1,4 @@
-const KOPIYKAS_PER_UAH = 100;
+import { KOPIYKAS_PER_UAH } from './kopiykas-per-uah';
 
 export const PRICE_PATTERN = /^\d+([.,]\d{1,2})?$/;
 

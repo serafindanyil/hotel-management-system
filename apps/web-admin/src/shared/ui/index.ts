@@ -16,6 +16,8 @@ export { Input } from './input';
 export { Label } from './label';
 export { LoadingState } from './loading-state';
 export { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './select';
+export { StatusActionButton } from './status-action-button';
+export { StatusBadge } from './status-badge';
 export { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './table';
 export { Textarea } from './textarea';
 export { TextField } from './text-field';

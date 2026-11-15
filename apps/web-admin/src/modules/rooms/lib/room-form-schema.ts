@@ -1,11 +1,9 @@
 import { z } from 'zod';
 
-import { PRICE_PATTERN } from '@/shared/lib';
+import { PRICE_PATTERN, WHOLE_NUMBER_PATTERN } from '@/shared/lib';
 
 import { ROOM_VALIDATION_MESSAGES } from '../config/room-copy';
 import { AMENITIES, ROOM_CATEGORIES } from '../config/room-labels';
-
-const WHOLE_NUMBER_PATTERN = /^\d+$/;
 
 export const ROOM_FORM_SCHEMA = z.object({
   number: z.string(),

@@ -7,6 +7,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
+import { NetworkError } from '@/shared/api';
 import { buildRoomRoute } from '@/shared/config';
 import { removeFieldError } from '@/shared/lib';
 import {
@@ -45,6 +46,7 @@ export const useRoomForm = ({ room }: RoomFormProps) => {
     try {
       await finishSave(await saveRoom(buildRoomRequest(values)));
     } catch (error) {
+      if (error instanceof NetworkError) await invalidateRoomQueries(queryClient);
       setFailure(mapRoomError(error));
     }
   };

@@ -1,8 +1,8 @@
 import { z } from 'zod';
 
-import { SETTINGS_VALIDATION_MESSAGES } from '../config/settings-copy';
+import { WHOLE_NUMBER_PATTERN } from '@/shared/lib';
 
-const WHOLE_NUMBER_PATTERN = /^\d+$/;
+import { SETTINGS_VALIDATION_MESSAGES } from '../config/settings-copy';
 
 const wholeNumber = z
   .string()

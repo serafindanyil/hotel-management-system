@@ -1,7 +1,8 @@
 import type { RoomFieldName, RoomFormFailure } from '../types/room-types';
 
-import { ApiError } from '@/shared/api';
-import { mapApiFieldErrors } from '@/shared/lib';
+import type { ApiError } from '@/shared/api';
+
+import { mapFormError } from '@/shared/lib';
 
 import { ROOM_ERROR_FALLBACK } from '../config/room-copy';
 
@@ -17,14 +18,12 @@ const API_FIELD_MAP = {
   description: 'description',
 } as const satisfies Record<string, RoomFieldName>;
 
-const mapApiError = (error: ApiError): RoomFormFailure => {
-  if (error.code === CONFLICT_CODE) return { fieldErrors: { number: error.message } };
-  if (error.fieldErrors?.length) return mapApiFieldErrors(error, API_FIELD_MAP);
-  return { fieldErrors: {}, message: error.message };
-};
+const mapConflict = (error: ApiError): RoomFormFailure | undefined =>
+  error.code === CONFLICT_CODE ? { fieldErrors: { number: error.message } } : undefined;
 
-export const mapRoomError = (error: unknown): RoomFormFailure => {
-  if (error instanceof ApiError) return mapApiError(error);
-  if (error instanceof Error) return { fieldErrors: {}, message: error.message };
-  return { fieldErrors: {}, message: ROOM_ERROR_FALLBACK };
-};
+export const mapRoomError = (error: unknown): RoomFormFailure =>
+  mapFormError(error, {
+    fieldMap: API_FIELD_MAP,
+    fallback: ROOM_ERROR_FALLBACK,
+    mapApiError: mapConflict,
+  });

@@ -17,8 +17,6 @@ export const ROOMS_COPY = {
   edit: 'Edit',
   onSale: 'On sale',
   offSale: 'Off sale',
-  withdraw: 'Withdraw',
-  restore: 'Restore',
 } as const;
 
 export const ROOM_FORM_COPY = {
@@ -26,6 +24,7 @@ export const ROOM_FORM_COPY = {
   editTitle: 'Edit room',
   backToRooms: 'Back to rooms',
   loading: 'Loading the room…',
+  notFound: 'This room does not exist.',
   number: 'Number',
   category: 'Category',
   price: 'Price per night, UAH',
@@ -52,6 +51,8 @@ export const ROOM_STATUS_COPY = {
     `Room ${number} disappears from the guest catalog until you restore it.`,
   restoreDescription: (number: string) => `Room ${number} returns to the guest catalog.`,
   cancel: 'Cancel',
+  withdrawLabel: 'Withdraw',
+  restoreLabel: 'Restore',
   withdrawConfirm: 'Withdraw',
   restoreConfirm: 'Restore',
   working: 'Working…',

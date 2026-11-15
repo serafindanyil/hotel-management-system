@@ -2,6 +2,9 @@
 
 import type { RoomEditorProps } from '../types/room-ui-props';
 
+import Link from 'next/link';
+
+import { ROUTES } from '@/shared/config';
 import { ErrorState, LoadingState } from '@/shared/ui';
 
 import { ROOM_FORM_COPY, ROOMS_COPY } from '../config/room-copy';
@@ -16,6 +19,16 @@ export const RoomEditor = ({ roomId }: RoomEditorProps) => {
   const { room } = state;
 
   if (state.status === 'pending') return <LoadingState label={ROOM_FORM_COPY.loading} />;
+  if (state.isMissing) {
+    return (
+      <div className="grid gap-3">
+        <p>{ROOM_FORM_COPY.notFound}</p>
+        <Link href={ROUTES.rooms} className="text-sm underline">
+          {ROOM_FORM_COPY.backToRooms}
+        </Link>
+      </div>
+    );
+  }
   if (!room) {
     return (
       <ErrorState
