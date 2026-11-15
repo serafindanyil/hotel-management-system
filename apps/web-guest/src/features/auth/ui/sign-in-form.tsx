@@ -12,7 +12,9 @@ export const SignInForm = ({ returnPath }: AuthFormProps) => (
   <CredentialsForm
     variant="signIn"
     returnPath={returnPath}
-    passwordSlot={<TextLink href={ROUTES.forgotPassword}>{SIGN_IN_COPY.forgotPassword}</TextLink>}
+    passwordSlot={<TextLink href={ROUTES.forgotPassword} className="self-start font-medium text-primary-300">
+        {SIGN_IN_COPY.forgotPassword}
+      </TextLink>}
   >
     <AuthLinkPrompt
       prompt={SIGN_IN_COPY.signUpPrompt}

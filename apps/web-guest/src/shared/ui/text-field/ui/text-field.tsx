@@ -26,7 +26,7 @@ export const TextField = ({
 
   return (
     <div className={cn('flex flex-col gap-1', className)}>
-      <label htmlFor={id} className="text-label-sm text-neutral-400">
+      <label htmlFor={id} className="text-label-md font-medium text-neutral-400">
         {label}
       </label>
       <div className="relative">
@@ -34,7 +34,7 @@ export const TextField = ({
           id={id}
           aria-invalid={Boolean(error)}
           aria-describedby={buildDescribedBy([Boolean(description) && descriptionId, Boolean(error) && errorId])}
-          className={cn(INPUT_CLASS, Boolean(endSlot) && 'pr-24')}
+          className={cn(INPUT_CLASS, Boolean(endSlot) && 'pr-11')}
           {...props}
         />
         {endSlot && <div className="absolute inset-y-0 right-0 flex items-center">{endSlot}</div>}

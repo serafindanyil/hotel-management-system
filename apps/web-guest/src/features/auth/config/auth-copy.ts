@@ -1,8 +1,10 @@
 import { HOTEL_NAME } from '@/shared/config';
 
+import { MAX_DISPLAY_NAME_LENGTH } from './name-rules';
 import { MIN_NEW_PASSWORD_LENGTH } from './password-rules';
 
 export const AUTH_FIELD_COPY = {
+  nameLabel: 'Your name',
   emailLabel: 'Email',
   passwordLabel: 'Password',
   showPassword: 'Show password',
@@ -13,6 +15,8 @@ export const AUTH_FIELD_COPY = {
 } as const;
 
 export const AUTH_VALIDATION_MESSAGES = {
+  nameRequired: 'Enter your name.',
+  nameTooLong: `Use at most ${MAX_DISPLAY_NAME_LENGTH} characters.`,
   emailRequired: 'Enter your email.',
   emailInvalid: 'Enter a valid email, like name@example.com.',
   passwordRequired: 'Enter your password.',

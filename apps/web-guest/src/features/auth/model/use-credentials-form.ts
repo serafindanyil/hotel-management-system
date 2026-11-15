@@ -1,7 +1,8 @@
 import type { AuthErrorKind } from '../types/auth-error';
-import type { CredentialsFormVariant } from '../types/credentials';
+import type { CredentialsFormValues, CredentialsFormVariant } from '../types/credentials';
 
 import { useForm, useStore } from '@tanstack/react-form';
+import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import { sessionActions, useSession } from '@/entities/user';
@@ -12,7 +13,7 @@ import { useRedirectWhenSignedIn } from './use-redirect-when-signed-in';
 
 type UseCredentialsFormOptions = { variant: CredentialsFormVariant; returnPath: string };
 
-const CREDENTIALS_DEFAULTS = { email: '', password: '' };
+const CREDENTIALS_DEFAULTS: CredentialsFormValues = { name: '', email: '', password: '' };
 
 const resolveBannerKind = (
   errorKind: AuthErrorKind | null,
@@ -23,6 +24,7 @@ export const useCredentialsForm = ({ variant, returnPath }: UseCredentialsFormOp
   const settings = CREDENTIALS_FORM_VARIANTS[variant];
   const [errorKind, setErrorKind] = useState<AuthErrorKind | null>(null);
   const { status, notice } = useSession();
+  const queryClient = useQueryClient();
   useRedirectWhenSignedIn(returnPath);
 
   const form = useForm({
@@ -32,7 +34,10 @@ export const useCredentialsForm = ({ variant, returnPath }: UseCredentialsFormOp
       setErrorKind(null);
       sessionActions.clearNotice();
       try {
-        await settings.submitCredentials({ email: value.email.trim(), password: value.password });
+        await settings.submitCredentials(
+          { ...value, name: value.name?.trim(), email: value.email.trim() },
+          queryClient,
+        );
       } catch (error) {
         const kind = resolveAuthErrorKind(error);
         setErrorKind(kind);

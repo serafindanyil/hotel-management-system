@@ -4,6 +4,9 @@ import { TextLink } from '@/shared/ui';
 
 export const AuthLinkPrompt = ({ prompt, label, href }: AuthLinkPromptProps) => (
   <p className="text-body-md text-neutral-300">
-    {prompt} <TextLink href={href}>{label}</TextLink>
+    {prompt}{' '}
+    <TextLink href={href} className="font-medium text-primary-300">
+      {label}
+    </TextLink>
   </p>
 );

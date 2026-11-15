@@ -27,13 +27,29 @@ export const CredentialsForm = ({
   return (
     <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-4">
       <AuthErrorBanner kind={state.bannerKind} />
+      {settings.hasNameField && (
+        <form.Field name="name">
+          {(field) => (
+            <TextField
+              label={AUTH_FIELD_COPY.nameLabel}
+              autoComplete="name"
+              autoFocus
+              name={field.name}
+              value={field.state.value ?? ''}
+              onChange={(event) => field.handleChange(event.target.value)}
+              onBlur={field.handleBlur}
+              error={resolveFieldError(field.state.meta)}
+            />
+          )}
+        </form.Field>
+      )}
       <form.Field name="email">
         {(field) => (
           <TextField
             label={AUTH_FIELD_COPY.emailLabel}
             type="email"
             autoComplete="email"
-            autoFocus
+            autoFocus={!settings.hasNameField}
             name={field.name}
             value={field.state.value}
             onChange={(event) => field.handleChange(event.target.value)}
