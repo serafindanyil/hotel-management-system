@@ -3,18 +3,14 @@ import type { CallerIdentity } from '../../identity/index.js';
 import { Body, Controller, HttpCode, HttpStatus, Param, ParseUUIDPipe, Patch, Post } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
-  ApiBearerAuth,
   ApiConflictResponse,
   ApiCreatedResponse,
-  ApiForbiddenResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
-  ApiServiceUnavailableResponse,
-  ApiUnauthorizedResponse,
   ApiUnprocessableEntityResponse,
 } from '@nestjs/swagger';
 
-import { CurrentIdentity, Roles } from '../../identity/index.js';
+import { CurrentIdentity, ManagerOnly } from '../../identity/index.js';
 
 import { RoomService } from '../application/room.service.js';
 import { CreateRoomRequest } from './create-room.request.js';
@@ -25,11 +21,7 @@ import { RequireOneChangePipe, UpdateRoomRequest } from './update-room.request.j
 import { errorReply } from '../../../shared/error-reply.js';
 
 @Controller('rooms')
-@Roles('MANAGER')
-@ApiBearerAuth()
-@ApiUnauthorizedResponse(errorReply('Missing or invalid token, or the user is not synced.'))
-@ApiForbiddenResponse(errorReply('The caller is not a manager.'))
-@ApiServiceUnavailableResponse(errorReply('Firebase signing keys are unreachable.'))
+@ManagerOnly()
 export class RoomManagementController {
   constructor(
     private readonly rooms: RoomService,
@@ -37,7 +29,10 @@ export class RoomManagementController {
   ) {}
 
   @Post()
-  @ApiCreatedResponse({ type: RoomDetailsResponse, description: 'The new room, on sale, without photos.' })
+  @ApiCreatedResponse({
+    type: RoomDetailsResponse,
+    description: 'The new room, on sale, without photos.',
+  })
   @ApiBadRequestResponse(errorReply('A field is missing, unknown or out of bounds.'))
   @ApiConflictResponse(errorReply('Another room has this number.'))
   async create(
@@ -63,7 +58,10 @@ export class RoomManagementController {
 
   @Post(':roomId/withdraw')
   @HttpCode(HttpStatus.OK)
-  @ApiOkResponse({ type: RoomDetailsResponse, description: 'The room, off sale; repeating it changes nothing.' })
+  @ApiOkResponse({
+    type: RoomDetailsResponse,
+    description: 'The room, off sale; repeating it changes nothing.',
+  })
   @ApiBadRequestResponse(errorReply('The room id is not a UUID.'))
   @ApiNotFoundResponse(errorReply('No such room.'))
   async withdraw(
@@ -75,7 +73,10 @@ export class RoomManagementController {
 
   @Post(':roomId/restore')
   @HttpCode(HttpStatus.OK)
-  @ApiOkResponse({ type: RoomDetailsResponse, description: 'The room, on sale; repeating it changes nothing.' })
+  @ApiOkResponse({
+    type: RoomDetailsResponse,
+    description: 'The room, on sale; repeating it changes nothing.',
+  })
   @ApiBadRequestResponse(errorReply('The room id is not a UUID.'))
   @ApiNotFoundResponse(errorReply('No such room.'))
   async restore(

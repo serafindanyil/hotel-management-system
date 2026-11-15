@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 
 import { AdditionalServiceService } from './application/additional-service.service.js';
+import { PhotoStorage } from './application/ports/photo-storage.js';
 import { HotelSettingsService } from './application/hotel-settings.service.js';
 import { RoomQueries } from './application/room-queries.js';
 import { RoomService } from './application/room.service.js';
@@ -8,7 +9,6 @@ import { AdditionalServiceRepository } from './domain/additional-service-reposit
 import { PrismaAdditionalServiceRepository } from './infrastructure/prisma-additional-service.repository.js';
 import { HotelSettingsRepository } from './domain/hotel-settings-repository.js';
 import { PrismaHotelSettingsRepository } from './infrastructure/prisma-hotel-settings.repository.js';
-import { PhotoStorage } from './domain/photo-storage.js';
 import { R2PhotoStorage } from './infrastructure/r2-photo-storage.js';
 import { RoomRepository } from './domain/room-repository.js';
 import { PrismaRoomRepository } from './infrastructure/prisma-room.repository.js';
@@ -21,7 +21,14 @@ import { ServicesController } from './presentation/services.controller.js';
 import { SettingsController } from './presentation/settings.controller.js';
 
 @Module({
-  controllers: [SettingsController, RoomsController, RoomManagementController, RoomPhotosController, ServicesController, ServiceManagementController],
+  controllers: [
+    SettingsController,
+    RoomsController,
+    RoomManagementController,
+    RoomPhotosController,
+    ServicesController,
+    ServiceManagementController,
+  ],
   providers: [
     { provide: HotelSettingsRepository, useClass: PrismaHotelSettingsRepository },
     HotelSettingsService,

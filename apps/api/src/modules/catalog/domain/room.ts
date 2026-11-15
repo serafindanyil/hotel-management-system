@@ -27,7 +27,19 @@ export type RoomDetails = Pick<
   'number' | 'category' | 'nightlyPrice' | 'capacity' | 'beds' | 'amenities' | 'description'
 >;
 
+const MAX_NUMBER_LENGTH = 10;
+const MAX_DESCRIPTION_LENGTH = 2000;
+const NUMBER_PATTERN = /^[A-Za-z0-9-]+$/;
+
 const assertValidDetails = (details: RoomDetails): void => {
+  const number = details.number.trim();
+  if (number.length < 1 || number.length > MAX_NUMBER_LENGTH || !NUMBER_PATTERN.test(number)) {
+    throw new RoomRuleError(`The number must be 1 to ${MAX_NUMBER_LENGTH} letters, digits or hyphens.`);
+  }
+  const description = details.description.trim();
+  if (description.length < 1 || description.length > MAX_DESCRIPTION_LENGTH) {
+    throw new RoomRuleError(`The description must be 1 to ${MAX_DESCRIPTION_LENGTH} characters.`);
+  }
   if (details.capacity < 1 || details.beds < 1) {
     throw new RoomRuleError('Capacity and beds must be at least 1.');
   }
@@ -36,8 +48,13 @@ const assertValidDetails = (details: RoomDetails): void => {
   }
 };
 
-const byAmenityOrder = (a: Amenity, b: Amenity): number =>
-  AMENITIES.indexOf(a) - AMENITIES.indexOf(b);
+const trimText = (details: RoomDetails): RoomDetails => ({
+  ...details,
+  number: details.number.trim(),
+  description: details.description.trim(),
+});
+
+const byAmenityOrder = (a: Amenity, b: Amenity): number => AMENITIES.indexOf(a) - AMENITIES.indexOf(b);
 
 const byUploadOrder = (a: RoomPhoto, b: RoomPhoto): number =>
   a.createdAt.getTime() - b.createdAt.getTime() || a.id.localeCompare(b.id);
@@ -49,7 +66,7 @@ export class Room {
   // A new room is on sale and has no photos.
   static create(id: string, details: RoomDetails): Room {
     assertValidDetails(details);
-    return Room.restore({ ...details, id, onSale: true, photos: [] });
+    return Room.restore({ ...trimText(details), id, onSale: true, photos: [] });
   }
 
   static restore(values: RoomValues): Room {
@@ -112,7 +129,11 @@ export class Room {
       description: changes.description ?? this.values.description,
     };
     assertValidDetails(details);
-    this.values = { ...this.values, ...details, amenities: [...details.amenities].sort(byAmenityOrder) };
+    this.values = {
+      ...this.values,
+      ...trimText(details),
+      amenities: [...details.amenities].sort(byAmenityOrder),
+    };
   }
 
   // Taking a room off sale twice changes nothing.
@@ -121,7 +142,7 @@ export class Room {
   }
 
   // Putting a room on sale twice changes nothing.
-  restore(): void {
+  putOnSale(): void {
     this.values = { ...this.values, onSale: true };
   }
 
@@ -137,7 +158,10 @@ export class Room {
   removePhoto(photoId: string): RoomPhoto {
     const photo = this.values.photos.find((candidate) => candidate.id === photoId);
     if (photo === undefined) throw new RoomPhotoNotFoundError();
-    this.values = { ...this.values, photos: this.values.photos.filter((candidate) => candidate !== photo) };
+    this.values = {
+      ...this.values,
+      photos: this.values.photos.filter((candidate) => candidate !== photo),
+    };
     return photo;
   }
 }

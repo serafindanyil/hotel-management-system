@@ -20,9 +20,15 @@ export abstract class RoomRepository {
 
   abstract findById(id: string): Promise<Room | null>;
 
-  // Stores a new room or the changed details and sale state of a stored one; throws
+  // Inserts a new room; throws RoomNumberTakenError when another room has the number.
+  abstract create(room: Room): Promise<void>;
+
+  // Writes the room's details only, so a concurrent sale-state change stays; throws
   // RoomNumberTakenError when another room has the number.
-  abstract save(room: Room): Promise<void>;
+  abstract saveDetails(room: Room): Promise<void>;
+
+  // Writes the room's sale state only, so a concurrent details edit stays.
+  abstract saveSaleState(room: Room): Promise<void>;
 
   // Runs the change on the room under its row lock and stores the photos it added or
   // removed in the same transaction; throws RoomNotFoundError when the room is missing.

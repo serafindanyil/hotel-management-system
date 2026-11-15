@@ -4,7 +4,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { DeleteObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 
-import { PhotoStorage } from '../domain/photo-storage.js';
+import { PhotoStorage } from '../application/ports/photo-storage.js';
 import { StorageUnavailableError } from '../domain/errors.js';
 
 import { getErrorClass } from '../../../shared/error-class.js';
@@ -31,7 +31,14 @@ export class R2PhotoStorage implements PhotoStorage {
   }
 
   async put(key: string, bytes: Uint8Array, contentType: string): Promise<void> {
-    await this.send(new PutObjectCommand({ Bucket: this.bucket, Key: key, Body: bytes, ContentType: contentType }));
+    await this.send(
+      new PutObjectCommand({
+        Bucket: this.bucket,
+        Key: key,
+        Body: bytes,
+        ContentType: contentType,
+      }),
+    );
   }
 
   async delete(key: string): Promise<void> {

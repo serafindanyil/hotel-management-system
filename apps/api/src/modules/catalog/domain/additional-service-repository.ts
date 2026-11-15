@@ -6,6 +6,11 @@ export abstract class AdditionalServiceRepository {
 
   abstract findById(id: string): Promise<AdditionalService | null>;
 
-  // Stores a new service or the changed details and sale state of a stored one.
-  abstract save(service: AdditionalService): Promise<void>;
+  abstract create(service: AdditionalService): Promise<void>;
+
+  // Writes the service's details only, so a concurrent sale-state change stays.
+  abstract saveDetails(service: AdditionalService): Promise<void>;
+
+  // Writes the service's sale state only, so a concurrent details edit stays.
+  abstract saveSaleState(service: AdditionalService): Promise<void>;
 }

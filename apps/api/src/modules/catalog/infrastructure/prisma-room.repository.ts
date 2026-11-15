@@ -41,6 +41,18 @@ const toDomain = (record: RoomRecordWithPhotos): Room =>
     photos: record.photos.map((photo) => RoomPhoto.restore(photo)),
   });
 
+const toDetailColumns = (room: Room) => ({
+  number: room.number,
+  category: room.category,
+  nightlyPriceMinor: room.nightlyPrice.amountMinor,
+  capacity: room.capacity,
+  beds: room.beds,
+  amenities: [...room.amenities],
+  description: room.description,
+});
+
+const PHOTO_TRANSACTION_OPTIONS = { maxWait: 2000, timeout: 5000 };
+
 const toWhere = (filter: RoomSearchFilter): Prisma.RoomWhereInput => ({
   onSale: filter.includeOffSale ? undefined : true,
   category: filter.category,
@@ -67,27 +79,27 @@ export class PrismaRoomRepository implements RoomRepository {
     return record === null ? null : toDomain(record);
   }
 
-  // Photos are stored through their own operations, never by this save.
-  async save(room: Room): Promise<void> {
-    const fields = {
-      number: room.number,
-      category: room.category,
-      nightlyPriceMinor: room.nightlyPrice.amountMinor,
-      capacity: room.capacity,
-      beds: room.beds,
-      amenities: [...room.amenities],
-      description: room.description,
-      onSale: room.onSale,
-    };
+  // Photos are stored through their own operations, never by these writes.
+  async create(room: Room): Promise<void> {
     try {
-      await this.prisma.room.upsert({
-        where: { id: room.id },
-        create: { id: room.id, ...fields },
-        update: fields,
+      await this.prisma.room.create({
+        data: { id: room.id, ...toDetailColumns(room), onSale: room.onSale },
       });
     } catch (error) {
       throw isUniqueViolation(error) ? new RoomNumberTakenError() : error;
     }
+  }
+
+  async saveDetails(room: Room): Promise<void> {
+    try {
+      await this.prisma.room.update({ where: { id: room.id }, data: toDetailColumns(room) });
+    } catch (error) {
+      throw isUniqueViolation(error) ? new RoomNumberTakenError() : error;
+    }
+  }
+
+  async saveSaleState(room: Room): Promise<void> {
+    await this.prisma.room.update({ where: { id: room.id }, data: { onSale: room.onSale } });
   }
 
   async changePhotos<T>(roomId: string, change: (room: Room) => T): Promise<T> {
@@ -95,7 +107,10 @@ export class PrismaRoomRepository implements RoomRepository {
       const locked = await tx.$queryRaw<{ id: string }[]>`
         SELECT "id" FROM "Room" WHERE "id" = ${roomId}::uuid FOR UPDATE`;
       if (locked.length === 0) throw new RoomNotFoundError();
-      const record = await tx.room.findUniqueOrThrow({ where: { id: roomId }, include: WITH_PHOTOS });
+      const record = await tx.room.findUniqueOrThrow({
+        where: { id: roomId },
+        include: WITH_PHOTOS,
+      });
       const room = toDomain(record);
       const before = new Set(room.photos.map((photo) => photo.id));
       const result = change(room);
@@ -114,6 +129,6 @@ export class PrismaRoomRepository implements RoomRepository {
         });
       }
       return result;
-    });
+    }, PHOTO_TRANSACTION_OPTIONS);
   }
 }

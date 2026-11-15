@@ -153,9 +153,9 @@ const SERVICES: ServiceSeed[] = [
 async function seed(prisma: PrismaClient): Promise<void> {
   for (const { id, ...details } of ROOMS) {
     await prisma.room.upsert({
-      where: { number: details.number },
+      where: { id },
       create: { id, ...details },
-      update: details,
+      update: {},
     });
   }
 
@@ -163,7 +163,7 @@ async function seed(prisma: PrismaClient): Promise<void> {
     await prisma.additionalService.upsert({
       where: { id },
       create: { id, ...details },
-      update: details,
+      update: {},
     });
   }
 }

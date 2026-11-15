@@ -26,6 +26,13 @@ const toDomain = (record: ServiceRecord): AdditionalService =>
     onSale: record.onSale,
   });
 
+const toDetailColumns = (service: AdditionalService) => ({
+  name: service.name,
+  kind: service.kind,
+  priceMinor: service.price.amountMinor,
+  unit: service.unit,
+});
+
 @Injectable()
 export class PrismaAdditionalServiceRepository implements AdditionalServiceRepository {
   constructor(private readonly prisma: PrismaService) {}
@@ -43,18 +50,23 @@ export class PrismaAdditionalServiceRepository implements AdditionalServiceRepos
     return record === null ? null : toDomain(record);
   }
 
-  async save(service: AdditionalService): Promise<void> {
-    const fields = {
-      name: service.name,
-      kind: service.kind,
-      priceMinor: service.price.amountMinor,
-      unit: service.unit,
-      onSale: service.onSale,
-    };
-    await this.prisma.additionalService.upsert({
+  async create(service: AdditionalService): Promise<void> {
+    await this.prisma.additionalService.create({
+      data: { id: service.id, ...toDetailColumns(service), onSale: service.onSale },
+    });
+  }
+
+  async saveDetails(service: AdditionalService): Promise<void> {
+    await this.prisma.additionalService.update({
       where: { id: service.id },
-      create: { id: service.id, ...fields },
-      update: fields,
+      data: toDetailColumns(service),
+    });
+  }
+
+  async saveSaleState(service: AdditionalService): Promise<void> {
+    await this.prisma.additionalService.update({
+      where: { id: service.id },
+      data: { onSale: service.onSale },
     });
   }
 }

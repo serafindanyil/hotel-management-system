@@ -82,7 +82,7 @@ export class AdditionalService {
   }
 
   // Putting a service on sale twice changes nothing.
-  restore(): void {
+  putOnSale(): void {
     this.values = { ...this.values, onSale: true };
   }
 }

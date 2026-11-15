@@ -3,17 +3,13 @@ import type { CallerIdentity } from '../../identity/index.js';
 import { Body, Controller, HttpCode, HttpStatus, Param, ParseUUIDPipe, Patch, Post } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
-  ApiBearerAuth,
   ApiCreatedResponse,
-  ApiForbiddenResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
-  ApiServiceUnavailableResponse,
-  ApiUnauthorizedResponse,
   ApiUnprocessableEntityResponse,
 } from '@nestjs/swagger';
 
-import { CurrentIdentity, Roles } from '../../identity/index.js';
+import { CurrentIdentity, ManagerOnly } from '../../identity/index.js';
 
 import { AdditionalServiceService } from '../application/additional-service.service.js';
 import { CreateServiceRequest } from './create-service.request.js';
@@ -24,11 +20,7 @@ import { RequireOneServiceChangePipe, UpdateServiceRequest } from './update-serv
 import { errorReply } from '../../../shared/error-reply.js';
 
 @Controller('services')
-@Roles('MANAGER')
-@ApiBearerAuth()
-@ApiUnauthorizedResponse(errorReply('Missing or invalid token, or the user is not synced.'))
-@ApiForbiddenResponse(errorReply('The caller is not a manager.'))
-@ApiServiceUnavailableResponse(errorReply('Firebase signing keys are unreachable.'))
+@ManagerOnly()
 export class ServiceManagementController {
   constructor(private readonly services: AdditionalServiceService) {}
 
@@ -57,7 +49,10 @@ export class ServiceManagementController {
 
   @Post(':serviceId/withdraw')
   @HttpCode(HttpStatus.OK)
-  @ApiOkResponse({ type: ServiceResponse, description: 'The service, off sale; repeating it changes nothing.' })
+  @ApiOkResponse({
+    type: ServiceResponse,
+    description: 'The service, off sale; repeating it changes nothing.',
+  })
   @ApiBadRequestResponse(errorReply('The service id is not a UUID.'))
   @ApiNotFoundResponse(errorReply('No such service.'))
   async withdraw(
@@ -69,7 +64,10 @@ export class ServiceManagementController {
 
   @Post(':serviceId/restore')
   @HttpCode(HttpStatus.OK)
-  @ApiOkResponse({ type: ServiceResponse, description: 'The service, on sale; repeating it changes nothing.' })
+  @ApiOkResponse({
+    type: ServiceResponse,
+    description: 'The service, on sale; repeating it changes nothing.',
+  })
   @ApiBadRequestResponse(errorReply('The service id is not a UUID.'))
   @ApiNotFoundResponse(errorReply('No such service.'))
   async restore(

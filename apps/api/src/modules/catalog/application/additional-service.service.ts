@@ -1,4 +1,5 @@
 import type { PricingUnit, ServiceKind } from '../domain/service-kind.js';
+import type { CatalogViewer } from './catalog-viewer.js';
 import type { ServiceView } from './service-view.js';
 
 import { randomUUID } from 'node:crypto';
@@ -8,9 +9,9 @@ import { Injectable, Logger } from '@nestjs/common';
 import { AdditionalService } from '../domain/additional-service.js';
 import { AdditionalServiceRepository } from '../domain/additional-service-repository.js';
 import { ServiceNotFoundError } from '../domain/errors.js';
+import { resolveIncludeOffSale } from './catalog-viewer.js';
 import { toServiceView } from './service-view.js';
 
-import { ForbiddenError } from '../../../shared/forbidden-error.js';
 import { Money } from '../../../shared/money.js';
 
 export type NewService = {
@@ -21,8 +22,6 @@ export type NewService = {
 };
 
 export type ServiceChanges = Partial<NewService>;
-
-export type ServiceViewer = { isManager: boolean };
 
 const toDetailChanges = ({ priceMinor, ...rest }: ServiceChanges) => ({
   ...rest,
@@ -36,17 +35,18 @@ export class AdditionalServiceService {
   constructor(private readonly services: AdditionalServiceRepository) {}
 
   // Services off sale are listed for a manager only.
-  async list(includeOffSale: boolean | undefined, viewer: ServiceViewer): Promise<ServiceView[]> {
-    const withOffSale = includeOffSale ?? false;
-    if (withOffSale && !viewer.isManager) throw new ForbiddenError();
-    const services = await this.services.list(withOffSale);
+  async list(includeOffSale: boolean | undefined, viewer: CatalogViewer): Promise<ServiceView[]> {
+    const services = await this.services.list(resolveIncludeOffSale(includeOffSale, viewer));
     return services.map(toServiceView);
   }
 
   async create(input: NewService, userId: string | null): Promise<ServiceView> {
     const { priceMinor, ...rest } = input;
-    const service = AdditionalService.create(randomUUID(), { ...rest, price: Money.ofMinor(priceMinor) });
-    await this.services.save(service);
+    const service = AdditionalService.create(randomUUID(), {
+      ...rest,
+      price: Money.ofMinor(priceMinor),
+    });
+    await this.services.create(service);
     this.logger.log({ msg: 'service created', userId, objectId: service.id });
     return toServiceView(service);
   }
@@ -54,7 +54,7 @@ export class AdditionalServiceService {
   async update(serviceId: string, changes: ServiceChanges, userId: string | null): Promise<ServiceView> {
     const service = await this.load(serviceId);
     service.updateDetails(toDetailChanges(changes));
-    await this.services.save(service);
+    await this.services.saveDetails(service);
     this.logger.log({ msg: 'service updated', userId, objectId: service.id });
     return toServiceView(service);
   }
@@ -62,15 +62,15 @@ export class AdditionalServiceService {
   async withdraw(serviceId: string, userId: string | null): Promise<ServiceView> {
     const service = await this.load(serviceId);
     service.withdraw();
-    await this.services.save(service);
+    await this.services.saveSaleState(service);
     this.logger.log({ msg: 'service withdrawn', userId, objectId: service.id });
     return toServiceView(service);
   }
 
   async restore(serviceId: string, userId: string | null): Promise<ServiceView> {
     const service = await this.load(serviceId);
-    service.restore();
-    await this.services.save(service);
+    service.putOnSale();
+    await this.services.saveSaleState(service);
     this.logger.log({ msg: 'service restored', userId, objectId: service.id });
     return toServiceView(service);
   }

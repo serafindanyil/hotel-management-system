@@ -8,10 +8,10 @@ import { Injectable, Logger } from '@nestjs/common';
 
 import { PhotoRuleError, RoomNotFoundError } from '../domain/errors.js';
 import { getFileExtension, getMimeType, MAX_PHOTO_BYTES, parsePhotoType } from '../domain/photo-type.js';
-import { PhotoStorage } from '../domain/photo-storage.js';
 import { Room } from '../domain/room.js';
 import { RoomPhoto } from '../domain/room-photo.js';
 import { RoomRepository } from '../domain/room-repository.js';
+import { PhotoStorage } from './ports/photo-storage.js';
 import { toRoomDetailsView, toRoomPhotoView } from './room-view.js';
 
 import { Money } from '../../../shared/money.js';
@@ -46,8 +46,11 @@ export class RoomService {
 
   async create(input: NewRoom, userId: string | null): Promise<RoomDetailsView> {
     const { nightlyPriceMinor, ...rest } = input;
-    const room = Room.create(randomUUID(), { ...rest, nightlyPrice: Money.ofMinor(nightlyPriceMinor) });
-    await this.rooms.save(room);
+    const room = Room.create(randomUUID(), {
+      ...rest,
+      nightlyPrice: Money.ofMinor(nightlyPriceMinor),
+    });
+    await this.rooms.create(room);
     this.logger.log({ msg: 'room created', userId, objectId: room.id });
     return toRoomDetailsView(room);
   }
@@ -55,7 +58,7 @@ export class RoomService {
   async update(roomId: string, changes: RoomChanges, userId: string | null): Promise<RoomDetailsView> {
     const room = await this.load(roomId);
     room.updateDetails(toDetailChanges(changes));
-    await this.rooms.save(room);
+    await this.rooms.saveDetails(room);
     this.logger.log({ msg: 'room updated', userId, objectId: room.id });
     return toRoomDetailsView(room);
   }
@@ -63,15 +66,15 @@ export class RoomService {
   async withdraw(roomId: string, userId: string | null): Promise<RoomDetailsView> {
     const room = await this.load(roomId);
     room.withdraw();
-    await this.rooms.save(room);
+    await this.rooms.saveSaleState(room);
     this.logger.log({ msg: 'room withdrawn', userId, objectId: room.id });
     return toRoomDetailsView(room);
   }
 
   async restore(roomId: string, userId: string | null): Promise<RoomDetailsView> {
     const room = await this.load(roomId);
-    room.restore();
-    await this.rooms.save(room);
+    room.putOnSale();
+    await this.rooms.saveSaleState(room);
     this.logger.log({ msg: 'room restored', userId, objectId: room.id });
     return toRoomDetailsView(room);
   }

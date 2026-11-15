@@ -5,4 +5,4 @@ export type { RoleCommandInput, RoleCommandResult } from './application/manager-
 export { AuthGuard } from './presentation/auth.guard.js';
 export { RolesGuard } from './presentation/roles.guard.js';
 export type { CallerIdentity } from './domain/verified-identity.js';
-export { AllowUnsynced, CurrentIdentity, Public, Roles } from './presentation/decorators.js';
+export { AllowUnsynced, CurrentIdentity, ManagerOnly, Public, Roles } from './presentation/decorators.js';
