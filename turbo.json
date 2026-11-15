@@ -7,7 +7,7 @@
     },
     "build": {
       "dependsOn": ["^build", "prisma:generate"],
-      "env": ["NEXT_PUBLIC_*"],
+      "env": ["NEXT_PUBLIC_*", "PHOTO_PUBLIC_BASE_URL"],
       "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
     },
     "openapi:export": {
