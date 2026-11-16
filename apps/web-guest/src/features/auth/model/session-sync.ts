@@ -5,7 +5,7 @@ import type { SessionUser } from '@/entities/user';
 import { FirebaseError } from 'firebase/app';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 
-import { meQueryOptions, sessionActions } from '@/entities/user';
+import { meQueryOptions, sessionActions, useSessionStore } from '@/entities/user';
 import { ApiError } from '@/shared/api';
 import { firebaseAuth } from '@/shared/firebase';
 
@@ -78,9 +78,14 @@ const syncSignedInUser = async (queryClient: QueryClient, user: User): Promise<v
   if (isCurrentRun()) await applySyncOutcome(outcome);
 };
 
+const hasLeftSignedInUser = (): boolean => {
+  const { status } = useSessionStore.getState();
+  return status === 'signedIn' || status === 'syncFailed';
+};
+
 const clearSession = (queryClient: QueryClient): void => {
   startRun();
-  queryClient.clear();
+  if (hasLeftSignedInUser()) queryClient.clear();
   sessionActions.setSignedOut();
 };
 
