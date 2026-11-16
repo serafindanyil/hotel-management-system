@@ -29,7 +29,6 @@ export const PasswordResetRequestForm = ({ initialEmail }: PasswordResetRequestF
     const isWaiting = state.secondsLeft > 0;
     return (
       <ResultPanel icon="mail" title={PASSWORD_RESET_COPY.sentTitle}>
-        <AuthErrorBanner kind={state.bannerKind} />
         <p className="text-body-md text-neutral-400">
           {PASSWORD_RESET_COPY.sentPrefix}
           <span className="font-medium">{state.sentEmail}</span>
@@ -44,6 +43,7 @@ export const PasswordResetRequestForm = ({ initialEmail }: PasswordResetRequestF
         >
           {isWaiting ? formatResendCountdown(state.secondsLeft) : PASSWORD_RESET_COPY.resend}
         </Button>
+        <AuthErrorBanner kind={state.bannerKind} />
         <LinkButton href={ROUTES.signIn} isFullWidth>
           {PASSWORD_RESET_COPY.backToSignIn}
         </LinkButton>
@@ -54,7 +54,6 @@ export const PasswordResetRequestForm = ({ initialEmail }: PasswordResetRequestF
   return (
     <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-4">
       <p className="text-body-lg text-neutral-300">{PASSWORD_RESET_COPY.description}</p>
-      <AuthErrorBanner kind={state.bannerKind} />
       <form.Field name="email">
         {(field) => (
           <TextField
@@ -70,6 +69,7 @@ export const PasswordResetRequestForm = ({ initialEmail }: PasswordResetRequestF
           />
         )}
       </form.Field>
+      <AuthErrorBanner kind={state.bannerKind} />
       <Button type="submit" isFullWidth isLoading={state.isBusy}>
         {state.isBusy ? PASSWORD_RESET_COPY.submitting : PASSWORD_RESET_COPY.submit}
       </Button>

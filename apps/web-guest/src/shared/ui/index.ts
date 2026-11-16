@@ -7,6 +7,7 @@ export { Button } from './button';
 export { CenteredCard } from './centered-card';
 export { Checkbox } from './checkbox';
 export { Dialog } from './dialog';
+export { FieldMessage } from './field-message';
 export { Icon } from './icon';
 export { LogoMark } from './logo-mark';
 export { LinkButton } from './link-button';

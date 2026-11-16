@@ -38,3 +38,5 @@ export type DateRangeFieldsProps = {
   labelSize?: DateLabelSize;
   fieldClassName?: string;
 };
+
+export type DateRangeMessageProps = { isInvalid: boolean; className?: string };

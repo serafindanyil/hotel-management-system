@@ -2,7 +2,7 @@ import type { FormEvent } from 'react';
 
 import type { PriceFilterProps } from '../types/filter-props';
 
-import { TextField } from '@/shared/ui';
+import { FieldMessage, TextField } from '@/shared/ui';
 
 import { FILTER_ROOMS_COPY } from '../config/filter-rooms-copy';
 import { usePriceDrafts } from '../model/use-price-drafts';
@@ -25,6 +25,7 @@ export const PriceFilter = ({ minPrice, maxPrice, hasRangeError, onCommit }: Pri
           <TextField
             label={FILTER_ROOMS_COPY.priceMin}
             labelClassName={PRICE_LABEL_CLASS}
+            isMessageReserved={false}
             inputMode="numeric"
             autoComplete="off"
             value={state.drafts.min}
@@ -36,6 +37,7 @@ export const PriceFilter = ({ minPrice, maxPrice, hasRangeError, onCommit }: Pri
           <TextField
             label={FILTER_ROOMS_COPY.priceMax}
             labelClassName={PRICE_LABEL_CLASS}
+            isMessageReserved={false}
             inputMode="numeric"
             autoComplete="off"
             value={state.drafts.max}
@@ -45,11 +47,7 @@ export const PriceFilter = ({ minPrice, maxPrice, hasRangeError, onCommit }: Pri
             onBlur={actions.commit}
           />
         </div>
-        {hasRangeError && (
-          <p role="alert" className="text-body-sm text-error-500">
-            {FILTER_ROOMS_COPY.priceRangeError}
-          </p>
-        )}
+        <FieldMessage>{hasRangeError && FILTER_ROOMS_COPY.priceRangeError}</FieldMessage>
         <button type="submit" className="sr-only" tabIndex={-1}>
           {FILTER_ROOMS_COPY.priceApply}
         </button>

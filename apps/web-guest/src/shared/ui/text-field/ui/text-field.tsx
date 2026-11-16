@@ -5,6 +5,7 @@ import type { TextFieldProps } from '../types/text-field-props';
 import { useId } from 'react';
 
 import { cn } from '@/shared/lib';
+import { FieldMessage } from '@/shared/ui/field-message';
 
 const INPUT_CLASS =
   'h-touch-target w-full rounded-sm border border-neutral-200 bg-surface-100 px-3 text-body-md text-neutral-400 focus-visible:border-primary-300 focus-visible:outline-none disabled:bg-neutral-100 disabled:text-neutral-300 aria-[invalid=true]:border-error-500';
@@ -18,6 +19,7 @@ export const TextField = ({
   label,
   error,
   description,
+  isMessageReserved = true,
   endSlot,
   labelClassName,
   className,
@@ -47,10 +49,8 @@ export const TextField = ({
           {description}
         </p>
       )}
-      {error && (
-        <p id={errorId} className="text-body-sm text-error-500">
-          {error}
-        </p>
+      {isMessageReserved && (
+        <FieldMessage id={errorId}>{error}</FieldMessage>
       )}
     </div>
   );

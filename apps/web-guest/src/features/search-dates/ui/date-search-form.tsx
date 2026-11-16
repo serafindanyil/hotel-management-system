@@ -3,11 +3,11 @@
 import type { DateSearchFormProps } from '../types/search-dates';
 
 import { cn } from '@/shared/lib';
-import { Button, Icon } from '@/shared/ui';
+import { Button } from '@/shared/ui';
 
-import { SEARCH_DATES_COPY as COPY } from '../config/search-dates-copy';
 import { useDateSearch } from '../model/use-date-search';
 import { DateRangeFields } from './date-range-fields';
+import { DateRangeMessage } from './date-range-message';
 
 const FIELD_CLASS = 'lg:col-span-4';
 const FORM_CLASS =
@@ -34,12 +34,7 @@ export const DateSearchForm = ({
       <Button type="submit" isFullWidth className={FIELD_CLASS}>
         {submitLabel}
       </Button>
-      {state.isRangeError && (
-        <p role="alert" className="flex items-center gap-xs text-body-sm text-error-500 lg:col-span-12">
-          <Icon name="error" className="size-4 shrink-0" />
-          {COPY.dateRangeError}
-        </p>
-      )}
+      <DateRangeMessage isInvalid={state.isRangeError} className="-mt-md lg:col-span-12" />
     </form>
   );
 };

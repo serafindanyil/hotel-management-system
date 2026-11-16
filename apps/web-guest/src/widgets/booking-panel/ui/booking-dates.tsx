@@ -1,7 +1,6 @@
 import type { BookingDatesProps } from '../types/booking-panel-props';
 
-import { DateRangeFields, SEARCH_DATES_COPY } from '@/features/search-dates';
-import { Icon } from '@/shared/ui';
+import { DateRangeFields, DateRangeMessage } from '@/features/search-dates';
 
 export const BookingDates = ({ dates, isRangeInvalid, onDatesChange }: BookingDatesProps) => (
   <div className="flex flex-col gap-sm">
@@ -14,11 +13,6 @@ export const BookingDates = ({ dates, isRangeInvalid, onDatesChange }: BookingDa
         isPanelEndAligned
       />
     </div>
-    {isRangeInvalid && (
-      <p role="alert" className="flex items-center gap-xs text-body-sm text-error-500">
-        <Icon name="error" className="size-4" />
-        <span>{SEARCH_DATES_COPY.dateRangeError}</span>
-      </p>
-    )}
+    <DateRangeMessage isInvalid={isRangeInvalid} />
   </div>
 );

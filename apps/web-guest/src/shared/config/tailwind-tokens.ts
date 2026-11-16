@@ -34,6 +34,8 @@ export const HEIGHT_TOKENS: Record<string, string> = {
   'hero-desktop': '46.25rem',
   'auth-main': '50.125rem',
   'date-picker-panel': '19rem',
+  'field-message': '1.4rem',
+  'form-alert': '2.9rem',
 };
 
 export const BOX_SHADOW_TOKENS: Record<string, string> = {

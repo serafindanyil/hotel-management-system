@@ -26,55 +26,57 @@ export const CredentialsForm = ({
 
   return (
     <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <AuthErrorBanner kind={state.bannerKind} />
-      {settings.hasNameField && (
-        <form.Field name="name">
+      <div className="flex flex-col gap-xs">
+        {settings.hasNameField && (
+          <form.Field name="name">
+            {(field) => (
+              <TextField
+                label={AUTH_FIELD_COPY.nameLabel}
+                autoComplete="name"
+                autoFocus
+                name={field.name}
+                value={field.state.value ?? ''}
+                onChange={(event) => field.handleChange(event.target.value)}
+                onBlur={field.handleBlur}
+                error={resolveFieldError(field.state.meta)}
+              />
+            )}
+          </form.Field>
+        )}
+        <form.Field name="email">
           {(field) => (
             <TextField
-              label={AUTH_FIELD_COPY.nameLabel}
-              autoComplete="name"
-              autoFocus
+              label={AUTH_FIELD_COPY.emailLabel}
+              type="email"
+              autoComplete="email"
+              autoFocus={!settings.hasNameField}
               name={field.name}
-              value={field.state.value ?? ''}
+              value={field.state.value}
               onChange={(event) => field.handleChange(event.target.value)}
               onBlur={field.handleBlur}
               error={resolveFieldError(field.state.meta)}
             />
           )}
         </form.Field>
-      )}
-      <form.Field name="email">
-        {(field) => (
-          <TextField
-            label={AUTH_FIELD_COPY.emailLabel}
-            type="email"
-            autoComplete="email"
-            autoFocus={!settings.hasNameField}
-            name={field.name}
-            value={field.state.value}
-            onChange={(event) => field.handleChange(event.target.value)}
-            onBlur={field.handleBlur}
-            error={resolveFieldError(field.state.meta)}
-          />
-        )}
-      </form.Field>
-      <form.Field name="password">
-        {(field) => (
-          <PasswordField
-            label={AUTH_FIELD_COPY.passwordLabel}
-            showLabel={AUTH_FIELD_COPY.showPassword}
-            hideLabel={AUTH_FIELD_COPY.hidePassword}
-            autoComplete={settings.passwordAutoComplete}
-            description={settings.passwordDescription}
-            name={field.name}
-            value={field.state.value}
-            onChange={(event) => field.handleChange(event.target.value)}
-            onBlur={field.handleBlur}
-            error={resolveFieldError(field.state.meta)}
-          />
-        )}
-      </form.Field>
-      {passwordSlot}
+        <form.Field name="password">
+          {(field) => (
+            <PasswordField
+              label={AUTH_FIELD_COPY.passwordLabel}
+              showLabel={AUTH_FIELD_COPY.showPassword}
+              hideLabel={AUTH_FIELD_COPY.hidePassword}
+              autoComplete={settings.passwordAutoComplete}
+              description={settings.passwordDescription}
+              name={field.name}
+              value={field.state.value}
+              onChange={(event) => field.handleChange(event.target.value)}
+              onBlur={field.handleBlur}
+              error={resolveFieldError(field.state.meta)}
+            />
+          )}
+        </form.Field>
+        {passwordSlot}
+      </div>
+      <AuthErrorBanner kind={state.bannerKind} />
       <Button type="submit" isFullWidth isLoading={state.isBusy}>
         {state.isBusy ? settings.submittingLabel : settings.submitLabel}
       </Button>

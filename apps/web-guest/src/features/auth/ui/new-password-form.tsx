@@ -38,46 +38,48 @@ export const NewPasswordForm = ({ oobCode }: NewPasswordFormProps) => {
   return (
     <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-4">
       <p className="text-body-lg text-neutral-300">{NEW_PASSWORD_COPY.description}</p>
-      <AuthErrorBanner kind={state.bannerKind} />
       {state.linkStatus === 'unavailable' && (
         <Button variant="secondary" onClick={actions.retryCheck} className="self-start">
           {NEW_PASSWORD_COPY.retryCheck}
         </Button>
       )}
-      <form.Field name="password">
-        {(field) => (
-          <PasswordField
-            label={AUTH_FIELD_COPY.newPasswordLabel}
-            showLabel={AUTH_FIELD_COPY.showPassword}
-            hideLabel={AUTH_FIELD_COPY.hidePassword}
-            description={AUTH_FIELD_COPY.newPasswordHelp}
-            autoComplete="new-password"
-            autoFocus
-            disabled={state.isLocked}
-            name={field.name}
-            value={field.state.value}
-            onChange={(event) => field.handleChange(event.target.value)}
-            onBlur={field.handleBlur}
-            error={resolveFieldError(field.state.meta)}
-          />
-        )}
-      </form.Field>
-      <form.Field name="confirmPassword">
-        {(field) => (
-          <PasswordField
-            label={AUTH_FIELD_COPY.confirmPasswordLabel}
-            showLabel={AUTH_FIELD_COPY.showPassword}
-            hideLabel={AUTH_FIELD_COPY.hidePassword}
-            autoComplete="new-password"
-            disabled={state.isLocked}
-            name={field.name}
-            value={field.state.value}
-            onChange={(event) => field.handleChange(event.target.value)}
-            onBlur={field.handleBlur}
-            error={resolveFieldError(field.state.meta)}
-          />
-        )}
-      </form.Field>
+      <div className="flex flex-col gap-xs">
+        <form.Field name="password">
+          {(field) => (
+            <PasswordField
+              label={AUTH_FIELD_COPY.newPasswordLabel}
+              showLabel={AUTH_FIELD_COPY.showPassword}
+              hideLabel={AUTH_FIELD_COPY.hidePassword}
+              description={AUTH_FIELD_COPY.newPasswordHelp}
+              autoComplete="new-password"
+              autoFocus
+              disabled={state.isLocked}
+              name={field.name}
+              value={field.state.value}
+              onChange={(event) => field.handleChange(event.target.value)}
+              onBlur={field.handleBlur}
+              error={resolveFieldError(field.state.meta)}
+            />
+          )}
+        </form.Field>
+        <form.Field name="confirmPassword">
+          {(field) => (
+            <PasswordField
+              label={AUTH_FIELD_COPY.confirmPasswordLabel}
+              showLabel={AUTH_FIELD_COPY.showPassword}
+              hideLabel={AUTH_FIELD_COPY.hidePassword}
+              autoComplete="new-password"
+              disabled={state.isLocked}
+              name={field.name}
+              value={field.state.value}
+              onChange={(event) => field.handleChange(event.target.value)}
+              onBlur={field.handleBlur}
+              error={resolveFieldError(field.state.meta)}
+            />
+          )}
+        </form.Field>
+      </div>
+      <AuthErrorBanner kind={state.bannerKind} />
       <Button type="submit" isFullWidth disabled={state.isLocked} isLoading={state.isBusy}>
         {state.isBusy ? NEW_PASSWORD_COPY.submitting : NEW_PASSWORD_COPY.submit}
       </Button>
