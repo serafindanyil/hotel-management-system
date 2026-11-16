@@ -6,8 +6,11 @@ export { useBooking } from './model/use-booking';
 export { useBookings } from './model/use-bookings';
 export { BOOKING_COPY, CHECK_IN_TIME, CHECK_OUT_TIME } from './config/booking-copy';
 export type {
+  BookingCategory,
+  BookingCharge,
   BookingStatus,
   BookingView,
+  ChargeKind,
   ChargeUnit,
   StayCharge,
   StayQuote,

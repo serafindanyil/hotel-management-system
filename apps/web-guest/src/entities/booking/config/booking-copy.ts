@@ -16,6 +16,8 @@ export const BOOKING_COPY = {
   priceHeading: 'Price',
   payAtHotel: 'Pay at the hotel on arrival.',
   freeCancellationPrefix: 'Free cancellation until',
+  checkInPrefix: 'from',
+  checkOutPrefix: 'until',
 } as const;
 
 export const CHECK_IN_TIME = '14:00';

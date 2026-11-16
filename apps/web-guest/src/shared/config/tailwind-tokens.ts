@@ -13,7 +13,9 @@ export const SPACING_TOKENS: Record<string, string> = {
   margin: '2.5rem',
   'margin-sm': '1rem',
   'touch-target': '2.75rem',
+  'icon-sm': '0.9375rem',
   'icon-md': '1.125rem',
+  'stay-photo': '16.25rem',
   'date-picker': '21rem',
   header: '4.5rem',
 };
@@ -85,4 +87,6 @@ export const FONT_SIZE_TOKENS: Record<string, FontSizeToken> = {
   'price-md': ['1rem', { lineHeight: '1.4', fontWeight: '500' }],
   'numeral-display': ['3rem', { lineHeight: '1.1', fontWeight: '300' }],
   'numeral-display-mobile': ['2rem', { lineHeight: '1.1', fontWeight: '300' }],
+  'numeral-hero': ['4.5rem', { lineHeight: '1', fontWeight: '600' }],
+  'numeral-hero-mobile': ['3.5rem', { lineHeight: '1', fontWeight: '600' }],
 };

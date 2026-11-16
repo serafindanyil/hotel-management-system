@@ -4,18 +4,26 @@ export type BookingStatus = 'CONFIRMED' | 'CHECKED_IN' | 'CHECKED_OUT' | 'CANCEL
 
 export type ChargeUnit = 'night' | 'stay';
 
+export type BookingCategory = 'ECONOMY' | 'STANDARD' | 'LUXURY';
+
+export type ChargeKind = 'MEALS' | 'TRANSFER' | 'SPA';
+
 export type StayCharge = { label: string; unit: ChargeUnit; unitPriceMinor: number };
+
+export type BookingCharge = StayCharge & { kind: ChargeKind };
 
 export type BookingView = {
   id: string;
   reference: string;
   roomId: string;
   roomTitle: string;
+  category: BookingCategory;
+  photoSrc: string;
   checkIn: string;
   checkOut: string;
   status: BookingStatus;
   nightlyPriceMinor: number;
-  charges: readonly StayCharge[];
+  charges: readonly BookingCharge[];
   freeCancellationUntil: string | null;
 };
 

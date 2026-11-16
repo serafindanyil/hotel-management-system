@@ -7,6 +7,7 @@ export {
   formatDayMonthTime,
   formatStayRange,
   formatWeekdayDate,
+  formatWeekdayDateYear,
 } from './format-stay-dates';
 export { pluralize } from './pluralize';
 export { useRetryRender } from './use-retry-render';

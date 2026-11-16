@@ -1,6 +1,6 @@
 import type { BookingPriceProps } from '../types/booking-props';
 
-import { formatDayMonthTime, formatMoney } from '@/shared/lib';
+import { formatMoney } from '@/shared/lib';
 import { Icon } from '@/shared/ui';
 
 import { BOOKING_COPY } from '../config/booking-copy';
@@ -32,11 +32,6 @@ export const BookingPrice = ({ booking }: BookingPriceProps) => {
         <Icon name="info" className="size-4 shrink-0" />
         <span>{BOOKING_COPY.payAtHotel}</span>
       </p>
-      {booking.freeCancellationUntil && (
-        <p className="text-body-sm text-neutral-300">
-          {`${BOOKING_COPY.freeCancellationPrefix} ${formatDayMonthTime(booking.freeCancellationUntil)}`}
-        </p>
-      )}
     </section>
   );
 };

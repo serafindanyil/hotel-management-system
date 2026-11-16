@@ -21,7 +21,7 @@ export const BookingDetailsPage = ({ bookingId }: BookingDetailsPageProps) => {
         <section className="flex flex-col gap-sm">
           <TextLink
             href={ROUTES.accountBookings}
-            className="inline-flex min-h-touch-target items-center gap-xs font-medium"
+            className="inline-flex min-h-touch-target items-center gap-xs text-title-md font-medium"
           >
             <Icon name="arrowBack" className="size-5" />
             {COPY.backLink}
@@ -48,7 +48,7 @@ export const BookingDetailsPage = ({ bookingId }: BookingDetailsPageProps) => {
           </div>
           {booking.status === 'CONFIRMED' && (
             <div className="lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1">
-              <ManageStayPanel />
+              <ManageStayPanel freeCancellationUntil={booking.freeCancellationUntil} />
             </div>
           )}
           <div className="lg:col-span-8 lg:col-start-1">

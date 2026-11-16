@@ -11,7 +11,7 @@ export const MyBonusPage = () => {
   const { state } = useBonus();
   return (
     <main className="flex-1 bg-surface-200 pb-section">
-      <div className="mx-auto flex max-w-container flex-col gap-xl px-margin-sm pt-md lg:px-margin lg:pt-lg">
+      <div className="mx-auto flex max-w-container flex-col gap-lg px-margin-sm pt-md lg:gap-xl lg:px-margin lg:pt-lg">
         <AccountTabs />
         <h1 className="text-headline-md font-medium text-neutral-400 lg:text-headline-lg lg:font-medium">
           {MY_BONUS_PAGE_COPY.title}
