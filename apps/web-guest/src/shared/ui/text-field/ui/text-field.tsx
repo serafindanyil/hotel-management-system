@@ -26,7 +26,7 @@ export const TextField = ({
 
   return (
     <div className={cn('flex flex-col gap-1', className)}>
-      <label htmlFor={id} className="text-label-md font-medium text-neutral-400">
+      <label htmlFor={id} className="text-label-md text-neutral-400">
         {label}
       </label>
       <div className="relative">

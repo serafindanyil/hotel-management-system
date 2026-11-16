@@ -28,7 +28,7 @@ export const RoomCatalog = ({ title }: RoomCatalogProps) => {
         </div>
         <div className="relative mx-auto flex max-w-container flex-col gap-lg px-margin-sm lg:px-margin">
           <div className="flex items-baseline justify-between gap-lg">
-            <h1 className="text-headline-md text-surface-100 lg:text-headline-lg">{title}</h1>
+            <h1 className="text-headline-md font-semibold text-surface-100 lg:text-headline-lg lg:font-semibold">{title}</h1>
             <p
               aria-live="polite"
               className="hidden text-body-lg font-medium text-secondary-100 tabular-nums lg:block"

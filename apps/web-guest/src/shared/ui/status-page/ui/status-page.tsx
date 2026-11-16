@@ -10,7 +10,7 @@ export const StatusPage = ({ title, text, illustration, children }: StatusPagePr
       </div>
       <div className="flex flex-col items-start gap-lg lg:col-span-6 lg:col-start-7">
         <div className="flex flex-col gap-sm lg:gap-md">
-          <h1 className="text-headline-md text-neutral-400 lg:text-headline-lg">{title}</h1>
+          <h1 className="text-headline-md font-semibold text-neutral-400 lg:text-headline-lg lg:font-semibold">{title}</h1>
           <p className="max-w-prose text-body-lg text-neutral-300">{text}</p>
         </div>
         <div className="flex w-full flex-col gap-sm lg:w-auto lg:flex-row lg:gap-md">

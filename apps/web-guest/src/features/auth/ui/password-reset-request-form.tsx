@@ -9,7 +9,6 @@ import { Button, LinkButton, TextField } from '@/shared/ui';
 import {
   AUTH_FIELD_COPY,
   formatResendCountdown,
-  formatSentMessage,
   PASSWORD_RESET_COPY,
 } from '../config/auth-copy';
 import { resolveFieldError } from '../lib/resolve-field-error';
@@ -31,7 +30,11 @@ export const PasswordResetRequestForm = ({ initialEmail }: PasswordResetRequestF
     return (
       <ResultPanel icon="mail" title={PASSWORD_RESET_COPY.sentTitle}>
         <AuthErrorBanner kind={state.bannerKind} />
-        <p className="text-body-md text-neutral-400">{formatSentMessage(state.sentEmail)}</p>
+        <p className="text-body-md text-neutral-400">
+          {PASSWORD_RESET_COPY.sentPrefix}
+          <span className="font-medium">{state.sentEmail}</span>
+          {PASSWORD_RESET_COPY.sentSuffix}
+        </p>
         <Button
           variant="secondary"
           disabled={isWaiting}

@@ -35,7 +35,7 @@ export const CenteredCard = ({ title, photoSrc, children }: CenteredCardProps) =
       )}
       <div className={layout.column}>
         <section className={CARD_CLASS}>
-          <h1 className="text-headline-lg-mobile font-semibold text-neutral-400 lg:text-headline-lg">{title}</h1>
+          <h1 className="text-headline-lg-mobile font-semibold text-neutral-400 lg:text-headline-lg lg:font-semibold">{title}</h1>
           {children}
         </section>
       </div>

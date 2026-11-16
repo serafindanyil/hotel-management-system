@@ -27,7 +27,7 @@ export const BookingDetailsPage = ({ bookingId }: BookingDetailsPageProps) => {
             {COPY.backLink}
           </TextLink>
           <div className="flex flex-wrap items-center gap-md">
-            <h1 className="text-headline-md font-medium text-neutral-400 lg:text-headline-lg">
+            <h1 className="text-headline-md font-medium text-neutral-400 lg:text-headline-lg lg:font-medium">
               {`${COPY.headingPrefix} ${booking.roomTitle}`}
             </h1>
             <BookingStatusBadge status={booking.status} />

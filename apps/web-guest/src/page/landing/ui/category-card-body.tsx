@@ -25,7 +25,7 @@ export const CategoryCardBody = ({ category, state, start }: CategoryCardProps) 
     />
     <CategoryPriceLine state={state} amountMinor={start?.amountMinor} />
     <div className="absolute inset-x-0 bottom-0 flex flex-col gap-xs bg-overlay p-md">
-      <h3 className="text-headline-sm text-surface-100">{ROOM_CATEGORY_LABELS[category]}</h3>
+      <h3 className="text-headline-sm font-semibold text-surface-100">{ROOM_CATEGORY_LABELS[category]}</h3>
       <p className="text-body-md text-secondary-100">{CATEGORY_DESCRIPTIONS[category]}</p>
       {state !== 'comingSoon' && (
         <span className="text-body-sm text-surface-100 underline-offset-4 group-hover:underline">

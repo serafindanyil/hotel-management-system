@@ -1,1 +1,1 @@
-export const HOTEL_NAME = 'Hotel';
+export const HOTEL_NAME = 'Casa Terracotta';

@@ -55,7 +55,7 @@ export const BookingCard = ({ booking }: BookingCardProps) => {
           </div>
           <TextLink
             href={ROUTES.accountBookingDetails(booking.id)}
-            className="inline-flex min-h-touch-target items-center gap-xs font-medium"
+            className="inline-flex min-h-touch-target items-center gap-xs text-label-md"
           >
             {BOOKING_COPY.viewDetails}
             <Icon name="arrow" className="size-4" />

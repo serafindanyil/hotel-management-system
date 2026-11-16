@@ -11,7 +11,7 @@ export const CategoriesSection = () => {
     <section className="bg-surface-100 py-2xl">
       <div className="mx-auto flex max-w-container flex-col gap-lg px-margin-sm lg:gap-xl lg:px-margin">
         <div className="mx-auto flex max-w-intro flex-col gap-xs text-center lg:gap-sm">
-          <h2 className="text-headline-md-sm text-neutral-400 lg:text-headline-md">
+          <h2 className="text-headline-md-sm font-semibold text-neutral-400 lg:text-headline-md lg:font-semibold">
             {COPY.categoriesTitle}
           </h2>
           <p className="text-body-lg text-neutral-300 lg:text-title-md">

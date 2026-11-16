@@ -55,13 +55,13 @@ export const PASSWORD_RESET_COPY = {
   submit: 'Send reset link',
   submitting: 'Sending…',
   sentTitle: 'Check your email',
+  sentPrefix: 'If an account exists for ',
+  sentSuffix: ", you'll get a link to reset your password. The link works for 1 hour.",
   resend: 'Send again',
   backToSignIn: 'Back to sign in',
   backArrow: '←',
 } as const;
 
-export const formatSentMessage = (email: string): string =>
-  `If an account exists for ${email}, you'll get a link to reset your password. The link works for 1 hour.`;
 
 export const formatResendCountdown = (secondsLeft: number): string =>
   `Send again in ${secondsLeft} s`;

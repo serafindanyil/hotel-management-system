@@ -19,7 +19,7 @@ export const ResultPanel = ({ icon, title, children }: ResultPanelProps) => {
       <h2
         ref={headingRef}
         tabIndex={-1}
-        className="text-headline-sm text-neutral-400 focus-visible:outline-none"
+        className="text-headline-sm font-semibold text-neutral-400 focus-visible:outline-none"
       >
         {title}
       </h2>

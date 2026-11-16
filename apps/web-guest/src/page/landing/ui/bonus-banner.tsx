@@ -27,7 +27,7 @@ export const BonusBanner = () => {
         </div>
         <div className="flex flex-col items-stretch gap-lg lg:col-span-6 lg:items-start lg:pl-lg">
           <div className="flex flex-col gap-sm">
-            <h2 className="text-headline-md-sm text-neutral-400 lg:text-headline-md">
+            <h2 className="text-headline-md-sm font-semibold text-neutral-400 lg:text-headline-md lg:font-semibold">
               {COPY.bonusTitle}
             </h2>
             {isRatePending ? (

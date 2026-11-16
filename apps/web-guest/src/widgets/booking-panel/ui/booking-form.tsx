@@ -14,11 +14,12 @@ export const BookingForm = ({ controller, nightlyPriceMinor, signInHref }: Booki
 
   return (
     <>
-      <Price
-        amountMinor={nightlyPriceMinor}
-        isPerNight
-        className="block border-b border-neutral-100 pb-md text-price-lg font-medium tabular-nums text-neutral-400"
-      />
+      <p className="flex items-baseline gap-xs border-b border-neutral-100 pb-md font-price text-price-lg font-medium tabular-nums text-neutral-400">
+        <Price amountMinor={nightlyPriceMinor} />
+        <span className="font-body text-body-md font-normal text-neutral-300">
+          {BOOKING_PANEL_COPY.perNight}
+        </span>
+      </p>
       <BookingDates
         dates={state.dates}
         isRangeInvalid={state.isRangeInvalid}

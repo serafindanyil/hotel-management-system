@@ -20,7 +20,7 @@ export const BookingStay = ({ booking }: BookingStayProps) => {
           <span className="text-title-md font-medium text-neutral-400">{booking.roomTitle}</span>
           <TextLink
             href={ROUTES.roomDetails(booking.roomId)}
-            className="inline-flex min-h-touch-target items-center gap-xs font-medium"
+            className="inline-flex min-h-touch-target items-center gap-xs text-label-md"
           >
             {BOOKING_COPY.viewRoom}
             <Icon name="arrow" className="size-4" />

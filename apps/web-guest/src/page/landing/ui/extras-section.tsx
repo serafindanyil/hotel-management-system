@@ -20,7 +20,7 @@ export const ExtrasSection = () => (
     </div>
     <div className="relative mx-auto grid max-w-container items-center gap-lg px-margin-sm lg:grid-cols-12 lg:gap-gutter lg:px-margin">
       <div className="flex flex-col gap-lg pt-section lg:col-span-5 lg:pt-0">
-        <h2 className="text-headline-md-sm text-surface-100 lg:text-headline-md">
+        <h2 className="text-headline-md-sm font-semibold text-surface-100 lg:text-headline-md lg:font-semibold">
           {COPY.extrasTitle}
         </h2>
         <ul className="flex flex-col gap-md">
@@ -31,7 +31,7 @@ export const ExtrasSection = () => (
                 className="mt-0.5 size-7 shrink-0 text-primary-100"
               />
               <div className="flex flex-col gap-xs">
-                <h3 className="text-headline-sm text-secondary-100">
+                <h3 className="text-headline-sm font-semibold text-secondary-100">
                   {ADDITIONAL_SERVICE_LABELS[kind]}
                 </h3>
                 <p className="text-body-lg text-neutral-200 lg:text-title-md">

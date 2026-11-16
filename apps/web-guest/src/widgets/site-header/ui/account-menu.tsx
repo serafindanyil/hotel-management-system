@@ -22,7 +22,7 @@ export const AccountMenu = () => {
       >
         <span
           aria-hidden
-          className="inline-flex size-8 items-center justify-center rounded-full bg-primary-300 text-label-sm text-surface-100"
+          className="inline-flex size-8 items-center justify-center rounded-full bg-primary-300 text-label-sm font-medium text-surface-100"
         >
           {getAvatarInitial(user?.email ?? null)}
         </span>

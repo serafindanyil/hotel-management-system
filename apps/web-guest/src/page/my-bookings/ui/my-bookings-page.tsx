@@ -11,7 +11,7 @@ export const MyBookingsPage = () => (
     <div className="mx-auto flex max-w-container flex-col gap-xl px-margin-sm pt-md lg:px-margin lg:pt-lg">
       <AccountTabs />
       <div className="flex flex-wrap items-center justify-between gap-lg">
-        <h1 className="text-headline-md font-medium text-neutral-400 lg:text-headline-lg">
+        <h1 className="text-headline-md font-medium text-neutral-400 lg:text-headline-lg lg:font-medium">
           {MY_BOOKINGS_PAGE_COPY.title}
         </h1>
         <LinkButton href={ROUTES.rooms} variant="secondary" className="border border-primary-400">

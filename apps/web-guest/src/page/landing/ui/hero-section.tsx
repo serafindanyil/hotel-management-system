@@ -21,7 +21,7 @@ export const HeroSection = () => (
     <div className="relative mx-auto flex w-full max-w-container flex-col px-margin-sm py-lg lg:px-margin lg:py-2xl">
       <div className="flex w-full max-w-hero flex-col gap-lg">
         <div className="flex flex-col gap-sm lg:gap-md">
-          <h1 className="text-display-mobile text-balance lg:text-display">{COPY.heroTitle}</h1>
+          <h1 className="text-display-mobile font-semibold text-balance lg:text-display lg:font-semibold">{COPY.heroTitle}</h1>
           <p className="text-body-lg text-secondary-100 lg:text-title-md">{COPY.heroSubtitle}</p>
         </div>
         <DateSearchForm submitLabel={COPY.searchRooms} />
