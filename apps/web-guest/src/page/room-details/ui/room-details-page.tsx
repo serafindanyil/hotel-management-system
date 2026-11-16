@@ -2,13 +2,14 @@ import type { RoomDetailsPageProps } from '../types/room-details-page-props';
 
 import { notFound } from 'next/navigation';
 
+import { BookingPanel } from '@/widgets/booking-panel';
+
 import { RoomFacts, RoomGallery, formatRoomTitle } from '@/entities/room';
 import { ROUTES } from '@/shared/config';
 import { Icon, TextLink } from '@/shared/ui';
 
 import { fetchRoom } from '../api/fetch-room';
 import { ROOM_DETAILS_PAGE_COPY as COPY } from '../config/room-details-page-copy';
-import { RoomPricePanel } from './room-price-panel';
 
 export const RoomDetailsPage = async ({ roomId }: RoomDetailsPageProps) => {
   const room = await fetchRoom(roomId);
@@ -42,7 +43,7 @@ export const RoomDetailsPage = async ({ roomId }: RoomDetailsPageProps) => {
           </div>
         </div>
         <div className="px-margin-sm pt-lg lg:sticky lg:top-24 lg:col-span-4 lg:px-0 lg:pt-0">
-          <RoomPricePanel nightlyPrice={room.nightlyPrice} />
+          <BookingPanel roomId={roomId} title={title} nightlyPrice={room.nightlyPrice} />
         </div>
       </div>
     </main>
