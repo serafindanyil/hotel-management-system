@@ -30,7 +30,7 @@ export const RoomForm = ({ room }: RoomFormProps) => {
   };
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="grid max-w-xl gap-4">
+    <form noValidate onSubmit={handleSubmit} className="grid max-w-xl gap-1">
       {TEXT_FIELDS.map(({ name, label, inputMode }) => (
         <form.Field key={name} name={name}>
           {(field) => (
@@ -89,7 +89,7 @@ export const RoomForm = ({ room }: RoomFormProps) => {
           />
         )}
       </form.Field>
-      <div>
+      <div className="mt-3">
         <Button type="submit" disabled={state.isSubmitDisabled}>
           {state.isSubmitting ? busyLabel : submitLabel}
         </Button>

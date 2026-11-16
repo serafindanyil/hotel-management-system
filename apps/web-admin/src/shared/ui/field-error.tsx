@@ -1,8 +1,7 @@
 import type { FieldErrorProps } from '@/shared/types';
 
-export const FieldError = ({ id, message }: FieldErrorProps) =>
-  message ? (
-    <p id={id} className="text-sm text-destructive">
-      {message}
-    </p>
-  ) : null;
+export const FieldError = ({ id, message }: FieldErrorProps) => (
+  <p id={id} aria-live="polite" className="min-h-5 text-sm text-destructive">
+    {message}
+  </p>
+);

@@ -3,8 +3,6 @@
 import type { RoomPhotoManagerProps } from '../types/room-ui-props';
 
 import {
-  Alert,
-  AlertDescription,
   Button,
   Dialog,
   DialogContent,
@@ -12,6 +10,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  FieldError,
   Label,
 } from '@/shared/ui';
 
@@ -22,6 +21,7 @@ import { RoomPhotoTile } from './room-photo-tile';
 
 const PHOTO_TITLE_ID = 'room-photos-title';
 const PHOTO_INPUT_ID = 'room-photo-input';
+const PHOTO_ERROR_ID = 'room-photo-error';
 
 export const RoomPhotoManager = ({ roomId, photos }: RoomPhotoManagerProps) => {
   const { state, actions } = useRoomPhotos({ roomId, photos });
@@ -45,38 +45,37 @@ export const RoomPhotoManager = ({ roomId, photos }: RoomPhotoManagerProps) => {
           ))}
         </ul>
       )}
-      <div className="flex flex-wrap items-center gap-3">
-        <span className="rounded-lg has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring">
-          <Label
-            htmlFor={PHOTO_INPUT_ID}
-            aria-disabled={state.isUploadDisabled}
-            className="inline-flex h-8 cursor-pointer items-center rounded-lg border px-3 text-sm aria-disabled:pointer-events-none aria-disabled:opacity-50"
-          >
-            {state.isUploading ? ROOM_PHOTO_COPY.uploading : ROOM_PHOTO_COPY.upload}
-          </Label>
-          <input
-            id={PHOTO_INPUT_ID}
-            type="file"
-            accept={PHOTO_ACCEPT_ATTRIBUTE}
-            disabled={state.isUploadDisabled}
-            onChange={actions.fileChange}
-            className="sr-only"
-          />
-        </span>
-        {state.isLimitReached && (
-          <p className="text-sm text-muted-foreground">{ROOM_PHOTO_COPY.limitReached}</p>
-        )}
-        {state.canRetry && (
-          <Button type="button" variant="outline" size="sm" onClick={actions.retry}>
-            {ROOM_PHOTO_COPY.retry}
-          </Button>
-        )}
+      <div className="grid gap-2">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="rounded-lg has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring">
+            <Label
+              htmlFor={PHOTO_INPUT_ID}
+              aria-disabled={state.isUploadDisabled}
+              className="inline-flex h-8 cursor-pointer items-center rounded-lg border px-3 text-sm aria-disabled:pointer-events-none aria-disabled:opacity-50"
+            >
+              {state.isUploading ? ROOM_PHOTO_COPY.uploading : ROOM_PHOTO_COPY.upload}
+            </Label>
+            <input
+              id={PHOTO_INPUT_ID}
+              type="file"
+              accept={PHOTO_ACCEPT_ATTRIBUTE}
+              disabled={state.isUploadDisabled}
+              aria-describedby={state.checkError ? PHOTO_ERROR_ID : undefined}
+              onChange={actions.fileChange}
+              className="sr-only"
+            />
+          </span>
+          {state.isLimitReached && (
+            <p className="text-sm text-muted-foreground">{ROOM_PHOTO_COPY.limitReached}</p>
+          )}
+          {state.canRetry && (
+            <Button type="button" variant="outline" size="sm" onClick={actions.retry}>
+              {ROOM_PHOTO_COPY.retry}
+            </Button>
+          )}
+        </div>
+        <FieldError id={PHOTO_ERROR_ID} message={state.checkError} />
       </div>
-      {state.checkError && (
-        <Alert variant="destructive">
-          <AlertDescription>{state.checkError}</AlertDescription>
-        </Alert>
-      )}
       <Dialog open={Boolean(state.photoToRemove)} onOpenChange={actions.removeOpenChange}>
         <DialogContent>
           <DialogHeader>

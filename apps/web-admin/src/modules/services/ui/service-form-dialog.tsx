@@ -38,7 +38,7 @@ export const ServiceFormDialog = ({ service, onClose }: ServiceFormDialogProps) 
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{SERVICE_FORM_COPY.description}</DialogDescription>
         </DialogHeader>
-        <form noValidate onSubmit={handleSubmit} className="grid gap-4">
+        <form noValidate onSubmit={handleSubmit} className="grid gap-1">
           <form.Field name="name">
             {(field) => (
               <TextField
@@ -98,7 +98,7 @@ export const ServiceFormDialog = ({ service, onClose }: ServiceFormDialogProps) 
               />
             )}
           </form.Field>
-          <DialogFooter>
+          <DialogFooter className="mt-3">
             <Button type="button" variant="outline" disabled={state.isSubmitting} onClick={onClose}>
               {SERVICE_FORM_COPY.cancel}
             </Button>

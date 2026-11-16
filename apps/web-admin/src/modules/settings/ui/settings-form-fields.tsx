@@ -19,7 +19,7 @@ export const SettingsFormFields = ({ settings }: SettingsFormFieldsProps) => {
   };
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="grid max-w-md gap-4">
+    <form noValidate onSubmit={handleSubmit} className="grid max-w-md gap-1">
       {SETTINGS_FIELD_NAMES.map((name) => (
         <form.Field key={name} name={name}>
           {(field) => (
@@ -39,7 +39,7 @@ export const SettingsFormFields = ({ settings }: SettingsFormFieldsProps) => {
           )}
         </form.Field>
       ))}
-      <div>
+      <div className="mt-3">
         <Button type="submit" disabled={state.isSubmitDisabled}>
           {state.isSubmitting ? SETTINGS_COPY.saving : SETTINGS_COPY.save}
         </Button>

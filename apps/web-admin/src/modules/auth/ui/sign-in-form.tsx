@@ -18,8 +18,7 @@ export const SignInForm = () => {
   };
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="grid gap-4">
-      <AuthErrorBanner kind={state.bannerKind} />
+    <form noValidate onSubmit={handleSubmit} className="grid gap-1">
       <form.Field name="email">
         {(field) => (
           <TextField
@@ -51,9 +50,10 @@ export const SignInForm = () => {
           />
         )}
       </form.Field>
-      <Button type="submit" disabled={state.isBusy}>
+      <Button type="submit" className="mt-3" disabled={state.isBusy}>
         {state.isBusy ? SIGN_IN_FORM_COPY.submitting : SIGN_IN_FORM_COPY.submit}
       </Button>
+      <AuthErrorBanner kind={state.bannerKind} />
     </form>
   );
 };
