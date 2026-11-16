@@ -1,4 +1,4 @@
-import type { ChangeEvent, FormEvent } from 'react';
+import type { FormEvent } from 'react';
 import type { DateSearchOptions, SearchDates } from '../types/search-dates';
 
 import { useRouter } from 'next/navigation';
@@ -18,11 +18,7 @@ export const useDateSearch = ({
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const isRangeError = hasSubmitted && isInvalidDateRange(dates);
 
-  const handleCheckInChange = (event: ChangeEvent<HTMLInputElement>) =>
-    setDates((previous) => ({ ...previous, checkIn: event.target.value }));
-
-  const handleCheckOutChange = (event: ChangeEvent<HTMLInputElement>) =>
-    setDates((previous) => ({ ...previous, checkOut: event.target.value }));
+  const handleDatesChange = (nextDates: SearchDates): void => setDates(nextDates);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -33,6 +29,6 @@ export const useDateSearch = ({
 
   return {
     state: { dates, isRangeError },
-    actions: { handleCheckInChange, handleCheckOutChange, handleSubmit },
+    actions: { handleDatesChange, handleSubmit },
   };
 };

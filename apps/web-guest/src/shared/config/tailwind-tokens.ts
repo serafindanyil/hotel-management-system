@@ -13,6 +13,8 @@ export const SPACING_TOKENS: Record<string, string> = {
   margin: '2.5rem',
   'margin-sm': '1rem',
   'touch-target': '2.75rem',
+  'icon-md': '1.125rem',
+  'date-picker': '21rem',
   header: '4.5rem',
 };
 
@@ -28,10 +30,12 @@ export const HEIGHT_TOKENS: Record<string, string> = {
   'screen-small': '100svh',
   'hero-mobile': '54.5rem',
   'hero-desktop': '46.25rem',
+  'date-picker-panel': '19rem',
 };
 
 export const BOX_SHADOW_TOKENS: Record<string, string> = {
   menu: '0 12px 32px rgb(23 18 18 / 0.24)',
+  'date-picker': '0 8px 24px rgb(23 18 18 / 0.08)',
 };
 
 export const TRANSITION_DURATION_TOKENS: Record<string, string> = {
@@ -51,6 +55,10 @@ export const TRANSITION_TIMING_TOKENS: Record<string, string> = {
   'carousel-slide': 'ease-in-out',
   'page-load-reveal': 'ease-out',
   'skeleton-pulse': 'ease-in-out',
+};
+
+export const Z_INDEX_TOKENS: Record<string, string> = {
+  'date-picker': '1000',
 };
 
 export const SCALE_TOKENS: Record<string, string> = {

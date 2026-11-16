@@ -1,5 +1,3 @@
-import type { ChangeEventHandler } from 'react';
-
 import type { SearchDates } from '@/features/search-dates';
 
 import type { StayCharge, StayQuote } from '@/entities/booking';
@@ -34,8 +32,7 @@ export type BookingPanelState = {
 };
 
 export type BookingPanelActions = {
-  handleCheckInChange: ChangeEventHandler<HTMLInputElement>;
-  handleCheckOutChange: ChangeEventHandler<HTMLInputElement>;
+  handleDatesChange: (dates: SearchDates) => void;
   handleExtraToggle: (extraId: BookingExtraId) => void;
   handleBookNow: () => void;
 };

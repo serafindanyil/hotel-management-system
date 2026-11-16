@@ -22,8 +22,7 @@ export const BookingForm = ({ controller, nightlyPriceMinor, signInHref }: Booki
       <BookingDates
         dates={state.dates}
         isRangeInvalid={state.isRangeInvalid}
-        onCheckInChange={actions.handleCheckInChange}
-        onCheckOutChange={actions.handleCheckOutChange}
+        onDatesChange={actions.handleDatesChange}
       />
       <BookingExtras
         groups={state.extraGroups}

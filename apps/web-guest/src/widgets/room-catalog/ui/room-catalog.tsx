@@ -21,9 +21,11 @@ export const RoomCatalog = ({ title }: RoomCatalogProps) => {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-neutral-400 bg-dark-100 py-2xl lg:py-xl">
-        <Image src={CATALOG_BANNER_PHOTO} alt="" fill sizes="100vw" className="object-cover" />
-        <div aria-hidden className="absolute inset-0 bg-overlay" />
+      <section className="relative border-b border-neutral-400 bg-dark-100 py-2xl lg:py-xl">
+        <div aria-hidden className="absolute inset-0 overflow-hidden">
+          <Image src={CATALOG_BANNER_PHOTO} alt="" fill sizes="100vw" className="object-cover" />
+          <div className="absolute inset-0 bg-overlay" />
+        </div>
         <div className="relative mx-auto flex max-w-container flex-col gap-lg px-margin-sm lg:px-margin">
           <div className="flex items-baseline justify-between gap-lg">
             <h1 className="text-headline-md text-surface-100 lg:text-headline-lg">{title}</h1>

@@ -11,6 +11,7 @@ import {
   SPACING_TOKENS,
   TRANSITION_DURATION_TOKENS,
   TRANSITION_TIMING_TOKENS,
+  Z_INDEX_TOKENS,
 } from './src/shared/config/tailwind-tokens';
 
 const config: Config = {
@@ -81,6 +82,7 @@ const config: Config = {
       transitionDuration: TRANSITION_DURATION_TOKENS,
       transitionTimingFunction: TRANSITION_TIMING_TOKENS,
       scale: SCALE_TOKENS,
+      zIndex: Z_INDEX_TOKENS,
       animation: {
         'skeleton-wave': 'skeleton-wave 1.5s infinite linear',
       },

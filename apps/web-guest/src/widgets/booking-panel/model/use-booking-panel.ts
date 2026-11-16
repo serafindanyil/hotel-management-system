@@ -1,5 +1,3 @@
-import type { ChangeEvent } from 'react';
-
 import type {
   BookingConfirmation,
   BookingExtraId,
@@ -45,11 +43,7 @@ export const useBookingPanel = ({
       })
     : null;
 
-  const handleCheckInChange = (event: ChangeEvent<HTMLInputElement>): void =>
-    setDates((previous) => ({ ...previous, checkIn: event.target.value }));
-
-  const handleCheckOutChange = (event: ChangeEvent<HTMLInputElement>): void =>
-    setDates((previous) => ({ ...previous, checkOut: event.target.value }));
+  const handleDatesChange = (nextDates: SearchDates): void => setDates(nextDates);
 
   const handleExtraToggle = (extraId: BookingExtraId): void =>
     setSelectedIds((previous) => toggleExtraId(previous, extraId));
@@ -75,8 +69,7 @@ export const useBookingPanel = ({
       confirmation,
     },
     actions: {
-      handleCheckInChange,
-      handleCheckOutChange,
+      handleDatesChange,
       handleExtraToggle,
       handleBookNow,
     },

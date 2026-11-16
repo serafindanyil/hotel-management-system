@@ -1,5 +1,3 @@
-import type { ChangeEventHandler } from 'react';
-
 import type { SearchDates } from '@/features/search-dates';
 
 import type { StayQuote } from '@/entities/booking';
@@ -24,8 +22,7 @@ export type BookingFormProps = {
 export type BookingDatesProps = {
   dates: SearchDates;
   isRangeInvalid: boolean;
-  onCheckInChange: ChangeEventHandler<HTMLInputElement>;
-  onCheckOutChange: ChangeEventHandler<HTMLInputElement>;
+  onDatesChange: (dates: SearchDates) => void;
 };
 
 export type BookingExtrasProps = {

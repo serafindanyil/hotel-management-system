@@ -7,21 +7,17 @@ import { LinkButton, Icon } from '@/shared/ui';
 import { HERO_PHOTO, LANDING_PAGE_COPY as COPY } from '../config/landing-page-copy';
 
 const HERO_SECTION_CLASS =
-  'relative flex min-h-hero-mobile flex-col justify-center overflow-hidden pt-header text-surface-100 lg:min-h-hero-desktop';
+  'relative flex min-h-hero-mobile flex-col justify-center pt-header text-surface-100 lg:min-h-hero-desktop';
+const PHOTO_FRAME_CLASS = 'absolute inset-0 overflow-hidden';
 const BROWSE_LINK_CLASS =
   'w-full text-body-md lg:w-auto lg:self-start lg:border-0 lg:px-0 lg:hover:bg-transparent lg:hover:underline';
 
 export const HeroSection = () => (
   <section className={HERO_SECTION_CLASS}>
-    <Image
-      src={HERO_PHOTO}
-      alt=""
-      fill
-      priority
-      sizes="100vw"
-      className="object-cover"
-    />
-    <div aria-hidden className="absolute inset-0 bg-overlay" />
+    <div aria-hidden className={PHOTO_FRAME_CLASS}>
+      <Image src={HERO_PHOTO} alt="" fill priority sizes="100vw" className="object-cover" />
+      <div className="absolute inset-0 bg-overlay" />
+    </div>
     <div className="relative mx-auto flex w-full max-w-container flex-col px-margin-sm py-lg lg:px-margin lg:py-2xl">
       <div className="flex w-full max-w-hero flex-col gap-lg">
         <div className="flex flex-col gap-sm lg:gap-md">
