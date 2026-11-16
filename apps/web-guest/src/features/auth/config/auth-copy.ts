@@ -59,7 +59,6 @@ export const PASSWORD_RESET_COPY = {
   sentSuffix: ", you'll get a link to reset your password. The link works for 1 hour.",
   resend: 'Send again',
   backToSignIn: 'Back to sign in',
-  backArrow: '←',
 } as const;
 
 

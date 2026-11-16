@@ -17,6 +17,7 @@ export const DateSearchForm = ({
   submitLabel,
   initialDates,
   currentQuery,
+  labelSize,
   className,
 }: DateSearchFormProps) => {
   const { state, actions } = useDateSearch({ initialDates, currentQuery });
@@ -27,6 +28,7 @@ export const DateSearchForm = ({
         dates={state.dates}
         onChange={actions.handleDatesChange}
         isCheckOutInvalid={state.isRangeError}
+        labelSize={labelSize}
         fieldClassName={FIELD_CLASS}
       />
       <Button type="submit" isFullWidth className={FIELD_CLASS}>

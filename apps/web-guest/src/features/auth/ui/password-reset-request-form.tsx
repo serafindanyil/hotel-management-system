@@ -53,7 +53,7 @@ export const PasswordResetRequestForm = ({ initialEmail }: PasswordResetRequestF
 
   return (
     <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <p className="text-body-md text-neutral-300">{PASSWORD_RESET_COPY.description}</p>
+      <p className="text-body-lg text-neutral-300">{PASSWORD_RESET_COPY.description}</p>
       <AuthErrorBanner kind={state.bannerKind} />
       <form.Field name="email">
         {(field) => (

@@ -15,6 +15,7 @@ export const DateRangeFields = ({
   isCheckInInvalid = false,
   isCheckOutInvalid = false,
   isPanelEndAligned = false,
+  labelSize,
   fieldClassName,
 }: DateRangeFieldsProps) => {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -26,6 +27,7 @@ export const DateRangeFields = ({
     onChange,
     refs: { rootRef, checkInRef, checkOutRef, panelRef },
   });
+  const appearance = { labelSize, className: fieldClassName };
   const { state, actions } = controller;
   const isCheckInOpen = state.isOpen && state.step === 'checkIn';
   const isCheckOutOpen = state.isOpen && state.step === 'checkOut';
@@ -38,7 +40,7 @@ export const DateRangeFields = ({
         status={{ isExpanded: isCheckInOpen, isInvalid: isCheckInInvalid }}
         onClick={() => actions.handleFieldClick('checkIn')}
         buttonRef={checkInRef}
-        className={fieldClassName}
+        appearance={appearance}
       >
         {isCheckInOpen && (
           <DateRangePanel
@@ -56,7 +58,7 @@ export const DateRangeFields = ({
         status={{ isExpanded: isCheckOutOpen, isInvalid: isCheckOutInvalid }}
         onClick={() => actions.handleFieldClick('checkOut')}
         buttonRef={checkOutRef}
-        className={fieldClassName}
+        appearance={appearance}
       >
         {isCheckOutOpen && (
           <DateRangePanel

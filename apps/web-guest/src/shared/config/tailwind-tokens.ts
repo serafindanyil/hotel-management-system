@@ -32,6 +32,7 @@ export const HEIGHT_TOKENS: Record<string, string> = {
   'screen-small': '100svh',
   'hero-mobile': '54.5rem',
   'hero-desktop': '46.25rem',
+  'auth-main': '50.125rem',
   'date-picker-panel': '19rem',
 };
 
@@ -81,6 +82,7 @@ export const FONT_SIZE_TOKENS: Record<string, FontSizeToken> = {
   'body-lg': ['1rem', { lineHeight: '1.7', fontWeight: '400' }],
   'body-md': ['0.9375rem', { lineHeight: '1.65', fontWeight: '400' }],
   'body-sm': ['0.875rem', { lineHeight: '1.6', fontWeight: '400' }],
+  'body-xs': ['0.75rem', { lineHeight: '1.375', fontWeight: '400' }],
   'label-md': ['0.9375rem', { lineHeight: '1.2', fontWeight: '500' }],
   'label-sm': ['0.8125rem', { lineHeight: '1.3', fontWeight: '400' }],
   'price-lg': ['1.75rem', { lineHeight: '1.2', fontWeight: '300' }],

@@ -7,7 +7,7 @@ const CARD_CLASS =
 
 const LAYOUT_CLASS = {
   split: {
-    main: 'relative flex flex-1 flex-col justify-center overflow-hidden bg-dark-100 px-margin-sm py-2xl lg:grid lg:grid-cols-12 lg:bg-surface-200 lg:p-0',
+    main: 'relative flex min-h-auth-main flex-1 flex-col justify-center overflow-hidden bg-dark-100 px-margin-sm py-2xl lg:grid lg:min-h-0 lg:grid-cols-12 lg:bg-surface-200 lg:p-0',
     column: 'relative z-10 flex w-full items-center justify-center lg:col-span-6 lg:px-margin lg:py-2xl',
   },
   plain: {

@@ -10,7 +10,7 @@ const HERO_SECTION_CLASS =
   'relative flex min-h-hero-mobile flex-col justify-center pt-header text-surface-100 lg:min-h-hero-desktop';
 const PHOTO_FRAME_CLASS = 'absolute inset-0 overflow-hidden';
 const BROWSE_LINK_CLASS =
-  'w-full text-body-md lg:w-auto lg:self-start lg:border-0 lg:px-0 lg:hover:bg-transparent lg:hover:underline';
+  'w-full text-label-md lg:w-auto lg:self-start lg:border-0 lg:px-0 lg:hover:bg-transparent lg:hover:underline';
 
 export const HeroSection = () => (
   <section className={HERO_SECTION_CLASS}>
@@ -24,7 +24,7 @@ export const HeroSection = () => (
           <h1 className="text-display-mobile font-semibold text-balance lg:text-display lg:font-semibold">{COPY.heroTitle}</h1>
           <p className="text-body-lg text-secondary-100 lg:text-title-md">{COPY.heroSubtitle}</p>
         </div>
-        <DateSearchForm submitLabel={COPY.searchRooms} />
+        <DateSearchForm submitLabel={COPY.searchRooms} labelSize="md" />
         <LinkButton href={ROUTES.rooms} variant="outlineLight" className={BROWSE_LINK_CLASS}>
           {COPY.browseRooms}
           <Icon name="arrow" className="size-5" />

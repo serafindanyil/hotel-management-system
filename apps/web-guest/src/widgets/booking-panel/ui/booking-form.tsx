@@ -38,9 +38,9 @@ export const BookingForm = ({ controller, nightlyPriceMinor, signInHref }: Booki
           signInHref={signInHref}
           onBook={actions.handleBookNow}
         />
-        <div className="flex items-start gap-xs text-body-sm text-neutral-300">
-          <Icon name="info" className="mt-0.5 size-4 shrink-0" />
-          <div className="flex min-w-0 flex-col gap-xs">
+        <div className="flex items-start gap-xs text-body-xs text-neutral-300">
+          <Icon name="info" className="mt-0.5 size-icon-sm shrink-0" />
+          <div className="flex min-w-0 flex-col gap-0.5">
             <p>{BOOKING_PANEL_COPY.noPayment}</p>
             <CancellationNote />
           </div>

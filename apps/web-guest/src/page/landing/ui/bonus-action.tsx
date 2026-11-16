@@ -9,7 +9,7 @@ export const BonusAction = ({ status }: BonusActionProps) => {
   if (status === 'pending') return <Skeleton className="h-touch-target w-44" />;
   if (status === 'signedIn') {
     return (
-      <LinkButton href={ROUTES.accountBonus} variant="secondary" className="w-full lg:w-auto">
+      <LinkButton href={ROUTES.accountBonus} className="w-full lg:w-auto">
         {COPY.seeBonus}
       </LinkButton>
     );

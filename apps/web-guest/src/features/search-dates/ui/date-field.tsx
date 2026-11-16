@@ -1,4 +1,4 @@
-import type { DateFieldProps } from '../types/search-dates';
+import type { DateFieldProps, DateLabelSize } from '../types/search-dates';
 
 import { useId } from 'react';
 
@@ -12,6 +12,10 @@ const BUTTON_CLASS =
   'flex h-touch-target w-full items-center rounded-sm border border-neutral-200 bg-surface-100 pl-10 pr-3 text-left text-body-md text-neutral-400 focus:border-primary-300 focus:outline-none focus:ring-0';
 const INVALID_BUTTON_CLASS = 'border-error-500';
 const PLACEHOLDER_CLASS = 'text-neutral-300';
+const LABEL_CLASSES = {
+  sm: 'text-label-sm text-neutral-400',
+  md: 'text-label-md text-neutral-400',
+} as const satisfies Record<DateLabelSize, string>;
 
 export const DateField = ({
   label,
@@ -19,15 +23,16 @@ export const DateField = ({
   status,
   onClick,
   buttonRef,
-  className,
+  appearance = {},
   children,
 }: DateFieldProps) => {
+  const { labelSize = 'sm', className } = appearance;
   const labelId = useId();
   const buttonId = useId();
 
   return (
     <div className={cn('relative flex flex-col gap-xs', className)}>
-      <label id={labelId} htmlFor={buttonId} className="text-label-md text-neutral-400">
+      <label id={labelId} htmlFor={buttonId} className={LABEL_CLASSES[labelSize]}>
         {label}
       </label>
       <span className="relative flex items-center">

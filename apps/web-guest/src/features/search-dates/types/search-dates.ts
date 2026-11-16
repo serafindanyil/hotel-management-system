@@ -7,12 +7,17 @@ export type DateSearchOptions = {
   currentQuery?: string;
 };
 
+export type DateLabelSize = 'sm' | 'md';
+
 export type DateSearchFormProps = DateSearchOptions & {
   submitLabel: string;
+  labelSize?: DateLabelSize;
   className?: string;
 };
 
 export type DateFieldStatus = { isExpanded: boolean; isInvalid: boolean };
+
+export type DateFieldAppearance = { labelSize?: DateLabelSize; className?: string };
 
 export type DateFieldProps = {
   label: string;
@@ -20,7 +25,7 @@ export type DateFieldProps = {
   status: DateFieldStatus;
   onClick: () => void;
   buttonRef: RefObject<HTMLButtonElement | null>;
-  className?: string;
+  appearance?: DateFieldAppearance;
   children?: ReactNode;
 };
 
@@ -30,5 +35,6 @@ export type DateRangeFieldsProps = {
   isCheckInInvalid?: boolean;
   isCheckOutInvalid?: boolean;
   isPanelEndAligned?: boolean;
+  labelSize?: DateLabelSize;
   fieldClassName?: string;
 };

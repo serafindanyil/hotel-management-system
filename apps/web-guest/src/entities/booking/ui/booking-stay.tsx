@@ -38,10 +38,10 @@ export const BookingStay = ({ booking }: BookingStayProps) => {
             <Icon name="arrow" className="size-4" />
           </TextLink>
         </div>
-        <dl className="grid grid-cols-1 gap-sm border-t border-neutral-100 pt-md sm:grid-cols-3">
+        <dl className="grid grid-cols-1 gap-sm border-t border-neutral-100 pt-md sm:grid-cols-3 lg:flex lg:gap-lg">
           <div className="flex flex-col gap-xs">
             <dt className="text-label-sm text-neutral-300">{BOOKING_COPY.checkInLabel}</dt>
-            <dd className="text-body-md text-neutral-400 sm:text-body-sm">
+            <dd className="text-body-md text-neutral-400 sm:text-body-sm lg:whitespace-nowrap">
               <BookingStayMoment
                 isoDate={booking.checkIn}
                 time={CHECK_IN_TIME}
@@ -51,7 +51,7 @@ export const BookingStay = ({ booking }: BookingStayProps) => {
           </div>
           <div className="flex flex-col gap-xs">
             <dt className="text-label-sm text-neutral-300">{BOOKING_COPY.checkOutLabel}</dt>
-            <dd className="text-body-md text-neutral-400 sm:text-body-sm">
+            <dd className="text-body-md text-neutral-400 sm:text-body-sm lg:whitespace-nowrap">
               <BookingStayMoment
                 isoDate={booking.checkOut}
                 time={CHECK_OUT_TIME}

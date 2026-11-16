@@ -8,6 +8,8 @@ import { FILTER_ROOMS_COPY } from '../config/filter-rooms-copy';
 import { usePriceDrafts } from '../model/use-price-drafts';
 import { FilterGroup } from './filter-group';
 
+const PRICE_LABEL_CLASS = 'text-body-sm text-neutral-300';
+
 export const PriceFilter = ({ minPrice, maxPrice, hasRangeError, onCommit }: PriceFilterProps) => {
   const { state, actions } = usePriceDrafts({ minPrice, maxPrice, onCommit });
 
@@ -22,6 +24,7 @@ export const PriceFilter = ({ minPrice, maxPrice, hasRangeError, onCommit }: Pri
         <div className="grid grid-cols-2 gap-sm">
           <TextField
             label={FILTER_ROOMS_COPY.priceMin}
+            labelClassName={PRICE_LABEL_CLASS}
             inputMode="numeric"
             autoComplete="off"
             value={state.drafts.min}
@@ -32,6 +35,7 @@ export const PriceFilter = ({ minPrice, maxPrice, hasRangeError, onCommit }: Pri
           />
           <TextField
             label={FILTER_ROOMS_COPY.priceMax}
+            labelClassName={PRICE_LABEL_CLASS}
             inputMode="numeric"
             autoComplete="off"
             value={state.drafts.max}

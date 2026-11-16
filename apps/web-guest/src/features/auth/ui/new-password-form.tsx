@@ -37,7 +37,7 @@ export const NewPasswordForm = ({ oobCode }: NewPasswordFormProps) => {
 
   return (
     <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <p className="text-body-md text-neutral-300">{NEW_PASSWORD_COPY.description}</p>
+      <p className="text-body-lg text-neutral-300">{NEW_PASSWORD_COPY.description}</p>
       <AuthErrorBanner kind={state.bannerKind} />
       {state.linkStatus === 'unavailable' && (
         <Button variant="secondary" onClick={actions.retryCheck} className="self-start">

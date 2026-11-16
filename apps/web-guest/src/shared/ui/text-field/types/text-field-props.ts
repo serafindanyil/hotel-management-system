@@ -5,4 +5,5 @@ export type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & {
   error?: string;
   description?: string;
   endSlot?: ReactNode;
+  labelClassName?: string;
 };
