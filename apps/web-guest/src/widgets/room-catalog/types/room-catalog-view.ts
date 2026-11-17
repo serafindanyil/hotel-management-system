@@ -5,6 +5,7 @@ export type RoomCatalogView = 'loading' | 'error' | 'empty' | 'ready';
 export type RoomResultsProps = {
   view: RoomCatalogView;
   rooms: RoomSummaryResponse[];
+  isBusy: boolean;
   onRetry: () => void;
   onClearFilters: () => void;
 };

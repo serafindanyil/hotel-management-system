@@ -1,6 +1,6 @@
 import type { RoomCatalogView } from '../types/room-catalog-view';
 
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
 import { getRoomsListInput, useRoomFilters } from '@/features/filter-rooms';
 import { ROOMS_STALE_TIME_MS } from '@/shared/config';
@@ -19,9 +19,10 @@ const resolveView = ({ isError, isPending, count }: ViewFlags): RoomCatalogView 
 
 export const useRoomCatalog = () => {
   const { state: filterState, actions } = useRoomFilters();
-  const { data, isError, isPending, refetch } = useQuery({
+  const { data, isError, isPending, isPlaceholderData, refetch } = useQuery({
     ...roomsListQueryOptions(getRoomsListInput(filterState.filters)),
     staleTime: ROOMS_STALE_TIME_MS,
+    placeholderData: keepPreviousData,
   });
   const rooms = data ?? NO_ROOMS;
   const retry = (): void => {
@@ -29,7 +30,11 @@ export const useRoomCatalog = () => {
   };
 
   return {
-    state: { view: resolveView({ isError, isPending, count: rooms.length }), rooms },
+    state: {
+      view: resolveView({ isError, isPending, count: rooms.length }),
+      rooms,
+      isBusy: isPlaceholderData,
+    },
     actions: { retry, clearFilters: actions.clear },
   };
 };

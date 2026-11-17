@@ -59,6 +59,7 @@ export const RoomCatalog = ({ title }: RoomCatalogProps) => {
             <RoomResults
               view={state.view}
               rooms={state.rooms}
+              isBusy={state.isBusy}
               onRetry={actions.retry}
               onClearFilters={actions.clearFilters}
             />

@@ -6,7 +6,7 @@ import { Alert, Button, Icon } from '@/shared/ui';
 import { ROOM_CATALOG_COPY } from '../config/room-catalog-copy';
 import { RoomGridSkeleton } from './room-grid-skeleton';
 
-export const RoomResults = ({ view, rooms, onRetry, onClearFilters }: RoomResultsProps) => {
+export const RoomResults = ({ view, rooms, isBusy, onRetry, onClearFilters }: RoomResultsProps) => {
   if (view === 'loading') return <RoomGridSkeleton />;
   if (view === 'error') {
     return (
@@ -27,7 +27,7 @@ export const RoomResults = ({ view, rooms, onRetry, onClearFilters }: RoomResult
   }
 
   return (
-    <ul className="grid grid-cols-1 gap-lg sm:grid-cols-2 lg:grid-cols-3 lg:items-stretch">
+    <ul aria-busy={isBusy} className="grid grid-cols-1 gap-lg sm:grid-cols-2 lg:grid-cols-3 lg:items-stretch">
       {rooms.map((room) => (
         <li key={room.id}>
           <RoomCard room={room} />
