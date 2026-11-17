@@ -10,6 +10,7 @@ import { useForm, useStore } from '@tanstack/react-form';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 
+import { NetworkError } from '@/shared/api';
 import { notifyError, notifySuccess, removeFieldError, useSchemaValid } from '@/shared/lib';
 import {
   serviceManagementCreateMutationOptions,
@@ -58,6 +59,7 @@ export const useServiceForm = ({ service, onClose }: ServiceFormDialogProps) => 
       announceSaved(saved);
       onClose();
     } catch (error) {
+      if (error instanceof NetworkError) await invalidateServiceQueries(queryClient);
       applyFailure(mapServiceError(error));
     }
   };
