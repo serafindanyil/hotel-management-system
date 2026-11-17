@@ -5,6 +5,7 @@ import { signInWithEmailAndPassword } from 'firebase/auth';
 import { useState } from 'react';
 
 import { firebaseAuth } from '@/shared/firebase';
+import { useSchemaValid } from '@/shared/lib';
 
 import { resolveSignInErrorKind } from '../lib/resolve-sign-in-error-kind';
 import { SIGN_IN_SCHEMA } from '../lib/sign-in-schema';
@@ -21,7 +22,7 @@ export const useSignInForm = () => {
 
   const form = useForm({
     defaultValues: SIGN_IN_DEFAULTS,
-    validators: { onBlur: SIGN_IN_SCHEMA, onSubmit: SIGN_IN_SCHEMA },
+    validators: { onChange: SIGN_IN_SCHEMA, onBlur: SIGN_IN_SCHEMA, onSubmit: SIGN_IN_SCHEMA },
     onSubmit: async ({ value, formApi }) => {
       setErrorKind(null);
       sessionActions.clearNotice();
@@ -35,11 +36,14 @@ export const useSignInForm = () => {
     },
   });
   const isSubmitting = useStore(form.store, (state) => state.isSubmitting);
+  const isSchemaValid = useSchemaValid(form.store, SIGN_IN_SCHEMA);
   const hasSubmitted = useStore(form.store, (state) => state.submissionAttempts > 0);
   const bannerKind: AuthBannerKind | null = errorKind ?? notice;
 
+  const isBusy = isSubmitting || (hasSubmitted && status === 'pending');
+
   return {
     form,
-    state: { bannerKind, isBusy: isSubmitting || (hasSubmitted && status === 'pending') },
+    state: { bannerKind, isBusy, isSubmitDisabled: isBusy || !isSchemaValid },
   };
 };

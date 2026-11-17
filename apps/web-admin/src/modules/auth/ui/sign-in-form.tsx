@@ -50,7 +50,7 @@ export const SignInForm = () => {
           />
         )}
       </form.Field>
-      <Button type="submit" className="mt-3" disabled={state.isBusy}>
+      <Button type="submit" className="mt-3" disabled={state.isSubmitDisabled}>
         {state.isBusy ? SIGN_IN_FORM_COPY.submitting : SIGN_IN_FORM_COPY.submit}
       </Button>
       <AuthErrorBanner kind={state.bannerKind} />
