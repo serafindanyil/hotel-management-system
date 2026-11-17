@@ -9,9 +9,10 @@ import { useDateSearch } from '../model/use-date-search';
 import { DateRangeMessage } from './date-range-message';
 import { StayDatesField } from './stay-dates-field';
 
-const FIELD_CLASS = 'lg:col-span-4';
-const FORM_CLASS =
-  'flex flex-col gap-md rounded-sm bg-surface-100 p-md lg:grid lg:grid-cols-12 lg:items-end lg:p-lg';
+const SUBMIT_CLASS = 'lg:w-auto lg:px-xl';
+const MESSAGE_CLASS = '-mt-md';
+const FORM_CLASS = 'flex flex-col gap-md rounded-sm bg-surface-100 p-md pb-0 lg:w-fit';
+const FIELDS_CLASS = 'flex flex-col gap-md lg:flex-row lg:items-end';
 
 export const DateSearchForm = ({
   submitLabel,
@@ -24,17 +25,18 @@ export const DateSearchForm = ({
 
   return (
     <form onSubmit={actions.handleSubmit} noValidate className={cn(FORM_CLASS, className)}>
-      <StayDatesField
-        dates={state.dates}
-        onChange={actions.handleDatesChange}
-        isInvalid={state.isRangeError}
-        labelSize={labelSize}
-        className={FIELD_CLASS}
-      />
-      <Button type="submit" isFullWidth className={FIELD_CLASS}>
-        {submitLabel}
-      </Button>
-      <DateRangeMessage isInvalid={state.isRangeError} className="-mt-md lg:col-span-12" />
+      <div className={FIELDS_CLASS}>
+        <StayDatesField
+          dates={state.dates}
+          onChange={actions.handleDatesChange}
+          isInvalid={state.isRangeError}
+          labelSize={labelSize}
+        />
+        <Button type="submit" isFullWidth className={SUBMIT_CLASS}>
+          {submitLabel}
+        </Button>
+      </div>
+      <DateRangeMessage isInvalid={state.isRangeError} className={MESSAGE_CLASS} />
     </form>
   );
 };
