@@ -3,7 +3,7 @@ import type { BookingConfirmedProps } from '../types/booking-panel-props';
 import { BOOKING_COPY, CHECK_IN_TIME, formatNightCount } from '@/entities/booking';
 import { ROUTES } from '@/shared/config';
 import { formatMoney, formatStayRange } from '@/shared/lib';
-import { Icon, TextLink } from '@/shared/ui';
+import { Icon, LinkButton } from '@/shared/ui';
 
 import { MOCK_BOOKING_REFERENCE } from '../api/mock-data';
 import { BOOKING_PANEL_COPY } from '../config/booking-panel-copy';
@@ -35,12 +35,9 @@ export const BookingConfirmed = ({ title, confirmation }: BookingConfirmedProps)
       <p className="text-body-md text-neutral-300">
         {`${BOOKING_PANEL_COPY.payNotePrefix} ${CHECK_IN_TIME}.`}
       </p>
-      <TextLink
-        href={ROUTES.accountBookings}
-        className="inline-flex min-h-touch-target items-center justify-center font-medium"
-      >
+      <LinkButton href={ROUTES.accountBookings} variant="outline" isFullWidth>
         {BOOKING_PANEL_COPY.goToBookings}
-      </TextLink>
+      </LinkButton>
     </div>
   );
 };

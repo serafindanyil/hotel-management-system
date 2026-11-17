@@ -10,6 +10,8 @@ const BUTTON_VARIANTS = {
     'bg-primary-300 text-surface-100 active:bg-primary-500 disabled:bg-neutral-100 disabled:text-neutral-300 lg:hover:bg-primary-400',
   secondary:
     'bg-transparent text-primary-400 disabled:text-neutral-300 lg:hover:bg-secondary-100',
+  outline:
+    'border border-primary-300 bg-transparent text-primary-300 active:bg-secondary-200 disabled:border-neutral-100 disabled:text-neutral-300 lg:hover:bg-secondary-100',
   outlineLight:
     'border border-surface-100 bg-transparent text-surface-100 disabled:text-neutral-200 lg:hover:bg-surface-100/15',
 } as const satisfies Record<ButtonVariant, string>;
