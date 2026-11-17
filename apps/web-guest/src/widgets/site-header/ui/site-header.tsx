@@ -25,7 +25,7 @@ export const SiteHeader = () => {
           : 'border-surface-100/20 bg-transparent',
       )}
     >
-      <div className="mx-auto flex h-full max-w-container items-center justify-between px-margin-sm lg:px-margin">
+      <div className="relative mx-auto flex h-full max-w-container items-center justify-between px-margin-sm lg:px-margin">
         <HeaderLogo />
         <MenuToggle isOpen={state.isMenuOpen} onToggle={actions.toggleMenu} />
         <nav

@@ -2,8 +2,9 @@
 
 import { useSession } from '@/entities/user';
 import { SignOutButton } from '@/features/auth';
-import { TextLink } from '@/shared/ui';
+import { LinkButton } from '@/shared/ui';
 
+import { ACCOUNT_MENU_ITEM_CLASS } from '../config/account-menu-class';
 import { ACCOUNT_MENU_LINKS, SITE_HEADER_COPY } from '../config/site-header-copy';
 import { getAvatarInitial } from '../lib/get-avatar-initial';
 import { usePathScopedOpen } from '../model/use-path-scoped-open';
@@ -13,7 +14,7 @@ export const AccountMenu = () => {
   const menu = usePathScopedOpen();
 
   return (
-    <div className="relative w-full lg:w-auto">
+    <div className="w-full lg:w-auto">
       <button
         type="button"
         aria-expanded={menu.isOpen}
@@ -29,19 +30,20 @@ export const AccountMenu = () => {
         {SITE_HEADER_COPY.accountMenu}
       </button>
       {menu.isOpen && (
-        <ul className="flex flex-col gap-xs border border-neutral-400 bg-neutral-500 p-sm lg:absolute lg:top-full lg:right-0 lg:z-10 lg:min-w-48">
+        <ul className="flex flex-col gap-xs border border-neutral-400 bg-neutral-500 p-sm lg:absolute lg:top-full lg:right-margin lg:z-10 lg:mt-px lg:min-w-48">
           {ACCOUNT_MENU_LINKS.map(({ href, label }) => (
             <li key={href}>
-              <TextLink
+              <LinkButton
                 href={href}
-                className="flex min-h-touch-target items-center px-3 text-surface-100"
+                variant="secondary"
+                className={ACCOUNT_MENU_ITEM_CLASS}
               >
                 {label}
-              </TextLink>
+              </LinkButton>
             </li>
           ))}
           <li>
-            <SignOutButton className="w-full justify-start text-surface-100 lg:hover:bg-surface-100/15" />
+            <SignOutButton className={ACCOUNT_MENU_ITEM_CLASS} />
           </li>
         </ul>
       )}
