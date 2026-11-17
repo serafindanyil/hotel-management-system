@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   title: HOTEL_NAME,
 };
 
+export const revalidate = 60;
+
 type RootLayoutProps = Readonly<{ children: ReactNode }>;
 
 const RootLayout = async ({ children }: RootLayoutProps) => {
