@@ -8,7 +8,7 @@ import { formatMonthTitle } from '../lib/format-month-title';
 import { isPastDay, resolveDayState } from '../lib/resolve-day-state';
 
 const DAY_BASE_CLASS =
-  'flex h-7 w-10 items-center justify-center rounded-none text-body-sm tabular-nums transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-300 focus-visible:-outline-offset-2';
+  'flex size-8 items-center justify-center rounded-none text-body-sm tabular-nums transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-300 focus-visible:-outline-offset-2';
 
 const DAY_STATE_CLASSES = {
   selected: 'bg-primary-300 font-medium text-surface-100',
@@ -22,7 +22,7 @@ export const CalendarGrid = ({ dates, today, viewedMonth, onDayClick }: Calendar
   <div
     role="group"
     aria-label={formatMonthTitle(viewedMonth)}
-    className="grid grid-cols-7 justify-items-center"
+    className="grid w-full grid-cols-calendar-week justify-between"
   >
     {buildMonthGrid(viewedMonth).map((cell) => {
       const dayState = resolveDayState(cell, dates, today);

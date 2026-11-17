@@ -10,7 +10,7 @@ import { CalendarGrid } from './calendar-grid';
 import { MonthYearList } from './month-year-list';
 
 const PANEL_CLASS =
-  'absolute z-date-picker flex h-date-picker-panel w-date-picker flex-col gap-sm rounded-sm border border-neutral-100 bg-surface-100 px-md py-sm shadow-date-picker';
+  'absolute z-date-picker flex h-date-picker-panel w-full flex-col gap-sm rounded-sm border border-neutral-100 bg-surface-100 px-sm py-sm shadow-date-picker';
 const PLACEMENT_CLASSES = {
   below: 'top-full mt-xs',
   above: 'bottom-full mb-xs',
@@ -23,6 +23,7 @@ const ARROW_CLASS = `inline-flex size-8 items-center justify-center rounded-sm t
 const FOOTER_BUTTON_CLASS = `inline-flex min-h-8 items-center rounded-sm px-2 text-label-md text-primary-400 hover:bg-secondary-100 ${STATE_CLASS}`;
 const MONTH_VIEW_OPEN_CLASS = 'text-neutral-300';
 const WEEKDAY_CLASS = 'flex h-6 items-center justify-center text-label-sm text-neutral-300';
+const WEEKDAYS_CLASS = 'grid w-full grid-cols-calendar-week justify-between text-center';
 
 export const DateRangePanel = ({
   dates,
@@ -85,7 +86,7 @@ export const DateRangePanel = ({
         />
       ) : (
         <>
-          <div aria-hidden className="grid grid-cols-7 text-center">
+          <div aria-hidden className={WEEKDAYS_CLASS}>
             {COPY.weekdays.map(({ key, letter }) => (
               <span key={key} className={WEEKDAY_CLASS}>
                 {letter}

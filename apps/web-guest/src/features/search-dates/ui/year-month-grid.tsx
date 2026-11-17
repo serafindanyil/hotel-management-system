@@ -8,7 +8,7 @@ import { isPastMonth } from '../lib/viewed-month';
 const MONTH_GRID_CLASS =
   'grid grid-cols-4 gap-xs border-b border-neutral-100 bg-surface-100 py-xs';
 const MONTH_CLASS =
-  'flex h-7 items-center justify-center rounded-none bg-surface-100 text-body-md text-neutral-400 transition-colors duration-state-change ease-state-change enabled:hover:bg-secondary-100 disabled:text-neutral-200';
+  'flex h-8 items-center justify-center rounded-none bg-surface-100 text-body-md text-neutral-400 transition-colors duration-state-change ease-state-change enabled:hover:bg-secondary-100 disabled:text-neutral-200';
 const VIEWED_MONTH_CLASS = 'bg-primary-300 font-medium text-surface-100 enabled:hover:bg-primary-300';
 
 export const YearMonthGrid = ({ year, viewedMonth, todayMonth, onPick }: YearMonthGridProps) => (

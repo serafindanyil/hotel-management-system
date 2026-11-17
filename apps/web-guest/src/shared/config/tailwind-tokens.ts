@@ -1,10 +1,18 @@
 type FontSizeToken = [string, { lineHeight: string; letterSpacing?: string; fontWeight: string }];
 
+const toRem = (rem: number): string => `${rem}rem`;
+
+const BOOKING_PANEL_WIDTH_REM = 21.25;
+const BOOKING_PANEL_PADDING_REM = 1.5;
+const BOOKING_PANEL_BORDER_REM = 0.0625;
+const STAY_FIELD_WIDTH_REM =
+  BOOKING_PANEL_WIDTH_REM - 2 * (BOOKING_PANEL_PADDING_REM + BOOKING_PANEL_BORDER_REM);
+
 export const SPACING_TOKENS: Record<string, string> = {
   xs: '0.25rem',
   sm: '0.5rem',
   md: '1rem',
-  lg: '1.5rem',
+  lg: toRem(BOOKING_PANEL_PADDING_REM),
   xl: '2rem',
   '2xl': '3rem',
   section: '6rem',
@@ -16,7 +24,8 @@ export const SPACING_TOKENS: Record<string, string> = {
   'icon-sm': '0.9375rem',
   'icon-md': '1.125rem',
   'stay-photo': '16.25rem',
-  'date-picker': '21rem',
+  'booking-panel': toRem(BOOKING_PANEL_WIDTH_REM),
+  'stay-field': toRem(STAY_FIELD_WIDTH_REM),
   header: '4.5rem',
 };
 
@@ -33,9 +42,13 @@ export const HEIGHT_TOKENS: Record<string, string> = {
   'hero-mobile': '54.5rem',
   'hero-desktop': '46.25rem',
   'auth-main': '50.125rem',
-  'date-picker-panel': '19rem',
+  'date-picker-panel': '20.5rem',
   'field-message': '1.4rem',
   'form-alert': '2.9rem',
+};
+
+export const GRID_TEMPLATE_COLUMNS_TOKENS: Record<string, string> = {
+  'calendar-week': 'repeat(7, 2rem)',
 };
 
 export const BOX_SHADOW_TOKENS: Record<string, string> = {

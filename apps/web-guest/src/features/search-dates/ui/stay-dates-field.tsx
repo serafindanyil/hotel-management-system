@@ -12,7 +12,7 @@ import { formatStayDatesValue } from '../lib/format-stay-dates-value';
 import { useDateRangePicker } from '../model/use-date-range-picker';
 import { DateRangePanel } from './date-range-panel';
 
-const ROOT_CLASS = 'relative flex w-full shrink-0 flex-col gap-xs';
+const ROOT_CLASS = 'relative flex w-full shrink-0 lg:w-stay-field flex-col gap-xs';
 const BUTTON_CLASS =
   'flex h-touch-target w-full items-center rounded-sm border border-neutral-200 bg-surface-100 pl-10 pr-3 text-left text-body-md text-neutral-400 focus:border-primary-300 focus:outline-none focus:ring-0';
 const INVALID_BUTTON_CLASS = 'border-error-500';

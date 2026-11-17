@@ -35,14 +35,14 @@ export const RoomDetailsPage = async ({ roomId }: RoomDetailsPageProps) => {
           {title}
         </span>
       </nav>
-      <div className="mx-auto grid max-w-container items-start lg:grid-cols-12 lg:gap-gutter lg:px-margin">
-        <div className="flex flex-col gap-lg lg:col-span-8 lg:gap-2xl">
+      <div className="mx-auto flex max-w-container flex-col items-stretch lg:flex-row lg:items-start lg:gap-gutter lg:px-margin">
+        <div className="flex min-w-0 flex-col gap-lg lg:flex-1 lg:gap-2xl">
           <RoomGallery photos={room.photos} title={title} />
           <div className="px-margin-sm lg:px-0">
             <RoomFacts room={room} />
           </div>
         </div>
-        <div className="px-margin-sm pt-lg lg:sticky lg:top-24 lg:col-span-4 lg:px-0 lg:pt-0">
+        <div className="px-margin-sm pt-lg lg:sticky lg:top-24 lg:w-booking-panel lg:shrink-0 lg:px-0 lg:pt-0">
           <BookingPanel roomId={roomId} title={title} nightlyPrice={room.nightlyPrice} />
         </div>
       </div>

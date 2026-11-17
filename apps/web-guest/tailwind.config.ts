@@ -5,6 +5,7 @@ import type { Config } from 'tailwindcss';
 import {
   BOX_SHADOW_TOKENS,
   FONT_SIZE_TOKENS,
+  GRID_TEMPLATE_COLUMNS_TOKENS,
   HEIGHT_TOKENS,
   MAX_WIDTH_TOKENS,
   SCALE_TOKENS,
@@ -78,6 +79,7 @@ const config: Config = {
       spacing: SPACING_TOKENS,
       maxWidth: MAX_WIDTH_TOKENS,
       boxShadow: BOX_SHADOW_TOKENS,
+      gridTemplateColumns: GRID_TEMPLATE_COLUMNS_TOKENS,
       fontSize: FONT_SIZE_TOKENS,
       transitionDuration: TRANSITION_DURATION_TOKENS,
       transitionTimingFunction: TRANSITION_TIMING_TOKENS,
