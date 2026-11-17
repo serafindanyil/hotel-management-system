@@ -1,3 +1,5 @@
+import type { RefObject } from 'react';
+
 import type { SearchDates } from '@/features/search-dates';
 
 import type { StayQuote } from '@/entities/booking';
@@ -23,6 +25,7 @@ export type BookingDatesProps = {
   dates: SearchDates;
   isRangeInvalid: boolean;
   onDatesChange: (dates: SearchDates) => void;
+  fieldRef: RefObject<HTMLButtonElement | null>;
 };
 
 export type BookingExtrasProps = {
@@ -44,6 +47,7 @@ export type BookNowActionProps = {
   isSignedIn: boolean;
   signInHref: string;
   onBook: () => void;
+  onChooseDates: () => void;
 };
 
 export type BookingConfirmedProps = { title: string; confirmation: BookingConfirmation };

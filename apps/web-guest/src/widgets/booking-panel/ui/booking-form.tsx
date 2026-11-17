@@ -1,5 +1,7 @@
 import type { BookingFormProps } from '../types/booking-panel-props';
 
+import { useRef } from 'react';
+
 import { Icon, Price } from '@/shared/ui';
 
 import { BOOKING_PANEL_COPY } from '../config/booking-panel-copy';
@@ -11,6 +13,8 @@ import { PriceBreakdown } from './price-breakdown';
 
 export const BookingForm = ({ controller, nightlyPriceMinor, signInHref }: BookingFormProps) => {
   const { state, actions } = controller;
+  const stayFieldRef = useRef<HTMLButtonElement>(null);
+  const handleChooseDates = (): void => stayFieldRef.current?.click();
 
   return (
     <>
@@ -24,6 +28,7 @@ export const BookingForm = ({ controller, nightlyPriceMinor, signInHref }: Booki
         dates={state.dates}
         isRangeInvalid={state.isRangeInvalid}
         onDatesChange={actions.handleDatesChange}
+        fieldRef={stayFieldRef}
       />
       <BookingExtras
         groups={state.extraGroups}
@@ -37,6 +42,7 @@ export const BookingForm = ({ controller, nightlyPriceMinor, signInHref }: Booki
           isSignedIn={state.isSignedIn}
           signInHref={signInHref}
           onBook={actions.handleBookNow}
+          onChooseDates={handleChooseDates}
         />
         <div className="flex items-start gap-xs text-body-xs text-neutral-300">
           <Icon name="info" className="mt-0.5 size-icon-sm shrink-0" />

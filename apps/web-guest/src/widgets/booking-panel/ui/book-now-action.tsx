@@ -4,10 +4,16 @@ import { Button, LinkButton } from '@/shared/ui';
 
 import { BOOKING_PANEL_COPY } from '../config/booking-panel-copy';
 
-export const BookNowAction = ({ canBook, isSignedIn, signInHref, onBook }: BookNowActionProps) => {
+export const BookNowAction = ({
+  canBook,
+  isSignedIn,
+  signInHref,
+  onBook,
+  onChooseDates,
+}: BookNowActionProps) => {
   if (!canBook) {
     return (
-      <Button isFullWidth disabled>
+      <Button isFullWidth onClick={onChooseDates}>
         {BOOKING_PANEL_COPY.bookNow}
       </Button>
     );

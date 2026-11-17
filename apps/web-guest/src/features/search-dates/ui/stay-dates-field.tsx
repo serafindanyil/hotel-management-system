@@ -28,10 +28,12 @@ export const StayDatesField = ({
   isInvalid = false,
   labelSize = 'sm',
   className,
+  buttonRef,
 }: StayDatesFieldProps) => {
   const rootRef = useRef<HTMLDivElement>(null);
+  const ownButtonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const fieldRef = useRef<HTMLButtonElement>(null);
+  const fieldRef = buttonRef ?? ownButtonRef;
   const controller = useDateRangePicker({ dates, onChange, refs: { rootRef, fieldRef, panelRef } });
   const { state, actions } = controller;
   const labelId = useId();

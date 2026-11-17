@@ -1,3 +1,5 @@
+import type { RefObject } from 'react';
+
 export type SearchDates = { checkIn: string; checkOut: string };
 
 export type DateSearchOptions = {
@@ -19,6 +21,7 @@ export type StayDatesFieldProps = {
   isInvalid?: boolean;
   labelSize?: DateLabelSize;
   className?: string;
+  buttonRef?: RefObject<HTMLButtonElement | null>;
 };
 
 export type DateRangeMessageProps = { isInvalid: boolean; className?: string };

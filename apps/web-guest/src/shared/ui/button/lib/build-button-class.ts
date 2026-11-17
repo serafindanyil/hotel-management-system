@@ -3,7 +3,7 @@ import type { ButtonVariant } from '../types/button-props';
 import { cn } from '@/shared/lib';
 
 const BUTTON_BASE_CLASS =
-  'inline-flex h-touch-target items-center justify-center gap-2 rounded-sm px-5 text-label-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300 disabled:cursor-not-allowed';
+  'inline-flex h-touch-target items-center justify-center gap-2 rounded-sm px-5 text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300 disabled:cursor-not-allowed';
 
 const BUTTON_VARIANTS = {
   primary:
