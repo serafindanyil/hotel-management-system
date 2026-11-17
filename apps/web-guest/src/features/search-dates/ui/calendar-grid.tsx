@@ -20,7 +20,7 @@ const DAY_STATE_CLASSES = {
 
 export const CalendarGrid = ({ dates, today, viewedMonth, onDayClick }: CalendarGridProps) => (
   <div
-    role="grid"
+    role="group"
     aria-label={formatMonthTitle(viewedMonth)}
     className="grid grid-cols-7 justify-items-center"
   >
@@ -31,7 +31,7 @@ export const CalendarGrid = ({ dates, today, viewedMonth, onDayClick }: Calendar
           key={cell.iso}
           type="button"
           disabled={isPastDay(cell.iso, today)}
-          aria-selected={dayState === 'selected' ? true : undefined}
+          aria-pressed={dayState === 'selected'}
           aria-label={formatDayLabel(cell.iso)}
           onClick={() => onDayClick(cell.iso)}
           className={cn(DAY_BASE_CLASS, DAY_STATE_CLASSES[dayState])}
