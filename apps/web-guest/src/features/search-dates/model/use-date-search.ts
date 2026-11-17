@@ -1,24 +1,18 @@
 import type { FormEvent } from 'react';
-import type { DateSearchOptions, SearchDates } from '../types/search-dates';
+import type { DateSearchOptions } from '../types/search-dates';
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 import { buildSearchRoomsHref } from '../lib/build-search-rooms-href';
 import { isInvalidDateRange } from '../lib/is-invalid-date-range';
+import { useStayDates } from './use-stay-dates';
 
-const EMPTY_SEARCH_DATES: SearchDates = { checkIn: '', checkOut: '' };
-
-export const useDateSearch = ({
-  initialDates = EMPTY_SEARCH_DATES,
-  currentQuery = '',
-}: DateSearchOptions = {}) => {
+export const useDateSearch = ({ initialDates, currentQuery = '' }: DateSearchOptions = {}) => {
   const router = useRouter();
-  const [dates, setDates] = useState<SearchDates>(initialDates);
+  const { dates, setDates } = useStayDates(initialDates);
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const isRangeError = hasSubmitted && isInvalidDateRange(dates);
-
-  const handleDatesChange = (nextDates: SearchDates): void => setDates(nextDates);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -29,6 +23,6 @@ export const useDateSearch = ({
 
   return {
     state: { dates, isRangeError },
-    actions: { handleDatesChange, handleSubmit },
+    actions: { handleDatesChange: setDates, handleSubmit },
   };
 };

@@ -3,11 +3,10 @@ import type {
   BookingExtraId,
   BookingPanelController,
 } from '../types/booking-panel-view';
-import type { SearchDates } from '@/features/search-dates';
 
 import { useState } from 'react';
 
-import { isInvalidDateRange } from '@/features/search-dates';
+import { isInvalidDateRange, useStayDates } from '@/features/search-dates';
 import { buildStayQuote } from '@/entities/booking';
 import { useSession } from '@/entities/user';
 import { countNights } from '@/shared/lib';
@@ -20,7 +19,6 @@ import { toggleExtraId } from '../lib/toggle-extra-id';
 
 type UseBookingPanelOptions = { nightlyPriceMinor: number };
 
-const INITIAL_DATES: SearchDates = { checkIn: '', checkOut: '' };
 const DEFAULT_EXTRA_IDS: readonly BookingExtraId[] = ['breakfast'];
 const SIGNED_IN_STATUS = 'signedIn';
 
@@ -28,7 +26,7 @@ export const useBookingPanel = ({
   nightlyPriceMinor,
 }: UseBookingPanelOptions): BookingPanelController => {
   const { status } = useSession();
-  const [dates, setDates] = useState<SearchDates>(INITIAL_DATES);
+  const { dates, setDates } = useStayDates();
   const [selectedIds, setSelectedIds] = useState<readonly BookingExtraId[]>(DEFAULT_EXTRA_IDS);
   const [confirmation, setConfirmation] = useState<BookingConfirmation | null>(null);
 
@@ -42,8 +40,6 @@ export const useBookingPanel = ({
         charges: chosenCharges,
       })
     : null;
-
-  const handleDatesChange = (nextDates: SearchDates): void => setDates(nextDates);
 
   const handleExtraToggle = (extraId: BookingExtraId): void =>
     setSelectedIds((previous) => toggleExtraId(previous, extraId));
@@ -69,7 +65,7 @@ export const useBookingPanel = ({
       confirmation,
     },
     actions: {
-      handleDatesChange,
+      handleDatesChange: setDates,
       handleExtraToggle,
       handleBookNow,
     },
