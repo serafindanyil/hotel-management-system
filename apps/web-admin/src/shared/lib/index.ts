@@ -7,6 +7,7 @@ export { mapFormError } from './map-form-error';
 export { notifyError, notifySuccess } from './notify';
 export { removeFieldError } from './remove-field-error';
 export { resolveFieldError } from './resolve-field-error';
+export { useSchemaValid } from './use-schema-valid';
 export { useStatusAction } from './use-status-action';
 export { isWholeNumberInRange } from './whole-number-in-range';
 export { WHOLE_NUMBER_PATTERN } from './whole-number-pattern';

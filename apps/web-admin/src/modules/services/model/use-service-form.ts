@@ -10,7 +10,7 @@ import { useForm, useStore } from '@tanstack/react-form';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 
-import { notifyError, notifySuccess, removeFieldError } from '@/shared/lib';
+import { notifyError, notifySuccess, removeFieldError, useSchemaValid } from '@/shared/lib';
 import {
   serviceManagementCreateMutationOptions,
   serviceManagementUpdateMutationOptions,
@@ -72,10 +72,7 @@ export const useServiceForm = ({ service, onClose }: ServiceFormDialogProps) => 
     onSubmit: ({ value }) => submitValues(value),
   });
   const isSubmitting = useStore(form.store, (state) => state.isSubmitting);
-  const isSchemaValid = useStore(
-    form.store,
-    (state) => SERVICE_FORM_SCHEMA.safeParse(state.values).success,
-  );
+  const isSchemaValid = useSchemaValid(form.store, SERVICE_FORM_SCHEMA);
 
   const handleSubmit = (): void => {
     if (!isSubmitting) void form.handleSubmit();

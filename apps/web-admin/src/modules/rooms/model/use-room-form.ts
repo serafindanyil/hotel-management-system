@@ -9,7 +9,7 @@ import { useState } from 'react';
 
 import { NetworkError } from '@/shared/api';
 import { buildRoomRoute } from '@/shared/config';
-import { notifyError, notifySuccess, removeFieldError } from '@/shared/lib';
+import { notifyError, notifySuccess, removeFieldError, useSchemaValid } from '@/shared/lib';
 import {
   roomManagementCreateMutationOptions,
   roomManagementUpdateMutationOptions,
@@ -69,10 +69,7 @@ export const useRoomForm = ({ room }: RoomFormProps) => {
     onSubmit: ({ value }) => submitValues(value),
   });
   const isSubmitting = useStore(form.store, (state) => state.isSubmitting);
-  const isSchemaValid = useStore(
-    form.store,
-    (state) => ROOM_FORM_SCHEMA.safeParse(state.values).success,
-  );
+  const isSchemaValid = useSchemaValid(form.store, ROOM_FORM_SCHEMA);
 
   const handleSubmit = (): void => {
     if (!isSubmitting) void form.handleSubmit();
