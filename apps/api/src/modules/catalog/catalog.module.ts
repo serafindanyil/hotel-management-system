@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 
+import { CatalogFacade } from './application/catalog-facade.js';
 import { AdditionalServiceService } from './application/additional-service.service.js';
 import { PhotoStorage } from './application/ports/photo-storage.js';
 import { HotelSettingsService } from './application/hotel-settings.service.js';
@@ -39,6 +40,8 @@ import { SettingsController } from './presentation/settings.controller.js';
     RoomResponseMapper,
     { provide: AdditionalServiceRepository, useClass: PrismaAdditionalServiceRepository },
     AdditionalServiceService,
+    CatalogFacade,
   ],
+  exports: [CatalogFacade, RoomResponseMapper],
 })
 export class CatalogModule {}

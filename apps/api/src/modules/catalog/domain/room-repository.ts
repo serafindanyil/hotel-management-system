@@ -12,6 +12,8 @@ export type RoomSearchFilter = {
   // Rooms that have every one of these.
   amenities?: readonly Amenity[];
   includeOffSale: boolean;
+  // Rooms to leave out of the result.
+  excludedIds?: readonly string[];
 };
 
 export abstract class RoomRepository {
@@ -19,6 +21,9 @@ export abstract class RoomRepository {
   abstract search(filter: RoomSearchFilter): Promise<Room[]>;
 
   abstract findById(id: string): Promise<Room | null>;
+
+  // The rooms found, photos included, on sale or not; an unknown id is skipped.
+  abstract findByIds(ids: readonly string[]): Promise<Room[]>;
 
   // Inserts a new room; throws RoomNumberTakenError when another room has the number.
   abstract create(room: Room): Promise<void>;

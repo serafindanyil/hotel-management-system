@@ -53,12 +53,16 @@ const toDetailColumns = (room: Room) => ({
 
 const PHOTO_TRANSACTION_OPTIONS = { maxWait: 2000, timeout: 5000 };
 
+const hasItems = (ids: readonly string[] | undefined): ids is readonly string[] =>
+  ids !== undefined && ids.length > 0;
+
 const toWhere = (filter: RoomSearchFilter): Prisma.RoomWhereInput => ({
   onSale: filter.includeOffSale ? undefined : true,
   category: filter.category,
   nightlyPriceMinor: { gte: filter.minPriceMinor, lte: filter.maxPriceMinor },
   capacity: { gte: filter.guests },
   amenities: filter.amenities === undefined ? undefined : { hasEvery: [...filter.amenities] },
+  id: hasItems(filter.excludedIds) ? { notIn: [...filter.excludedIds] } : undefined,
 });
 
 @Injectable()
@@ -77,6 +81,15 @@ export class PrismaRoomRepository implements RoomRepository {
   async findById(id: string): Promise<Room | null> {
     const record = await this.prisma.room.findUnique({ where: { id }, include: WITH_PHOTOS });
     return record === null ? null : toDomain(record);
+  }
+
+  async findByIds(ids: readonly string[]): Promise<Room[]> {
+    const records = await this.prisma.room.findMany({
+      where: { id: { in: [...ids] } },
+      include: WITH_PHOTOS,
+      orderBy: BY_PRICE_THEN_NUMBER,
+    });
+    return records.map(toDomain);
   }
 
   // Photos are stored through their own operations, never by these writes.

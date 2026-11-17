@@ -6,6 +6,9 @@ export abstract class AdditionalServiceRepository {
 
   abstract findById(id: string): Promise<AdditionalService | null>;
 
+  // The services found, on sale or not; an unknown id is skipped.
+  abstract findByIds(ids: readonly string[]): Promise<AdditionalService[]>;
+
   abstract create(service: AdditionalService): Promise<void>;
 
   // Writes the service's details only, so a concurrent sale-state change stays.

@@ -50,6 +50,14 @@ export class PrismaAdditionalServiceRepository implements AdditionalServiceRepos
     return record === null ? null : toDomain(record);
   }
 
+  async findByIds(ids: readonly string[]): Promise<AdditionalService[]> {
+    const records = await this.prisma.additionalService.findMany({
+      where: { id: { in: [...ids] } },
+      orderBy: BY_KIND_THEN_NAME,
+    });
+    return records.map(toDomain);
+  }
+
   async create(service: AdditionalService): Promise<void> {
     await this.prisma.additionalService.create({
       data: { id: service.id, ...toDetailColumns(service), onSale: service.onSale },
