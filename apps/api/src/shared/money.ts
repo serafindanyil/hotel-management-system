@@ -13,6 +13,18 @@ export class Money {
     return new Money(amountMinor);
   }
 
+  // A whole-number multiple of this amount.
+  times(factor: number): Money {
+    if (!Number.isSafeInteger(factor) || factor < 0) {
+      throw new RangeError('A factor is a non-negative integer.');
+    }
+    return Money.ofMinor(this.amountMinor * factor);
+  }
+
+  plus(other: Money): Money {
+    return Money.ofMinor(this.amountMinor + other.amountMinor);
+  }
+
   get currency(): Currency {
     return CURRENCY;
   }

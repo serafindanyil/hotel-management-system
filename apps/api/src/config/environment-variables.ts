@@ -1,11 +1,37 @@
+import type { ValidatorConstraintInterface } from 'class-validator';
+
 import { Type } from 'class-transformer';
-import { IsInt, IsNotEmpty, IsOptional, IsString, Matches, Max, Min } from 'class-validator';
+import {
+  IsInt,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  Matches,
+  Max,
+  Min,
+  Validate,
+  ValidatorConstraint,
+} from 'class-validator';
 
 const MIN_PORT = 1;
 const MAX_PORT = 65_535;
 // A PEM header followed by a full base64 line, with its line breaks escaped or real.
 const PRIVATE_KEY_PATTERN = /^-----BEGIN PRIVATE KEY-----(?:\\n|\s)+[A-Za-z0-9+/]{64}/;
 const ORIGIN_LIST_PATTERN = /^https?:\/\/[^\s,]+(\s*,\s*https?:\/\/[^\s,]+)*$/;
+
+@ValidatorConstraint({ name: 'isTimeZoneName', async: false })
+class IsTimeZoneName implements ValidatorConstraintInterface {
+  validate(value: unknown): boolean {
+    return (
+      typeof value === 'string' &&
+      (value === 'UTC' || Intl.supportedValuesOf('timeZone').includes(value))
+    );
+  }
+
+  defaultMessage(): string {
+    return 'must be an IANA time zone name such as Europe/Kyiv';
+  }
+}
 
 export class EnvironmentVariables {
   @IsString()
@@ -60,4 +86,9 @@ export class EnvironmentVariables {
   @IsOptional()
   @IsString()
   OPERATOR?: string;
+
+  // The hotel's IANA time zone; Europe/Kyiv when unset.
+  @IsOptional()
+  @Validate(IsTimeZoneName)
+  HOTEL_TIME_ZONE?: string;
 }
