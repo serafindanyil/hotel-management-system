@@ -28,7 +28,7 @@ export const CategoryCardBody = ({ category, state, start }: CategoryCardProps) 
       <h3 className="text-headline-sm font-semibold text-surface-100">{ROOM_CATEGORY_LABELS[category]}</h3>
       <p className="text-body-md text-secondary-100">{CATEGORY_DESCRIPTIONS[category]}</p>
       {state !== 'comingSoon' && (
-        <span className="text-body-sm text-surface-100 underline-offset-4 group-hover:underline">
+        <span className="text-body-sm text-surface-100">
           {COPY.seeRooms}
         </span>
       )}

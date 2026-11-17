@@ -25,7 +25,8 @@ export const RoomDetailsPage = async ({ roomId }: RoomDetailsPageProps) => {
       >
         <TextLink
           href={ROUTES.rooms}
-          className="-ml-2.5 inline-flex min-h-touch-target items-center gap-xs rounded-sm px-2.5 text-title-md font-medium lg:-ml-3 lg:gap-sm lg:px-3 lg:hover:bg-secondary-100"
+          hover="fill"
+          className="-ml-2.5 inline-flex min-h-touch-target items-center gap-xs px-2.5 text-title-md font-medium lg:-ml-3 lg:gap-sm lg:px-3"
         >
           <Icon name="arrowBack" className="size-5 lg:size-[1.375rem]" />
           {COPY.rooms}

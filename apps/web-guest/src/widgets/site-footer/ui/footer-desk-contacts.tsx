@@ -9,7 +9,7 @@ export const FooterDeskContacts = () => (
     <p className="text-body-md lg:text-body-sm">{COPY.deskAddress}</p>
     <TextLink
       href={`${MAILTO_PREFIX}${COPY.deskEmail}`}
-      className="text-body-md text-neutral-200 underline-offset-4 hover:text-secondary-100 hover:underline break-all lg:text-body-lg"
+      className="break-all text-body-md text-neutral-200 lg:text-body-lg"
     >
       {COPY.deskEmail}
     </TextLink>
