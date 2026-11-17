@@ -17,6 +17,7 @@ export const fetchPublicSettings = async (): Promise<PublicSettings | null> => {
       },
     );
   } catch {
+    console.error('Public settings request failed; the footer renders without hotel details.');
     return null;
   }
 };
