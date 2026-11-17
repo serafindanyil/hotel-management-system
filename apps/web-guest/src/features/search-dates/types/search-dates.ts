@@ -1,5 +1,3 @@
-import type { ReactNode, RefObject } from 'react';
-
 export type SearchDates = { checkIn: string; checkOut: string };
 
 export type DateSearchOptions = {
@@ -15,28 +13,12 @@ export type DateSearchFormProps = DateSearchOptions & {
   className?: string;
 };
 
-export type DateFieldStatus = { isExpanded: boolean; isInvalid: boolean };
-
-export type DateFieldAppearance = { labelSize?: DateLabelSize; className?: string };
-
-export type DateFieldProps = {
-  label: string;
-  value: string;
-  status: DateFieldStatus;
-  onClick: () => void;
-  buttonRef: RefObject<HTMLButtonElement | null>;
-  appearance?: DateFieldAppearance;
-  children?: ReactNode;
-};
-
-export type DateRangeFieldsProps = {
+export type StayDatesFieldProps = {
   dates: SearchDates;
   onChange: (dates: SearchDates) => void;
-  isCheckInInvalid?: boolean;
-  isCheckOutInvalid?: boolean;
-  isPanelEndAligned?: boolean;
+  isInvalid?: boolean;
   labelSize?: DateLabelSize;
-  fieldClassName?: string;
+  className?: string;
 };
 
 export type DateRangeMessageProps = { isInvalid: boolean; className?: string };

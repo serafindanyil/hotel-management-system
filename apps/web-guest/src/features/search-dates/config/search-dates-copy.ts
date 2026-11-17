@@ -1,8 +1,9 @@
 export const SEARCH_DATES_COPY = {
-  checkInLabel: 'Check-in',
-  checkOutLabel: 'Check-out',
+  stayDatesLabel: 'Check-in – Check-out',
+  rangeSeparator: ' – ',
+  pendingDate: '…',
   dateRangeError: 'Check-out must be after check-in.',
-  addDate: 'Add date',
+  addDates: 'Add dates',
   chooseDates: 'Choose check-in and check-out dates',
   selectMonthYear: 'Select month and year',
   monthYearRegion: 'Select year and month',

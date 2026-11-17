@@ -10,6 +10,7 @@ import type { SearchDates } from '../types/search-dates';
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 
 import { applyDayPick } from '../lib/apply-day-pick';
+import { resolveOpeningStep } from '../lib/resolve-opening-step';
 import { resolvePanelPlacement } from '../lib/resolve-panel-placement';
 import { getTodayIso } from '../lib/to-iso-date';
 import { resolveViewedMonth, shiftViewedMonth, toViewedMonth } from '../lib/viewed-month';
@@ -20,7 +21,7 @@ const ESCAPE_KEY = 'Escape';
 export const useDateRangePicker = ({
   dates,
   onChange,
-  refs: { rootRef, checkInRef, checkOutRef, panelRef },
+  refs: { rootRef, fieldRef, panelRef },
 }: DateRangePickerOptions): DateRangePickerController => {
   const [isOpen, setIsOpen] = useState(false);
   const [step, setStep] = useState<DateStep>('checkIn');
@@ -29,10 +30,9 @@ export const useDateRangePicker = ({
   const [isMonthViewOpen, setIsMonthViewOpen] = useState(false);
   const [placement, setPlacement] = useState<PanelPlacement>('below');
 
-  const focusField = useCallback((target: DateStep): void => {
-    const fieldRefs = { checkIn: checkInRef, checkOut: checkOutRef };
-    fieldRefs[target].current?.focus();
-  }, [checkInRef, checkOutRef]);
+  const focusField = useCallback((): void => {
+    fieldRef.current?.focus();
+  }, [fieldRef]);
 
   const placePanel = useCallback((shouldReveal: boolean): void => {
     const panel = panelRef.current;
@@ -81,7 +81,7 @@ export const useDateRangePicker = ({
         return;
       }
       setIsOpen(false);
-      focusField(step);
+      focusField();
     };
 
     document.addEventListener('pointerdown', handlePointerDown);
@@ -90,20 +90,21 @@ export const useDateRangePicker = ({
       document.removeEventListener('pointerdown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, isMonthViewOpen, step, focusField, rootRef]);
+  }, [isOpen, isMonthViewOpen, focusField, rootRef]);
 
-  const handleFieldClick = (target: DateStep): void => {
-    if (isOpen && step === target) {
+  const handleFieldClick = (): void => {
+    if (isOpen) {
       setIsOpen(false);
       return;
     }
     const todayIso = getTodayIso();
+    const openingStep = resolveOpeningStep(dates);
     setToday(todayIso);
-    setStep(target);
-    setViewedMonth(resolveViewedMonth(dates, target, todayIso));
+    setStep(openingStep);
+    setViewedMonth(resolveViewedMonth(dates, openingStep, todayIso));
     setIsMonthViewOpen(false);
     setIsOpen(true);
-    focusField(target);
+    focusField();
   };
 
   const handleDayClick = (iso: string): void => {
@@ -111,12 +112,12 @@ export const useDateRangePicker = ({
     onChange(result.dates);
     if (result.isComplete) {
       setIsOpen(false);
-      focusField(result.nextStep);
+      focusField();
       return;
     }
     if (result.nextStep === step) return;
     setStep(result.nextStep);
-    focusField(result.nextStep);
+    focusField();
   };
 
   const handleMonthShift = (delta: number): void =>
@@ -132,7 +133,7 @@ export const useDateRangePicker = ({
   const handleClear = (): void => {
     onChange(EMPTY_DATES);
     setStep('checkIn');
-    focusField('checkIn');
+    focusField();
   };
 
   const handleToday = (): void => {
@@ -141,7 +142,7 @@ export const useDateRangePicker = ({
     onChange({ checkIn: todayIso, checkOut: '' });
     setStep('checkOut');
     setViewedMonth(toViewedMonth(todayIso));
-    focusField('checkOut');
+    focusField();
   };
 
   return {

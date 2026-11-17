@@ -6,8 +6,8 @@ import { cn } from '@/shared/lib';
 import { Button } from '@/shared/ui';
 
 import { useDateSearch } from '../model/use-date-search';
-import { DateRangeFields } from './date-range-fields';
 import { DateRangeMessage } from './date-range-message';
+import { StayDatesField } from './stay-dates-field';
 
 const FIELD_CLASS = 'lg:col-span-4';
 const FORM_CLASS =
@@ -24,12 +24,12 @@ export const DateSearchForm = ({
 
   return (
     <form onSubmit={actions.handleSubmit} noValidate className={cn(FORM_CLASS, className)}>
-      <DateRangeFields
+      <StayDatesField
         dates={state.dates}
         onChange={actions.handleDatesChange}
-        isCheckOutInvalid={state.isRangeError}
+        isInvalid={state.isRangeError}
         labelSize={labelSize}
-        fieldClassName={FIELD_CLASS}
+        className={FIELD_CLASS}
       />
       <Button type="submit" isFullWidth className={FIELD_CLASS}>
         {submitLabel}

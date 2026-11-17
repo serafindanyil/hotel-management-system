@@ -19,8 +19,7 @@ export type DayPickResult = { dates: SearchDates; nextStep: DateStep; isComplete
 
 export type DateRangePickerRefs = {
   rootRef: RefObject<HTMLDivElement | null>;
-  checkInRef: RefObject<HTMLButtonElement | null>;
-  checkOutRef: RefObject<HTMLButtonElement | null>;
+  fieldRef: RefObject<HTMLButtonElement | null>;
   panelRef: RefObject<HTMLDivElement | null>;
 };
 
@@ -40,7 +39,7 @@ export type DateRangePickerState = {
 };
 
 export type DateRangePickerActions = {
-  handleFieldClick: (target: DateStep) => void;
+  handleFieldClick: () => void;
   handleDayClick: (iso: string) => void;
   handleMonthShift: (delta: number) => void;
   handleMonthViewToggle: () => void;
