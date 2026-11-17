@@ -1,5 +1,7 @@
 'use client';
 
+import { useRef } from 'react';
+
 import { useSession } from '@/entities/user';
 import { SignOutButton } from '@/features/auth';
 import { LinkButton } from '@/shared/ui';
@@ -7,15 +9,20 @@ import { LinkButton } from '@/shared/ui';
 import { ACCOUNT_MENU_ITEM_CLASS } from '../config/account-menu-class';
 import { ACCOUNT_MENU_LINKS, SITE_HEADER_COPY } from '../config/site-header-copy';
 import { getAvatarInitial } from '../lib/get-avatar-initial';
+import { useDismissMenu } from '../model/use-dismiss-menu';
 import { usePathScopedOpen } from '../model/use-path-scoped-open';
 
 export const AccountMenu = () => {
   const { user } = useSession();
   const menu = usePathScopedOpen();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  useDismissMenu({ isOpen: menu.isOpen, rootRef, triggerRef, onClose: menu.close });
 
   return (
-    <div className="w-full lg:w-auto">
+    <div ref={rootRef} className="w-full lg:w-auto">
       <button
+        ref={triggerRef}
         type="button"
         aria-expanded={menu.isOpen}
         onClick={menu.toggle}
@@ -36,6 +43,7 @@ export const AccountMenu = () => {
               <LinkButton
                 href={href}
                 variant="secondary"
+                onClick={menu.close}
                 className={ACCOUNT_MENU_ITEM_CLASS}
               >
                 {label}

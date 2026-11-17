@@ -6,6 +6,8 @@ export const usePathScopedOpen = () => {
   const [openedAtPath, setOpenedAtPath] = useState<string | null>(null);
   const isOpen = openedAtPath === pathname;
 
+  if (openedAtPath !== null && !isOpen) setOpenedAtPath(null);
+
   const handleToggle = (): void => setOpenedAtPath(isOpen ? null : pathname);
   const handleClose = (): void => setOpenedAtPath(null);
 
