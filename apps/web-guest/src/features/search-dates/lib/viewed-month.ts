@@ -1,6 +1,8 @@
 import type { SearchDates } from '../types/search-dates';
 import type { DateStep, ViewedMonth } from '../types/date-range-picker';
 
+import { LAST_YEAR_OFFSET } from '../config/date-range-picker-config';
+
 const YEAR_END = 4;
 const MONTH_START = 5;
 const MONTH_END = 7;
@@ -20,6 +22,10 @@ const toMonthIndex = ({ year, month }: ViewedMonth): number => year * MONTHS_PER
 
 export const isPastMonth = (viewedMonth: ViewedMonth, todayMonth: ViewedMonth): boolean =>
   toMonthIndex(viewedMonth) < toMonthIndex(todayMonth);
+
+export const isLastViewableMonth = (viewedMonth: ViewedMonth, todayMonth: ViewedMonth): boolean =>
+  toMonthIndex(viewedMonth) >=
+  toMonthIndex({ year: todayMonth.year + LAST_YEAR_OFFSET, month: MONTHS_PER_YEAR - 1 });
 
 export const resolveViewedMonth = (
   dates: SearchDates,

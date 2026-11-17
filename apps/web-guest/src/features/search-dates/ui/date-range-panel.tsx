@@ -5,7 +5,7 @@ import { Icon } from '@/shared/ui';
 
 import { SEARCH_DATES_COPY as COPY } from '../config/search-dates-copy';
 import { formatMonthTitle } from '../lib/format-month-title';
-import { isPastMonth, toViewedMonth } from '../lib/viewed-month';
+import { isLastViewableMonth, isPastMonth, toViewedMonth } from '../lib/viewed-month';
 import { CalendarGrid } from './calendar-grid';
 import { MonthYearList } from './month-year-list';
 
@@ -34,6 +34,7 @@ export const DateRangePanel = ({
   const { state, actions } = controller;
   const todayMonth = toViewedMonth(state.today);
   const isCurrentMonthViewed = !isPastMonth(todayMonth, state.viewedMonth);
+  const isLastMonthViewed = isLastViewableMonth(state.viewedMonth, todayMonth);
 
   return (
     <div
@@ -67,6 +68,7 @@ export const DateRangePanel = ({
             <button
               type="button"
               aria-label={COPY.nextMonth}
+              disabled={isLastMonthViewed}
               onClick={() => actions.handleMonthShift(1)}
               className={ARROW_CLASS}
             >
