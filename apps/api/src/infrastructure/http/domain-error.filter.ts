@@ -87,7 +87,11 @@ export class DomainErrorFilter implements ExceptionFilter {
         `${code}: ${getErrorClass(exception)} on ${request.method} ${request.path}`,
       );
     }
-    const body: ErrorResponse = { code, message: resolveMessage(exception, code) };
+    const body: ErrorResponse = {
+      ...(exception instanceof DomainError ? exception.replyFields() : {}),
+      code,
+      message: resolveMessage(exception, code),
+    };
     if (exception instanceof ValidationFailedException) body.fieldErrors = exception.fieldErrors;
     return { status, body };
   }
