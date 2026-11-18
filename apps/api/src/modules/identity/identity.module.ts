@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 
 import { AuthenticateCallerHandler } from './application/authenticate-caller.handler.js';
 import { GrantManagerHandler } from './application/grant-manager.handler.js';
+import { GuestDirectory } from './application/guest-directory.js';
 import { ManagerRoleCommand } from './application/manager-role-command.js';
 import { RevokeManagerHandler } from './application/revoke-manager.handler.js';
 import { SyncUserHandler } from './application/sync-user.handler.js';
@@ -26,11 +27,12 @@ import { MeController } from './presentation/me.controller.js';
     { provide: IdentityDirectory, useClass: FirebaseIdentityDirectory },
     { provide: RoleChangeLog, useClass: PrismaRoleChangeLog },
     SyncUserHandler,
+    GuestDirectory,
     AuthenticateCallerHandler,
     ManagerRoleCommand,
     GrantManagerHandler,
     RevokeManagerHandler,
   ],
-  exports: [AuthenticateCallerHandler],
+  exports: [AuthenticateCallerHandler, GuestDirectory],
 })
 export class IdentityModule {}

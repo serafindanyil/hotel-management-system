@@ -48,4 +48,12 @@ export class PrismaUserRepository implements UserRepository {
       throw isUniqueViolation(error) ? new EmailTakenError() : error;
     }
   }
+
+  async findEmailsByIds(userIds: readonly string[]): Promise<Map<string, string | null>> {
+    const records = await this.prisma.user.findMany({
+      where: { id: { in: [...userIds] } },
+      select: { id: true, email: true },
+    });
+    return new Map(records.map((record) => [record.id, record.email]));
+  }
 }
