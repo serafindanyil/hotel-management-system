@@ -36,6 +36,9 @@ export const ErrorResponse = z.object({
   ]),
   message: z.string(),
   fieldErrors: z.array(FieldError).optional(),
+  currentStatus: z
+    .enum(['PENDING', 'CONFIRMED', 'CHECKED_IN', 'CHECKED_OUT', 'CANCELLED'])
+    .optional(),
 });
 export type ErrorResponse = z.infer<typeof ErrorResponse>;
 
@@ -165,6 +168,112 @@ export const UpdateServiceRequest = z
   .partial();
 export type UpdateServiceRequest = z.infer<typeof UpdateServiceRequest>;
 
+export const QuoteRequest = z.object({
+  roomId: z.string().uuid(),
+  checkIn: z.string(),
+  checkOut: z.string(),
+  guests: z.number().int().gte(1).lte(10),
+  serviceIds: z.array(z.string().uuid()).max(10),
+});
+export type QuoteRequest = z.infer<typeof QuoteRequest>;
+
+export const QuoteLineResponse = z.object({
+  kind: z.enum(['ROOM', 'SERVICE']),
+  serviceId: z.string().nullable(),
+  name: z.string(),
+  unit: z.enum(['PER_NIGHT', 'PER_STAY']),
+  quantity: z.number(),
+  unitPrice: MoneyResponse,
+  amount: MoneyResponse,
+});
+export type QuoteLineResponse = z.infer<typeof QuoteLineResponse>;
+
+export const QuoteResponse = z.object({
+  roomId: z.string(),
+  checkIn: z.string(),
+  checkOut: z.string(),
+  nights: z.number(),
+  guests: z.number(),
+  lines: z.array(QuoteLineResponse),
+  total: MoneyResponse,
+});
+export type QuoteResponse = z.infer<typeof QuoteResponse>;
+
+export const QuotedServicePriceRequest = z.object({
+  serviceId: z.string().uuid(),
+  unitPriceMinor: z.number().int().gte(1).lte(2147483647),
+});
+export type QuotedServicePriceRequest = z.infer<typeof QuotedServicePriceRequest>;
+
+export const CreateBookingRequest = z.object({
+  roomId: z.string().uuid(),
+  checkIn: z.string(),
+  checkOut: z.string(),
+  guests: z.number().int().gte(1).lte(10),
+  serviceIds: z.array(z.string().uuid()).max(10),
+  quotedNightlyRateMinor: z.number().int().gte(1).lte(2147483647),
+  quotedServicePrices: z.array(QuotedServicePriceRequest).max(10),
+  quotedTotalMinor: z.number().int().gte(1).lte(2147483647),
+});
+export type CreateBookingRequest = z.infer<typeof CreateBookingRequest>;
+
+export const BookingRoomResponse = z.object({
+  id: z.string(),
+  number: z.string(),
+  category: z.enum(['ECONOMY', 'STANDARD', 'LUXURY']),
+  firstPhoto: RoomPhotoResponse.nullable(),
+});
+export type BookingRoomResponse = z.infer<typeof BookingRoomResponse>;
+
+export const BookingServiceResponse = z.object({
+  serviceId: z.string(),
+  name: z.string(),
+  kind: z.enum(['MEALS', 'TRANSFER', 'SPA']),
+  unit: z.enum(['PER_NIGHT', 'PER_STAY']),
+  unitPrice: MoneyResponse,
+  amount: MoneyResponse,
+});
+export type BookingServiceResponse = z.infer<typeof BookingServiceResponse>;
+
+export const BookingResponse = z.object({
+  id: z.string(),
+  status: z.enum(['PENDING', 'CONFIRMED', 'CHECKED_IN', 'CHECKED_OUT', 'CANCELLED']),
+  room: BookingRoomResponse,
+  checkIn: z.string(),
+  checkOut: z.string(),
+  nights: z.number(),
+  guests: z.number(),
+  nightlyRate: MoneyResponse,
+  services: z.array(BookingServiceResponse),
+  total: MoneyResponse,
+  createdAt: z.string(),
+  freeCancellationUntil: z.string().nullable(),
+});
+export type BookingResponse = z.infer<typeof BookingResponse>;
+
+export const FrontDeskBookingResponse = z.object({
+  id: z.string(),
+  status: z.enum(['PENDING', 'CONFIRMED', 'CHECKED_IN', 'CHECKED_OUT', 'CANCELLED']),
+  room: BookingRoomResponse,
+  checkIn: z.string(),
+  checkOut: z.string(),
+  nights: z.number(),
+  guests: z.number(),
+  nightlyRate: MoneyResponse,
+  services: z.array(BookingServiceResponse),
+  total: MoneyResponse,
+  createdAt: z.string(),
+  freeCancellationUntil: z.string().nullable(),
+  guestEmail: z.string().nullable(),
+});
+export type FrontDeskBookingResponse = z.infer<typeof FrontDeskBookingResponse>;
+
+export const FrontDeskResponse = z.object({
+  date: z.string(),
+  pending: z.array(FrontDeskBookingResponse),
+});
+export type FrontDeskResponse = z.infer<typeof FrontDeskResponse>;
+
 export const HealthStatus = z.enum(['ok', 'unavailable']);
 export type HealthStatus = z.infer<typeof HealthStatus>;
 
@@ -191,6 +300,169 @@ export const adminPingCheckQueryOptions = (
     queryFn: ({ signal }) => callEndpoint(adminPingCheckEndpoint, input, { signal }),
   });
 
+const availabilitySearchEndpoint = {
+  method: 'get',
+  path: '/api/v1/availability',
+  requestFormat: 'json',
+  queryParams: [
+    'category',
+    'minPriceMinor',
+    'maxPriceMinor',
+    'guests',
+    'amenities',
+    'checkIn',
+    'checkOut',
+  ],
+  input: z.object({
+    category: z.enum(['ECONOMY', 'STANDARD', 'LUXURY']).optional(),
+    minPriceMinor: z.number().int().gte(0).lte(10000000).optional(),
+    maxPriceMinor: z.number().int().gte(0).lte(10000000).optional(),
+    guests: z.number().int().gte(1).lte(10).optional(),
+    amenities: z
+      .array(
+        z.enum([
+          'WIFI',
+          'AIR_CONDITIONING',
+          'TV',
+          'MINIBAR',
+          'BALCONY',
+          'SAFE',
+          'KETTLE',
+          'BATHTUB',
+        ]),
+      )
+      .optional(),
+    checkIn: z.string(),
+    checkOut: z.string(),
+  }),
+  response: z.array(RoomSummaryResponse),
+} satisfies Endpoint;
+
+export const availabilitySearch = (...args: EndpointArgs<typeof availabilitySearchEndpoint>) =>
+  callEndpoint(availabilitySearchEndpoint, ...args);
+
+export const availabilitySearchQueryOptions = (
+  ...[input]: EndpointInputArgs<typeof availabilitySearchEndpoint>
+) =>
+  queryOptions({
+    queryKey: queryKeys.endpoint('availabilitySearch', input),
+    queryFn: ({ signal }) => callEndpoint(availabilitySearchEndpoint, input, { signal }),
+  });
+
+const bookingsCreateEndpoint = {
+  method: 'post',
+  path: '/api/v1/bookings',
+  requestFormat: 'json',
+  queryParams: [],
+  input: z.object({ body: CreateBookingRequest }),
+  response: BookingResponse,
+} satisfies Endpoint;
+
+export const bookingsCreate = (...args: EndpointArgs<typeof bookingsCreateEndpoint>) =>
+  callEndpoint(bookingsCreateEndpoint, ...args);
+
+export const bookingsCreateMutationOptions = () =>
+  mutationOptions({
+    mutationFn: (input: EndpointInput<typeof bookingsCreateEndpoint>) =>
+      callEndpoint(bookingsCreateEndpoint, input),
+  });
+
+const bookingsGetOneEndpoint = {
+  method: 'get',
+  path: '/api/v1/bookings/:bookingId',
+  requestFormat: 'json',
+  queryParams: [],
+  input: z.object({ bookingId: z.string() }),
+  response: BookingResponse,
+} satisfies Endpoint;
+
+export const bookingsGetOne = (...args: EndpointArgs<typeof bookingsGetOneEndpoint>) =>
+  callEndpoint(bookingsGetOneEndpoint, ...args);
+
+export const bookingsGetOneQueryOptions = (
+  ...[input]: EndpointInputArgs<typeof bookingsGetOneEndpoint>
+) =>
+  queryOptions({
+    queryKey: queryKeys.endpoint('bookingsGetOne', input),
+    queryFn: ({ signal }) => callEndpoint(bookingsGetOneEndpoint, input, { signal }),
+  });
+
+const bookingsCancelEndpoint = {
+  method: 'post',
+  path: '/api/v1/bookings/:bookingId/cancel',
+  requestFormat: 'json',
+  queryParams: [],
+  input: z.object({ bookingId: z.string() }),
+  response: BookingResponse,
+} satisfies Endpoint;
+
+export const bookingsCancel = (...args: EndpointArgs<typeof bookingsCancelEndpoint>) =>
+  callEndpoint(bookingsCancelEndpoint, ...args);
+
+export const bookingsCancelMutationOptions = () =>
+  mutationOptions({
+    mutationFn: (input: EndpointInput<typeof bookingsCancelEndpoint>) =>
+      callEndpoint(bookingsCancelEndpoint, input),
+  });
+
+const bookingsConfirmEndpoint = {
+  method: 'post',
+  path: '/api/v1/bookings/:bookingId/confirm',
+  requestFormat: 'json',
+  queryParams: [],
+  input: z.object({ bookingId: z.string() }),
+  response: BookingResponse,
+} satisfies Endpoint;
+
+export const bookingsConfirm = (...args: EndpointArgs<typeof bookingsConfirmEndpoint>) =>
+  callEndpoint(bookingsConfirmEndpoint, ...args);
+
+export const bookingsConfirmMutationOptions = () =>
+  mutationOptions({
+    mutationFn: (input: EndpointInput<typeof bookingsConfirmEndpoint>) =>
+      callEndpoint(bookingsConfirmEndpoint, input),
+  });
+
+const bookingsListMineEndpoint = {
+  method: 'get',
+  path: '/api/v1/bookings/mine',
+  requestFormat: 'json',
+  queryParams: [],
+  input: z.object({}),
+  response: z.array(BookingResponse),
+} satisfies Endpoint;
+
+export const bookingsListMine = (...args: EndpointArgs<typeof bookingsListMineEndpoint>) =>
+  callEndpoint(bookingsListMineEndpoint, ...args);
+
+export const bookingsListMineQueryOptions = (
+  ...[input]: EndpointInputArgs<typeof bookingsListMineEndpoint>
+) =>
+  queryOptions({
+    queryKey: queryKeys.endpoint('bookingsListMine', input),
+    queryFn: ({ signal }) => callEndpoint(bookingsListMineEndpoint, input, { signal }),
+  });
+
+const frontDeskListEndpoint = {
+  method: 'get',
+  path: '/api/v1/front-desk',
+  requestFormat: 'json',
+  queryParams: ['date'],
+  input: z.object({ date: z.string().optional() }),
+  response: FrontDeskResponse,
+} satisfies Endpoint;
+
+export const frontDeskList = (...args: EndpointArgs<typeof frontDeskListEndpoint>) =>
+  callEndpoint(frontDeskListEndpoint, ...args);
+
+export const frontDeskListQueryOptions = (
+  ...[input]: EndpointInputArgs<typeof frontDeskListEndpoint>
+) =>
+  queryOptions({
+    queryKey: queryKeys.endpoint('frontDeskList', input),
+    queryFn: ({ signal }) => callEndpoint(frontDeskListEndpoint, input, { signal }),
+  });
+
 const meSyncEndpoint = {
   method: 'post',
   path: '/api/v1/me',
@@ -207,6 +479,24 @@ export const meSyncMutationOptions = () =>
   mutationOptions({
     mutationFn: (input: EndpointInput<typeof meSyncEndpoint>) =>
       callEndpoint(meSyncEndpoint, input),
+  });
+
+const quotesQuoteEndpoint = {
+  method: 'post',
+  path: '/api/v1/quotes',
+  requestFormat: 'json',
+  queryParams: [],
+  input: z.object({ body: QuoteRequest }),
+  response: QuoteResponse,
+} satisfies Endpoint;
+
+export const quotesQuote = (...args: EndpointArgs<typeof quotesQuoteEndpoint>) =>
+  callEndpoint(quotesQuoteEndpoint, ...args);
+
+export const quotesQuoteMutationOptions = () =>
+  mutationOptions({
+    mutationFn: (input: EndpointInput<typeof quotesQuoteEndpoint>) =>
+      callEndpoint(quotesQuoteEndpoint, input),
   });
 
 const roomsListEndpoint = {
