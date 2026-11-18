@@ -3,6 +3,7 @@ export const ROOM_CATALOG_COPY = {
   roomPlural: 'rooms',
   loading: 'Loading rooms',
   empty: 'No rooms match your filters.',
+  invalidDates: 'These dates are not valid',
   clearFilters: 'Clear filters',
   error: 'Something went wrong. Please try again.',
   tryAgain: 'Try again',

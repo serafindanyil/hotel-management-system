@@ -1,0 +1,8 @@
+import { DATE_PATTERN } from '../config/search-dates-config';
+import { toIsoDate } from './to-iso-date';
+
+export const isCalendarDate = (value: string): boolean => {
+  if (!DATE_PATTERN.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && toIsoDate(date) === value;
+};

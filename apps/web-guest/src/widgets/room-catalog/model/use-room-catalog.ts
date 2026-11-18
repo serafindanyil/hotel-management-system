@@ -1,40 +1,50 @@
+import type { SearchDates, StaySearch } from '@/features/search-dates';
 import type { RoomCatalogView } from '../types/room-catalog-view';
+import type { RoomSource } from '../types/room-source';
 
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useSearchParams } from 'next/navigation';
 
-import { getRoomsListInput, useRoomFilters } from '@/features/filter-rooms';
-import { ROOMS_STALE_TIME_MS } from '@/shared/config';
-import { roomsListQueryOptions } from '@/shared/types';
+import { useRoomFilters } from '@/features/filter-rooms';
+import { resolveStaySearch } from '@/features/search-dates';
+import { isRuleViolatedError } from '@/shared/api';
 
+import { ROOM_CATALOG_COPY } from '../config/room-catalog-copy';
+import { resolveCatalogView } from '../lib/resolve-catalog-view';
+import { useAvailableRooms } from './use-available-rooms';
+import { useRoomList } from './use-room-list';
 
-const NO_ROOMS: never[] = [];
+const NO_DATES: SearchDates = { checkIn: '', checkOut: '' };
 
-type ViewFlags = { isError: boolean; isPending: boolean; count: number };
+type CatalogOutcome = { view: RoomCatalogView; message: string };
 
-const resolveView = ({ isError, isPending, count }: ViewFlags): RoomCatalogView => {
-  if (isError) return 'error';
-  if (isPending) return 'loading';
-  return count === 0 ? 'empty' : 'ready';
+const getSearchDates = (search: StaySearch): SearchDates =>
+  search.kind === 'dated' ? search.dates : NO_DATES;
+
+const resolveOutcome = (search: StaySearch, source: RoomSource): CatalogOutcome => {
+  if (search.kind === 'invalid') return { view: 'refused', message: ROOM_CATALOG_COPY.invalidDates };
+  if (isRuleViolatedError(source.error)) return { view: 'refused', message: source.error.message };
+  const view = resolveCatalogView({
+    isError: source.isError,
+    isPending: source.isPending,
+    count: source.rooms.length,
+  });
+  return { view, message: '' };
 };
 
 export const useRoomCatalog = () => {
   const { state: filterState, actions } = useRoomFilters();
-  const { data, isError, isPending, isPlaceholderData, refetch } = useQuery({
-    ...roomsListQueryOptions(getRoomsListInput(filterState.filters)),
-    staleTime: ROOMS_STALE_TIME_MS,
-    placeholderData: keepPreviousData,
-  });
-  const rooms = data ?? NO_ROOMS;
-  const retry = (): void => {
-    void refetch();
-  };
+  const search = resolveStaySearch(useSearchParams());
+  const list = useRoomList(filterState.filters, search.kind === 'undated');
+  const available = useAvailableRooms(
+    filterState.filters,
+    getSearchDates(search),
+    search.kind === 'dated',
+  );
+  const source = search.kind === 'dated' ? available : list;
+  const { view, message } = resolveOutcome(search, source);
 
   return {
-    state: {
-      view: resolveView({ isError, isPending, count: rooms.length }),
-      rooms,
-      isBusy: isPlaceholderData,
-    },
-    actions: { retry, clearFilters: actions.clear },
+    state: { view, message, rooms: source.rooms, isBusy: source.isPlaceholderData },
+    actions: { retry: source.retry, clearFilters: actions.clear },
   };
 };

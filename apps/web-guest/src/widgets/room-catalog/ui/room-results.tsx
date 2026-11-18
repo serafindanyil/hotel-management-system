@@ -6,8 +6,15 @@ import { Alert, Button, Icon } from '@/shared/ui';
 import { ROOM_CATALOG_COPY } from '../config/room-catalog-copy';
 import { RoomGridSkeleton } from './room-grid-skeleton';
 
-export const RoomResults = ({ view, rooms, isBusy, onRetry, onClearFilters }: RoomResultsProps) => {
+export const RoomResults = ({ view, rooms, message, isBusy, onRetry, onClearFilters }: RoomResultsProps) => {
   if (view === 'loading') return <RoomGridSkeleton />;
+  if (view === 'refused') {
+    return (
+      <Alert variant="error" className="p-lg">
+        <p className="text-body-md">{message}</p>
+      </Alert>
+    );
+  }
   if (view === 'error') {
     return (
       <Alert variant="error" className="flex flex-col items-start gap-md p-lg">

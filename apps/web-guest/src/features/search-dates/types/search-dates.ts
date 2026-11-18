@@ -2,6 +2,11 @@ import type { RefObject } from 'react';
 
 export type SearchDates = { checkIn: string; checkOut: string };
 
+export type StaySearch =
+  | { kind: 'undated' }
+  | { kind: 'invalid' }
+  | { kind: 'dated'; dates: SearchDates };
+
 export type StayDatesState = {
   dates: SearchDates;
   setDates: (dates: SearchDates) => void;
