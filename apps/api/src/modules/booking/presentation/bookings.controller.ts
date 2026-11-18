@@ -1,19 +1,22 @@
 import type { CallerIdentity } from '../../identity/index.js';
 
-import { Body, Controller, HttpCode, Post } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
   ApiConflictResponse,
   ApiCreatedResponse,
   ApiForbiddenResponse,
+  ApiNotFoundResponse,
+  ApiOkResponse,
   ApiServiceUnavailableResponse,
   ApiUnauthorizedResponse,
   ApiUnprocessableEntityResponse,
 } from '@nestjs/swagger';
 
-import { CurrentIdentity } from '../../identity/index.js';
+import { CurrentIdentity, ManagerOnly } from '../../identity/index.js';
 
+import { BookingQueries } from '../application/booking-queries.js';
 import { BookingService } from '../application/booking-service.js';
 import { BookingResponseMapper } from './booking-response.mapper.js';
 import { BookingResponse } from './booking.response.js';
@@ -28,6 +31,7 @@ import { ForbiddenError } from '../../../shared/forbidden-error.js';
 export class BookingsController {
   constructor(
     private readonly bookings: BookingService,
+    private readonly queries: BookingQueries,
     private readonly mapper: BookingResponseMapper,
   ) {}
 
@@ -66,6 +70,77 @@ export class BookingsController {
         },
       },
     );
+    return this.mapper.toResponse(view);
+  }
+
+  @Get('mine')
+  @ApiOkResponse({ type: [BookingResponse], description: 'The caller\'s bookings, latest check-in first.' })
+  @ApiUnauthorizedResponse(errorReply('Missing or invalid token, or the user is not synced.'))
+  @ApiServiceUnavailableResponse(errorReply('Firebase signing keys are unreachable.'))
+  async listMine(@CurrentIdentity() caller: CallerIdentity | undefined): Promise<BookingResponse[]> {
+    if (caller === undefined || caller.userId === null) throw new ForbiddenError();
+    const views = await this.queries.listMine({ userId: caller.userId, role: caller.role });
+    return views.map((view) => this.mapper.toResponse(view));
+  }
+
+  @Get(':bookingId')
+  @ApiOkResponse({ type: BookingResponse })
+  @ApiBadRequestResponse(errorReply('The booking id is not a UUID.'))
+  @ApiUnauthorizedResponse(errorReply('Missing or invalid token, or the user is not synced.'))
+  @ApiNotFoundResponse(
+    errorReply('No such booking, or it belongs to another guest and the caller is not a manager.'),
+  )
+  @ApiServiceUnavailableResponse(errorReply('Firebase signing keys are unreachable.'))
+  async getOne(
+    @Param('bookingId', ParseUUIDPipe) bookingId: string,
+    @CurrentIdentity() caller: CallerIdentity | undefined,
+  ): Promise<BookingResponse> {
+    if (caller === undefined || caller.userId === null) throw new ForbiddenError();
+    const view = await this.queries.getOne(bookingId, { userId: caller.userId, role: caller.role });
+    return this.mapper.toResponse(view);
+  }
+
+  @Post(':bookingId/cancel')
+  @HttpCode(200)
+  @ApiOkResponse({ type: BookingResponse, description: 'The cancelled booking.' })
+  @ApiBadRequestResponse(errorReply('The booking id is not a UUID.'))
+  @ApiUnauthorizedResponse(errorReply('Missing or invalid token, or the user is not synced.'))
+  @ApiNotFoundResponse(
+    errorReply('No such booking, or it belongs to another guest and the caller is not a manager.'),
+  )
+  @ApiConflictResponse(
+    errorReply('INVALID_BOOKING_STATE: the booking does not allow a cancel; currentStatus holds its status.'),
+  )
+  @ApiUnprocessableEntityResponse(
+    errorReply('The guest\'s free cancellation window for this confirmed booking has closed.'),
+  )
+  @ApiServiceUnavailableResponse(errorReply('The booking service is busy, or Firebase signing keys are unreachable.'))
+  async cancel(
+    @Param('bookingId', ParseUUIDPipe) bookingId: string,
+    @CurrentIdentity() caller: CallerIdentity | undefined,
+  ): Promise<BookingResponse> {
+    if (caller === undefined || caller.userId === null) throw new ForbiddenError();
+    const view = await this.bookings.cancel(bookingId, { userId: caller.userId, role: caller.role });
+    return this.mapper.toResponse(view);
+  }
+
+  @Post(':bookingId/confirm')
+  @HttpCode(200)
+  @ManagerOnly()
+  @ApiOkResponse({ type: BookingResponse, description: 'The confirmed booking.' })
+  @ApiBadRequestResponse(errorReply('The booking id is not a UUID.'))
+  @ApiNotFoundResponse(errorReply('No such booking.'))
+  @ApiConflictResponse(
+    errorReply(
+      'INVALID_BOOKING_STATE: the booking is not pending or its stay has ended; currentStatus holds its status.',
+    ),
+  )
+  async confirm(
+    @Param('bookingId', ParseUUIDPipe) bookingId: string,
+    @CurrentIdentity() caller: CallerIdentity | undefined,
+  ): Promise<BookingResponse> {
+    if (caller === undefined || caller.userId === null) throw new ForbiddenError();
+    const view = await this.bookings.confirm(bookingId, { userId: caller.userId, role: caller.role });
     return this.mapper.toResponse(view);
   }
 }

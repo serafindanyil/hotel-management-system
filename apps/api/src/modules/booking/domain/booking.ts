@@ -1,12 +1,15 @@
 import type { BookableRoom, BookableService } from '../../catalog/index.js';
 import type { Money } from '../../../shared/money.js';
+import type { CalendarDate } from '../../../shared/calendar-date.js';
 import type { BookingState } from './booking-state.js';
-import type { Actor, BookingStatus, HistoryEntry } from './booking-status.js';
+import type { Actor, BookingAction, BookingStatus, HistoryEntry } from './booking-status.js';
+import type { CancellationPolicy } from './cancellation-policy.js';
 import type { PriceQuote } from './price-calculator.js';
 import type { ServiceUnit } from './service-pricing.js';
 import type { StayPeriod } from './stay-period.js';
 
 import { CapacityExceededError, QuotedPriceChangedError } from './errors.js';
+import { stateFor } from './booking-states.js';
 import { PENDING_STATE } from './pending-state.js';
 import { PriceCalculator } from './price-calculator.js';
 
@@ -23,6 +26,20 @@ export type BookingLine = {
   unit: ServiceUnit;
   unitPrice: Money;
   amount: Money;
+};
+
+// A booking as stored, with its lines.
+export type BookingSnapshot = {
+  id: string;
+  guestId: string;
+  roomId: string;
+  stay: StayPeriod;
+  guests: number;
+  nightlyRate: Money;
+  lines: readonly BookingLine[];
+  total: Money;
+  createdAt: Date;
+  status: BookingStatus;
 };
 
 export type NewBooking = {
@@ -49,6 +66,7 @@ const matchesQuote = (quote: PriceQuote, quoted: QuotedPrice): boolean =>
 // A guest's stay in one room; the rate and the prices of its extras are copied at booking time.
 export class Booking {
   private history: HistoryEntry[] = [];
+  private readonly startStatus: BookingStatus;
 
   private constructor(
     readonly id: string,
@@ -61,7 +79,9 @@ export class Booking {
     readonly total: Money,
     readonly createdAt: Date,
     private state: BookingState,
-  ) {}
+  ) {
+    this.startStatus = state.status();
+  }
 
   static createForGuest(input: NewBooking): Booking {
     const { room, stay, services, quoted, actor, now } = input;
@@ -98,8 +118,42 @@ export class Booking {
     return booking;
   }
 
+  // Rebuilds a stored booking; nothing is recorded in its history.
+  static restore(snapshot: BookingSnapshot): Booking {
+    return new Booking(
+      snapshot.id,
+      snapshot.guestId,
+      snapshot.roomId,
+      snapshot.stay,
+      snapshot.guests,
+      snapshot.nightlyRate,
+      snapshot.lines,
+      snapshot.total,
+      snapshot.createdAt,
+      stateFor(snapshot.status),
+    );
+  }
+
   get status(): BookingStatus {
     return this.state.status();
+  }
+
+  // The status the booking had when it was created or loaded; a save expects the stored row to hold it.
+  get expectedStatus(): BookingStatus {
+    return this.startStatus;
+  }
+
+  confirm(actor: Actor, today: CalendarDate, now: Date): void {
+    this.moveTo(this.state.confirm(this, today), 'CONFIRMED', actor, now);
+  }
+
+  cancel(actor: Actor, now: Date, policy: CancellationPolicy): void {
+    this.moveTo(this.state.cancel(this, actor, now, policy), 'CANCELLED', actor, now);
+  }
+
+  private moveTo(next: BookingState, action: BookingAction, actor: Actor, at: Date): void {
+    this.state = next;
+    this.history.push({ action, actor, at });
   }
 
   // The history entries not saved yet; they are handed out once.

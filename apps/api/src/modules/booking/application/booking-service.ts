@@ -15,14 +15,18 @@ import { CatalogFacade } from '../../catalog/index.js';
 import { Booking } from '../domain/booking.js';
 import { MAX_PENDING_BOOKINGS } from '../domain/booking-limits.js';
 import { BookingRepository } from '../domain/booking-repository.js';
+import { CancellationPolicy } from '../domain/cancellation-policy.js';
 import {
+  CancellationClosedError,
   CapacityExceededError,
+  InvalidBookingStateError,
   PendingLimitReachedError,
   RoomUnavailableError,
 } from '../domain/errors.js';
 import { PriceCalculator } from '../domain/price-calculator.js';
 import { StayPeriod } from '../domain/stay-period.js';
 import { AvailabilityQuery } from './availability-query.js';
+import { BookingNotFoundError } from './booking-not-found-error.js';
 import { BookingViewAssembler } from './booking-view-assembler.js';
 
 import { Clock } from '../../../shared/clock.js';
@@ -145,6 +149,74 @@ export class BookingService {
       await uow.insert(booking);
     });
     this.logger.log({ msg: 'booking created', userId: actor.userId, objectId: booking.id });
+    const [view] = await this.views.assemble([booking]);
+    return view;
+  }
+
+  // A manager confirms a pending booking; the stored row decides when another request changed it first.
+  async confirm(id: string, actor: Actor): Promise<BookingView> {
+    const booking = await this.load(id);
+    booking.confirm(actor, this.clock.today(), this.clock.now());
+    await this.save(booking);
+    this.logger.log({ msg: 'booking confirmed', userId: actor.userId, objectId: id });
+    return this.view(booking);
+  }
+
+  // A guest who is not the owner gets the reply of a missing booking.
+  async cancel(id: string, actor: Actor): Promise<BookingView> {
+    const booking = await this.load(id);
+    if (actor.role === 'GUEST' && booking.guestId !== actor.userId) throw new BookingNotFoundError();
+    const policy = await this.readPolicy();
+    booking.cancel(actor, this.clock.now(), policy);
+    try {
+      await this.save(booking);
+    } catch (error) {
+      if (error instanceof InvalidBookingStateError) await this.recheckCancel(id, actor, policy, error);
+      throw error;
+    }
+    this.logger.log({ msg: 'booking cancelled', userId: actor.userId, objectId: id });
+    return this.view(booking);
+  }
+
+  // The stored booking changed after it was read: a guest's cancel that now falls inside the window
+  // gets the window's refusal, any other cancel keeps the refusal of the changed status.
+  private async recheckCancel(
+    id: string,
+    actor: Actor,
+    policy: CancellationPolicy,
+    refusal: InvalidBookingStateError,
+  ): Promise<void> {
+    const stored = await this.bookings.findById(id);
+    if (stored === null) throw new BookingNotFoundError();
+    try {
+      stored.cancel(actor, this.clock.now(), policy);
+    } catch (error) {
+      if (error instanceof CancellationClosedError) throw error;
+    }
+    throw refusal;
+  }
+
+  private async load(id: string): Promise<Booking> {
+    const booking = await this.bookings.findById(id);
+    if (booking === null) throw new BookingNotFoundError();
+    return booking;
+  }
+
+  private async readPolicy(): Promise<CancellationPolicy> {
+    const settings = await this.catalog.getSettings();
+    return new CancellationPolicy(
+      settings.cancellationWindowHours,
+      settings.checkInHour,
+      this.clock.timeZone,
+    );
+  }
+
+  private async save(booking: Booking): Promise<void> {
+    const expected = booking.expectedStatus;
+    await this.bookings.transaction((uow) => uow.update(booking, expected));
+  }
+
+  private async view(booking: Booking): Promise<BookingView> {
     const [view] = await this.views.assemble([booking]);
     return view;
   }

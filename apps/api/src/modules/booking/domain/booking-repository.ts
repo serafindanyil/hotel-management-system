@@ -1,4 +1,6 @@
 import type { Booking } from './booking.js';
+import type { BookingStatus } from './booking-status.js';
+import type { CalendarDate } from '../../../shared/calendar-date.js';
 
 // The writes of one transaction; each runs on it, so all of them commit or none does.
 export interface BookingUnitOfWork {
@@ -8,10 +10,24 @@ export interface BookingUnitOfWork {
 
   // Stores a new booking with its lines and its unsaved history.
   insert(booking: Booking): Promise<void>;
+
+  // Stores the booking's new status and its unsaved history, only while the stored row still holds
+  // the expected status and the booking's check-out date. Throws InvalidBookingStateError with the
+  // stored status when it does not, and BookingNotFoundError when the row is gone.
+  update(booking: Booking, expectedStatus: BookingStatus): Promise<void>;
 }
 
 export abstract class BookingRepository {
   // Runs the work in one transaction. Throws RoomUnavailableError when the database refuses an
   // overlapping stay, and BookingBusyError when a lock wait or the transaction runs too long.
+  abstract findById(id: string): Promise<Booking | null>;
+
+  // The guest's bookings, latest check-in first, then latest created first.
+  abstract findForGuest(guestId: string): Promise<Booking[]>;
+
+  // The pending bookings whose check-out is after the date, earliest check-in first, then earliest
+  // created first.
+  abstract findPendingEndingAfter(date: CalendarDate): Promise<Booking[]>;
+
   abstract transaction<T>(work: (uow: BookingUnitOfWork) => Promise<T>): Promise<T>;
 }

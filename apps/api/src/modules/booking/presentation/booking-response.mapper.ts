@@ -1,5 +1,5 @@
-import type { BookingView } from '../application/booking-view.js';
-import type { BookingResponse } from './booking.response.js';
+import type { BookingView, FrontDeskView } from '../application/booking-view.js';
+import type { BookingResponse, FrontDeskResponse } from './booking.response.js';
 
 import { Injectable } from '@nestjs/common';
 
@@ -34,6 +34,13 @@ export class BookingResponseMapper {
       total: MoneyResponse.from(view.total),
       createdAt: view.createdAt.toISOString(),
       freeCancellationUntil: view.freeCancellationUntil?.toISOString() ?? null,
+    };
+  }
+
+  toFrontDesk(view: FrontDeskView): FrontDeskResponse {
+    return {
+      date: view.date.toString(),
+      pending: view.pending.map((booking) => ({ ...this.toResponse(booking), guestEmail: booking.guestEmail })),
     };
   }
 }

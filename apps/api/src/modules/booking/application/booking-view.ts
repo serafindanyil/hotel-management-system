@@ -1,3 +1,4 @@
+import type { CalendarDate } from '../../../shared/calendar-date.js';
 import type { Money } from '../../../shared/money.js';
 import type { RoomCategory, RoomPhotoView, ServiceKind } from '../../catalog/index.js';
 import type { BookingStatus } from '../domain/booking-status.js';
@@ -30,3 +31,7 @@ export type BookingView = {
   // Until when a guest may cancel for free; null while no rule gives one.
   freeCancellationUntil: Date | null;
 };
+
+export type FrontDeskBookingView = BookingView & { guestEmail: string | null };
+
+export type FrontDeskView = { date: CalendarDate; pending: FrontDeskBookingView[] };

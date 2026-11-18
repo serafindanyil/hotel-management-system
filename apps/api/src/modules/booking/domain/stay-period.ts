@@ -28,6 +28,11 @@ export class StayPeriod {
     return new StayPeriod(checkIn, checkOut);
   }
 
+  // Rebuilds a stored stay; its dates were checked when the booking was made.
+  static restore(checkIn: CalendarDate, checkOut: CalendarDate): StayPeriod {
+    return new StayPeriod(checkIn, checkOut);
+  }
+
   nights(): number {
     return this.checkIn.daysUntil(this.checkOut);
   }

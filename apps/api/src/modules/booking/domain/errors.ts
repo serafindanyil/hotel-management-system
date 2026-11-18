@@ -60,4 +60,18 @@ export class InvalidBookingStateError extends DomainError {
   constructor(readonly currentStatus: BookingStatus) {
     super(`This booking is ${currentStatus} and does not allow this action.`);
   }
+
+  override replyFields(): Record<string, unknown> {
+    return { currentStatus: this.currentStatus };
+  }
+}
+
+export class CancellationClosedError extends DomainError {
+  readonly code = 'RULE_VIOLATED';
+
+  constructor(readonly windowHours: number) {
+    super(
+      `Free cancellation ends ${windowHours} hours before check-in. Contact the hotel to cancel.`,
+    );
+  }
 }
