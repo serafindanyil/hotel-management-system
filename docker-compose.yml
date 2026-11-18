@@ -58,6 +58,7 @@ services:
       PHOTO_PUBLIC_BASE_URL: ${PHOTO_PUBLIC_BASE_URL:?set PHOTO_PUBLIC_BASE_URL in .env}
       PORT: 4000
       OPERATOR: ${OPERATOR:-}
+      HOTEL_TIME_ZONE: ${HOTEL_TIME_ZONE:-Europe/Kyiv}
     ports:
       - '127.0.0.1:4000:4000'
     depends_on:
