@@ -17,12 +17,6 @@ export const AMENITIES = [
   'BATHTUB',
 ] as const satisfies readonly Amenity[];
 
-export const ROOM_CATEGORY_LABELS = {
-  ECONOMY: 'Economy',
-  STANDARD: 'Standard',
-  LUXURY: 'Luxury',
-} as const satisfies Record<RoomCategory, string>;
-
 export const AMENITY_LABELS = {
   WIFI: 'Wi-Fi',
   AIR_CONDITIONING: 'Air conditioning',

@@ -3,6 +3,7 @@
 import type { RoomCategory } from '../types/room-types';
 import type { RoomCategoryFieldProps } from '../types/room-ui-props';
 
+import { ROOM_CATEGORY_LABELS } from '@/shared/config';
 import {
   FieldFrame,
   Select,
@@ -13,7 +14,7 @@ import {
 } from '@/shared/ui';
 
 import { ROOM_FORM_COPY } from '../config/room-copy';
-import { ROOM_CATEGORIES, ROOM_CATEGORY_LABELS } from '../config/room-labels';
+import { ROOM_CATEGORIES } from '../config/room-labels';
 
 const isRoomCategory = (value: string): value is RoomCategory =>
   ROOM_CATEGORIES.some((category) => category === value);

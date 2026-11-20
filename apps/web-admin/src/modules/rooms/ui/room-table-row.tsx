@@ -2,12 +2,11 @@ import type { RoomRowProps } from '../types/room-ui-props';
 
 import Link from 'next/link';
 
-import { buildRoomRoute } from '@/shared/config';
+import { buildRoomRoute, ROOM_CATEGORY_LABELS } from '@/shared/config';
 import { formatMoney } from '@/shared/lib';
 import { Button, TableCell, TableRow } from '@/shared/ui';
 
 import { ROOMS_COPY } from '../config/room-copy';
-import { ROOM_CATEGORY_LABELS } from '../config/room-labels';
 import { RoomStatusBadge } from './room-status-badge';
 import { RoomStatusButton } from './room-status-button';
 
