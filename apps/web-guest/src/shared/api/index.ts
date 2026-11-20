@@ -1,6 +1,11 @@
 export { ApiError } from './api-error';
 export { createQueryClient } from './create-query-client';
+export { hasApiStatus } from './has-api-status';
 export { setIdTokenSource } from './id-token';
+export { isConflictError } from './is-conflict-error';
+export { isNotFoundError } from './is-not-found-error';
 export { isRuleViolatedError } from './is-rule-violated-error';
+export { isUnauthorizedError } from './is-unauthorized-error';
 export { NetworkError } from './network-error';
 export { queryKeys } from './query-keys';
+export { readErrorMessage } from './read-error-message';
