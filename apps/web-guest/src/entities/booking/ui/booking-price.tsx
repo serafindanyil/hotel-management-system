@@ -4,10 +4,10 @@ import { formatMoney } from '@/shared/lib';
 import { Icon } from '@/shared/ui';
 
 import { BOOKING_COPY } from '../config/booking-copy';
-import { buildBookingQuote } from '../lib/build-booking-quote';
+import { buildPriceLines } from '../lib/build-price-lines';
 
 export const BookingPrice = ({ booking }: BookingPriceProps) => {
-  const quote = buildBookingQuote(booking);
+  const lines = buildPriceLines(booking);
   return (
     <section
       aria-label={BOOKING_COPY.priceHeading}
@@ -15,7 +15,7 @@ export const BookingPrice = ({ booking }: BookingPriceProps) => {
     >
       <h2 className="text-title-md font-medium text-primary-300">{BOOKING_COPY.priceHeading}</h2>
       <div className="flex flex-col gap-sm">
-        {quote.lines.map((line) => (
+        {lines.map((line) => (
           <div key={line.label} className="flex items-baseline justify-between gap-md text-body-lg text-neutral-400">
             <span>{`${line.label}: ${line.detail}`}</span>
             <span className="shrink-0 tabular-nums">{formatMoney(line.amountMinor)}</span>
@@ -25,7 +25,7 @@ export const BookingPrice = ({ booking }: BookingPriceProps) => {
       <div className="flex items-baseline justify-between gap-md border-t border-neutral-100 pt-md">
         <span className="text-title-md font-medium text-primary-300">{BOOKING_COPY.totalLabel}</span>
         <span className="font-price text-price-lg font-semibold text-primary-300 tabular-nums">
-          {formatMoney(quote.totalMinor)}
+          {formatMoney(booking.totalMinor)}
         </span>
       </div>
       <p className="flex items-center gap-xs text-body-md text-neutral-300">

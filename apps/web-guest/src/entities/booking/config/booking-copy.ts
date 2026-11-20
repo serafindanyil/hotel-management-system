@@ -1,5 +1,8 @@
 export const BOOKING_COPY = {
   roomLabel: 'Room',
+  roomWord: 'room',
+  guestSingular: 'guest',
+  guestPlural: 'guests',
   nightSingular: 'night',
   nightPlural: 'nights',
   timesSign: '×',

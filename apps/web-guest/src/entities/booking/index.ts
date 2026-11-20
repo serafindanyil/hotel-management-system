@@ -1,6 +1,5 @@
-export { getBooking, getBookings } from './api/get-bookings';
-export { buildBookingQuote } from './lib/build-booking-quote';
-export { buildStayQuote } from './lib/build-stay-quote';
+export { bookingQueryOptions, myBookingsQueryOptions } from './api/bookings-query-options';
+export { invalidateBookingViews } from './api/invalidate-booking-views';
 export { formatNightCount } from './lib/format-night-count';
 export { useBooking } from './model/use-booking';
 export { useBookings } from './model/use-bookings';
@@ -12,8 +11,7 @@ export type {
   BookingView,
   ChargeKind,
   ChargeUnit,
-  StayCharge,
-  StayQuote,
+  PriceLine,
 } from './types/booking-view';
 export { BookingCard } from './ui/booking-card';
 export { BookingPrice } from './ui/booking-price';

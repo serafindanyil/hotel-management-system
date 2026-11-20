@@ -1,6 +1,12 @@
 import type { BookingStatus, BookingStatusView } from '../types/booking-view';
 
 export const BOOKING_STATUS_VIEWS = {
+  PENDING: {
+    label: 'Waiting for confirmation',
+    icon: 'clock',
+    className: 'bg-secondary-200 text-neutral-400',
+    iconClassName: 'text-secondary-500',
+  },
   CONFIRMED: {
     label: 'Confirmed',
     icon: 'circleCheck',

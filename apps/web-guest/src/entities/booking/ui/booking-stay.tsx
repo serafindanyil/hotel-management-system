@@ -1,7 +1,6 @@
 import type { BookingStayProps } from '../types/booking-props';
 
 import { ROUTES } from '@/shared/config';
-import { countNights } from '@/shared/lib';
 import { Icon, RoomPhoto, TextLink } from '@/shared/ui';
 
 import { BOOKING_COPY, CHECK_IN_TIME, CHECK_OUT_TIME } from '../config/booking-copy';
@@ -12,7 +11,7 @@ import { BookingStayMoment } from './booking-stay-moment';
 const PHOTO_SIZES = '(min-width: 40rem) 260px, 100vw';
 
 export const BookingStay = ({ booking }: BookingStayProps) => {
-  const nights = formatNightCount(countNights(booking.checkIn, booking.checkOut));
+  const nights = formatNightCount(booking.nights);
   return (
     <section
       aria-label={booking.roomTitle}

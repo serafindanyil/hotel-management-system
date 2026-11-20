@@ -1,3 +1,17 @@
-import { getBookings } from '../api/get-bookings';
+import type { BookingsState } from '../types/booking-view';
 
-export const useBookings = () => ({ state: { bookings: getBookings() } });
+import { useQuery } from '@tanstack/react-query';
+
+import { myBookingsQueryOptions } from '../api/bookings-query-options';
+import { toBookingView } from '../lib/to-booking-view';
+
+export const useBookings = () => {
+  const { data, isPending, isError, refetch } = useQuery(myBookingsQueryOptions());
+  const state: BookingsState = {
+    bookings: data?.map(toBookingView) ?? [],
+    isPending,
+    isError,
+  };
+
+  return { state, actions: { retry: () => void refetch() } };
+};

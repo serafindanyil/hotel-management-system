@@ -17,8 +17,8 @@ export const BookingExtrasPills = ({ charges, className }: BookingExtrasPillsPro
         {BOOKING_COPY.noExtras}
       </li>
     )}
-    {charges.map(({ kind, label }) => (
-      <li key={kind} className={PILL_CLASS}>
+    {charges.map(({ id, kind, label }) => (
+      <li key={id} className={PILL_CLASS}>
         <Icon name={BOOKING_CHARGE_ICONS[kind]} className="size-4 text-primary-300" />
         {label}
       </li>

@@ -5,7 +5,7 @@ import { formatDayMonthTime, formatMoney, formatStayRange } from '@/shared/lib';
 import { Icon, RoomPhoto, TextLink } from '@/shared/ui';
 
 import { BOOKING_COPY } from '../config/booking-copy';
-import { buildBookingQuote } from '../lib/build-booking-quote';
+import { formatGuestCount } from '../lib/format-guest-count';
 import { formatNightCount } from '../lib/format-night-count';
 import { BookingCategoryChip } from './booking-category-chip';
 import { BookingExtrasPills } from './booking-extras-pills';
@@ -19,7 +19,6 @@ const formatChargeNames = (booking: BookingCardProps['booking']): string =>
   BOOKING_COPY.noExtras;
 
 export const BookingCard = ({ booking }: BookingCardProps) => {
-  const quote = buildBookingQuote(booking);
   const chargesIcon =
     booking.charges.length > 0 ? CHARGES_ICON_NAMES.withCharges : CHARGES_ICON_NAMES.withoutCharges;
 
@@ -44,8 +43,12 @@ export const BookingCard = ({ booking }: BookingCardProps) => {
             <p className="flex items-center gap-xs">
               <Icon name="calendar" className="size-5 text-primary-300" />
               <span>
-                {`${formatStayRange(booking.checkIn, booking.checkOut)}${BOOKING_COPY.nightsSeparator}${formatNightCount(quote.nights)}`}
+                {`${formatStayRange(booking.checkIn, booking.checkOut)}${BOOKING_COPY.nightsSeparator}${formatNightCount(booking.nights)}`}
               </span>
+            </p>
+            <p className="flex items-center gap-xs">
+              <Icon name="guests" className="size-5 text-primary-300" />
+              <span>{formatGuestCount(booking.guests)}</span>
             </p>
             <p className="hidden items-center gap-xs text-neutral-300 sm:flex">
               <Icon name={chargesIcon} className="size-5 text-primary-300" />
@@ -57,7 +60,7 @@ export const BookingCard = ({ booking }: BookingCardProps) => {
         <div className="flex flex-wrap items-center justify-between gap-x-lg gap-y-xs sm:flex-nowrap sm:border-t sm:border-neutral-100 sm:pt-md">
           <div className="contents sm:flex sm:flex-wrap sm:items-baseline sm:gap-x-lg sm:gap-y-xs">
             <span className="order-1 font-price text-price-md font-semibold text-primary-300 tabular-nums sm:order-none">
-              {`${BOOKING_COPY.totalLabel} ${formatMoney(quote.totalMinor)}`}
+              {`${BOOKING_COPY.totalLabel} ${formatMoney(booking.totalMinor)}`}
             </span>
             {booking.freeCancellationUntil && (
               <span className="order-3 w-full text-body-sm text-neutral-300 sm:order-none sm:w-auto">
