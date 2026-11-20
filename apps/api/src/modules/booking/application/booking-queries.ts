@@ -7,8 +7,8 @@ import { Injectable } from '@nestjs/common';
 import { GuestDirectory } from '../../identity/index.js';
 
 import { BookingRepository } from '../domain/booking-repository.js';
-import { BookingNotFoundError } from './booking-not-found-error.js';
 import { BookingViewAssembler } from './booking-view-assembler.js';
+import { loadVisibleBooking } from './load-booking.js';
 
 import { Clock } from '../../../shared/clock.js';
 
@@ -28,13 +28,7 @@ export class BookingQueries {
 
   // A guest who is not the owner gets the reply of a missing booking.
   async getOne(id: string, actor: Actor): Promise<BookingView> {
-    const booking = await this.bookings.findById(id);
-    if (booking === null) throw new BookingNotFoundError();
-    if (actor.role !== 'MANAGER' && booking.guestId !== actor.userId) {
-      throw new BookingNotFoundError();
-    }
-    const [view] = await this.views.assemble([booking]);
-    return view;
+    return this.views.assembleOne(await loadVisibleBooking(this.bookings, id, actor));
   }
 
   // The pending bookings that have not ended on the date (the hotel's today by default), with the

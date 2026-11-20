@@ -18,8 +18,6 @@ export interface BookingUnitOfWork {
 }
 
 export abstract class BookingRepository {
-  // Runs the work in one transaction. Throws RoomUnavailableError when the database refuses an
-  // overlapping stay, and BookingBusyError when a lock wait or the transaction runs too long.
   abstract findById(id: string): Promise<Booking | null>;
 
   // The guest's bookings, latest check-in first, then latest created first.
@@ -29,5 +27,7 @@ export abstract class BookingRepository {
   // created first.
   abstract findPendingEndingAfter(date: CalendarDate): Promise<Booking[]>;
 
+  // Runs the work in one transaction. Throws RoomUnavailableError when the database refuses an
+  // overlapping stay, and BookingBusyError when a lock wait or the transaction runs too long.
   abstract transaction<T>(work: (uow: BookingUnitOfWork) => Promise<T>): Promise<T>;
 }

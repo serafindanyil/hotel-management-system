@@ -83,10 +83,15 @@ export class Booking {
     this.startStatus = state.status();
   }
 
-  static createForGuest(input: NewBooking): Booking {
-    const { room, stay, services, quoted, actor, now } = input;
-    if (input.guests > room.capacity) throw new CapacityExceededError(room.number, room.capacity);
-    const quote = calculator.price(
+  // The price of a stay in a room with the chosen extras; refuses more guests than the room holds.
+  static priceStay(
+    room: BookableRoom,
+    stay: StayPeriod,
+    services: readonly BookableService[],
+    guests: number,
+  ): PriceQuote {
+    if (guests > room.capacity) throw new CapacityExceededError(room.number, room.capacity);
+    return calculator.price(
       room.nightlyPrice,
       stay,
       services.map((service) => ({
@@ -96,6 +101,11 @@ export class Booking {
         unitPrice: service.price,
       })),
     );
+  }
+
+  static createForGuest(input: NewBooking): Booking {
+    const { room, stay, services, quoted, actor, now } = input;
+    const quote = Booking.priceStay(room, stay, services, input.guests);
     if (!matchesQuote(quote, quoted)) throw new QuotedPriceChangedError();
     const booking = new Booking(
       input.id,
@@ -141,6 +151,11 @@ export class Booking {
   // The status the booking had when it was created or loaded; a save expects the stored row to hold it.
   get expectedStatus(): BookingStatus {
     return this.startStatus;
+  }
+
+  // The owner and a manager may see the booking.
+  isVisibleTo(actor: Actor): boolean {
+    return actor.role === 'MANAGER' || this.guestId === actor.userId;
   }
 
   confirm(actor: Actor, today: CalendarDate, now: Date): void {

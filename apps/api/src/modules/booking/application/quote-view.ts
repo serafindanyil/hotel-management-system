@@ -1,12 +1,11 @@
 import type { Money } from '../../../shared/money.js';
-
-export type ServiceUnitView = 'PER_NIGHT' | 'PER_STAY';
+import type { ServiceUnit } from '../domain/service-pricing.js';
 
 export type QuoteLineView = {
   kind: 'ROOM' | 'SERVICE';
   serviceId: string | null;
   name: string;
-  unit: ServiceUnitView;
+  unit: ServiceUnit;
   quantity: number;
   unitPrice: Money;
   amount: Money;

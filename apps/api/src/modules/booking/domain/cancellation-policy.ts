@@ -11,6 +11,13 @@ export class CancellationPolicy {
     readonly timeZone: string,
   ) {}
 
+  static fromSettings(
+    settings: { cancellationWindowHours: number; checkInHour: number },
+    timeZone: string,
+  ): CancellationPolicy {
+    return new CancellationPolicy(settings.cancellationWindowHours, settings.checkInHour, timeZone);
+  }
+
   // The last instant the guest may cancel.
   deadline(checkIn: CalendarDate): Date {
     const checkInInstant = checkIn.atHour(this.checkInHour, this.timeZone);

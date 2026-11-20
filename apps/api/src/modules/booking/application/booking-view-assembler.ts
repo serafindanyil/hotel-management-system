@@ -27,6 +27,11 @@ export class BookingViewAssembler {
     private readonly clock: Clock,
   ) {}
 
+  async assembleOne(booking: Booking): Promise<BookingView> {
+    const [view] = await this.assemble([booking]);
+    return view;
+  }
+
   async assemble(bookings: readonly Booking[]): Promise<BookingView[]> {
     const rooms = indexById(await this.catalog.describeRooms(bookings.map((booking) => booking.roomId)));
     const services = indexById(
@@ -42,11 +47,7 @@ export class BookingViewAssembler {
   private async readPolicy(bookings: readonly Booking[]): Promise<CancellationPolicy | null> {
     if (!bookings.some((booking) => booking.status === 'CONFIRMED')) return null;
     const settings = await this.catalog.getSettings();
-    return new CancellationPolicy(
-      settings.cancellationWindowHours,
-      settings.checkInHour,
-      this.clock.timeZone,
-    );
+    return CancellationPolicy.fromSettings(settings, this.clock.timeZone);
   }
 
   private toView(
