@@ -1,73 +1,73 @@
-import type {
-  BookingConfirmation,
-  BookingExtraId,
-  BookingPanelController,
-} from '../types/booking-panel-view';
-
-import { useState } from 'react';
+import type { BookingOutcome, BookingPanelController } from '../types/booking-panel-view';
+import type { ChoiceParams } from '../types/booking-panel-props';
 
 import { isInvalidDateRange, useStayDates } from '@/features/search-dates';
-import { buildStayQuote } from '@/entities/booking';
-import { useSession } from '@/entities/user';
-import { countNights } from '@/shared/lib';
 
-import { getBookingExtras } from '../api/get-booking-extras';
-import { buildExtraGroups } from '../lib/build-extra-groups';
+import { buildChoiceKey } from '../lib/build-choice-key';
+import { buildQuoteRequest } from '../lib/build-quote-request';
+import { buildSignInHref } from '../lib/build-sign-in-href';
 import { isBookableRange } from '../lib/is-bookable-range';
-import { selectChosenCharges } from '../lib/select-chosen-charges';
-import { toggleExtraId } from '../lib/toggle-extra-id';
+import { selectOfferedIds } from '../lib/select-offered-ids';
+import { useBookingChoices } from './use-booking-choices';
+import { useBookingServices } from './use-booking-services';
+import { useBookingSubmit } from './use-booking-submit';
+import { useStayQuote } from './use-stay-quote';
 
-type UseBookingPanelOptions = { nightlyPriceMinor: number };
+type UseBookingPanelOptions = { roomId: string; capacity: number; choiceParams: ChoiceParams };
 
-const DEFAULT_EXTRA_IDS: readonly BookingExtraId[] = ['breakfast'];
-const SIGNED_IN_STATUS = 'signedIn';
+const isBlockedOutcome = (outcome: BookingOutcome | null): boolean =>
+  outcome?.kind === 'refused' && outcome.isBlocked;
 
 export const useBookingPanel = ({
-  nightlyPriceMinor,
+  roomId,
+  capacity,
+  choiceParams,
 }: UseBookingPanelOptions): BookingPanelController => {
-  const { status } = useSession();
   const { dates, setDates } = useStayDates();
-  const [selectedIds, setSelectedIds] = useState<readonly BookingExtraId[]>(DEFAULT_EXTRA_IDS);
-  const [confirmation, setConfirmation] = useState<BookingConfirmation | null>(null);
-
-  const extras = getBookingExtras();
-  const chosenCharges = selectChosenCharges(extras, selectedIds);
+  const choices = useBookingChoices({ capacity, choiceParams });
+  const services = useBookingServices();
+  const { guests } = choices.state;
+  const selectedIds = selectOfferedIds(choices.state.selectedIds, services.services);
   const canBook = isBookableRange(dates);
-  const quote = canBook
-    ? buildStayQuote({
-        nights: countNights(dates.checkIn, dates.checkOut),
-        nightlyPriceMinor,
-        charges: chosenCharges,
-      })
-    : null;
-
-  const handleExtraToggle = (extraId: BookingExtraId): void =>
-    setSelectedIds((previous) => toggleExtraId(previous, extraId));
-
-  const handleBookNow = (): void => {
-    if (!quote || status !== SIGNED_IN_STATUS) return;
-    setConfirmation({
-      dates,
-      extraLabels: chosenCharges.map(({ label }) => label),
-      quote,
-    });
-  };
+  const request = buildQuoteRequest({ roomId, dates, guests, serviceIds: selectedIds });
+  const quote = useStayQuote({ request, isEnabled: canBook && !services.state.isPending });
+  const submit = useBookingSubmit({
+    quote: quote.state.quote,
+    choiceKey: buildChoiceKey(request),
+    signInHref: buildSignInHref({ roomId, guests, serviceIds: selectedIds }),
+    refetchQuote: quote.actions.refetchQuote,
+  });
+  const { outcome, isSubmitting, isSessionPending } = submit.state;
 
   return {
     state: {
       dates,
-      extraGroups: buildExtraGroups(extras),
-      selectedIds,
-      quote,
-      canBook,
       isRangeInvalid: isInvalidDateRange(dates),
-      isSignedIn: status === SIGNED_IN_STATUS,
-      confirmation,
+      canBook,
+      guests,
+      capacity,
+      services: services.state,
+      selectedIds,
+      quote: {
+        ...quote.state,
+        isLoading: quote.state.isLoading || (canBook && services.state.isPending),
+      },
+      outcome,
+      isBookDisabled:
+        quote.state.quote === null ||
+        quote.state.isUpdating ||
+        isSubmitting ||
+        isSessionPending ||
+        isBlockedOutcome(outcome),
+      isSubmitting,
     },
     actions: {
       handleDatesChange: setDates,
-      handleExtraToggle,
-      handleBookNow,
+      handleGuestsChange: choices.actions.handleGuestsChange,
+      handleServiceToggle: choices.actions.handleServiceToggle,
+      handleServicesRetry: services.actions.retry,
+      handleQuoteRetry: quote.actions.retry,
+      handleBookNow: submit.actions.handleBookNow,
     },
   };
 };

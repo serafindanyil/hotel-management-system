@@ -1,10 +1,12 @@
 import type { BookingDatesProps } from '../types/booking-panel-props';
 
 import { DateRangeMessage, StayDatesField } from '@/features/search-dates';
+import { FieldMessage, Icon } from '@/shared/ui';
 
 export const BookingDates = ({
   dates,
   isRangeInvalid,
+  ruleMessage,
   onDatesChange,
   fieldRef,
 }: BookingDatesProps) => (
@@ -12,9 +14,16 @@ export const BookingDates = ({
     <StayDatesField
       dates={dates}
       onChange={onDatesChange}
-      isInvalid={isRangeInvalid}
+      isInvalid={isRangeInvalid || ruleMessage !== null}
       buttonRef={fieldRef}
     />
-    <DateRangeMessage isInvalid={isRangeInvalid} />
+    {ruleMessage ? (
+      <FieldMessage className="flex items-center gap-xs">
+        <Icon name="error" className="size-4 shrink-0" />
+        {ruleMessage}
+      </FieldMessage>
+    ) : (
+      <DateRangeMessage isInvalid={isRangeInvalid} />
+    )}
   </div>
 );

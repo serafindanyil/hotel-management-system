@@ -1,39 +1,64 @@
 import type { SearchDates } from '@/features/search-dates';
 
-import type { StayCharge, StayQuote } from '@/entities/booking';
+import type { QuoteResponse, ServiceResponse } from '@/shared/types';
 
-export type BookingExtraId = 'breakfast' | 'dinner' | 'shuttle' | 'spa';
+export type ServiceKind = ServiceResponse['kind'];
 
-export type ExtraGroupKey = 'meals' | 'shuttle' | 'spa';
+export type ServiceUnit = ServiceResponse['unit'];
 
-export type BookingExtraOption = StayCharge & { id: BookingExtraId; group: ExtraGroupKey };
-
-export type BookingExtraGroup = {
-  key: ExtraGroupKey;
+export type ServiceGroup = {
+  kind: ServiceKind;
   label: string;
-  extras: readonly BookingExtraOption[];
+  services: readonly ServiceResponse[];
 };
 
-export type BookingConfirmation = {
-  dates: SearchDates;
-  extraLabels: readonly string[];
-  quote: StayQuote;
+export type ServicesState = {
+  groups: readonly ServiceGroup[];
+  isPending: boolean;
+  isError: boolean;
 };
+
+export type QuoteState = {
+  quote: QuoteResponse | null;
+  isLoading: boolean;
+  isUpdating: boolean;
+  isError: boolean;
+  ruleMessage: string | null;
+};
+
+export type BookingOutcome =
+  | { kind: 'taken' }
+  | { kind: 'held'; bookingId: string }
+  | { kind: 'retry'; message: string }
+  | { kind: 'refused'; message: string; isBlocked: boolean };
+
+export type OutcomeOf<TKind extends BookingOutcome['kind']> = Extract<
+  BookingOutcome,
+  { kind: TKind }
+>;
+
+export type FailureResolution = BookingOutcome | { kind: 'signIn' };
 
 export type BookingPanelState = {
   dates: SearchDates;
-  extraGroups: readonly BookingExtraGroup[];
-  selectedIds: readonly BookingExtraId[];
-  quote: StayQuote | null;
-  canBook: boolean;
   isRangeInvalid: boolean;
-  isSignedIn: boolean;
-  confirmation: BookingConfirmation | null;
+  canBook: boolean;
+  guests: number;
+  capacity: number;
+  services: ServicesState;
+  selectedIds: readonly string[];
+  quote: QuoteState;
+  outcome: BookingOutcome | null;
+  isBookDisabled: boolean;
+  isSubmitting: boolean;
 };
 
 export type BookingPanelActions = {
   handleDatesChange: (dates: SearchDates) => void;
-  handleExtraToggle: (extraId: BookingExtraId) => void;
+  handleGuestsChange: (guests: number) => void;
+  handleServiceToggle: (serviceId: string) => void;
+  handleServicesRetry: () => void;
+  handleQuoteRetry: () => void;
   handleBookNow: () => void;
 };
 

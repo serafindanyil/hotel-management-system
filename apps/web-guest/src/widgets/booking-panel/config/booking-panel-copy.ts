@@ -1,14 +1,17 @@
-import type { ChargeUnit } from '@/entities/booking';
-
-import type { ExtraGroupKey } from '../types/booking-panel-view';
+import type { ServiceKind, ServiceUnit } from '../types/booking-panel-view';
 
 export const BOOKING_PANEL_ID = 'booking-panel';
 
 export const BOOKING_PANEL_COPY = {
   panelLabel: 'Booking summary',
   extrasHeading: 'Extras',
+  guestsLabel: 'Guests',
+  guestsDecrease: 'Fewer guests',
+  guestsIncrease: 'More guests',
   priceHeading: 'Price',
   chooseDates: 'Choose your dates to see the total.',
+  fixChoices: 'Change your choices to see the total.',
+  updating: 'Updating…',
   totalLabel: 'Total',
   bookNow: 'Book now',
   mobileBook: 'Book',
@@ -20,20 +23,29 @@ export const BOOKING_PANEL_COPY = {
   cancellationSuffix: 'before check-in.',
   hourSingular: 'hour',
   hourPlural: 'hours',
-  confirmedHeading: 'Your booking is confirmed',
-  referenceLabel: 'Booking reference',
-  extrasSummaryPrefix: 'Extras:',
-  noExtrasSummary: 'No extras',
-  payNotePrefix: 'Pay at the hotel when you arrive. Check-in from',
-  goToBookings: 'Go to my bookings',
+  servicesError: 'We could not load the extras.',
+  quoteError: 'We could not calculate the price.',
+  tryAgain: 'Try again',
+  heldRoom: 'You already hold this room for these dates',
+  viewHeldBooking: 'View your booking',
+  takenRoom: 'This room was just taken for these dates',
+  seeFreeRooms: 'See rooms for these dates',
+  genericError: 'Something went wrong. Please try again.',
 } as const;
 
-export const EXTRA_UNIT_LABELS = { night: 'night', stay: 'stay' } as const satisfies Record<ChargeUnit, string>;
+export const SERVICE_UNIT_LABELS = {
+  PER_NIGHT: 'night',
+  PER_STAY: 'stay',
+} as const satisfies Record<ServiceUnit, string>;
 
-export const EXTRA_GROUP_KEYS = ['meals', 'shuttle', 'spa'] as const satisfies readonly ExtraGroupKey[];
+export const SERVICE_GROUP_KINDS = [
+  'MEALS',
+  'TRANSFER',
+  'SPA',
+] as const satisfies readonly ServiceKind[];
 
-export const EXTRA_GROUP_LABELS = {
-  meals: 'Meals',
-  shuttle: 'Shuttle',
-  spa: 'Spa',
-} as const satisfies Record<ExtraGroupKey, string>;
+export const SERVICE_GROUP_LABELS = {
+  MEALS: 'Meals',
+  TRANSFER: 'Shuttle',
+  SPA: 'Spa',
+} as const satisfies Record<ServiceKind, string>;

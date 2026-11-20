@@ -1,11 +1,11 @@
-import type { BookingExtraOption } from '../types/booking-panel-view';
+import type { ServiceResponse } from '@/shared/types';
 
 import { formatMoney } from '@/shared/lib';
 
-import { EXTRA_UNIT_LABELS } from '../config/booking-panel-copy';
+import { SERVICE_UNIT_LABELS } from '../config/booking-panel-copy';
 
 export const buildExtraPriceLabel = ({
+  price,
   unit,
-  unitPriceMinor,
-}: Pick<BookingExtraOption, 'unit' | 'unitPriceMinor'>): string =>
-  `${formatMoney(unitPriceMinor)} / ${EXTRA_UNIT_LABELS[unit]}`;
+}: Pick<ServiceResponse, 'price' | 'unit'>): string =>
+  `${formatMoney(price.amountMinor)} / ${SERVICE_UNIT_LABELS[unit]}`;

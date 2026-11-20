@@ -2,45 +2,54 @@ import type { BookingFormProps } from '../types/booking-panel-props';
 
 import { useRef } from 'react';
 
-import { Icon, Price } from '@/shared/ui';
+import { Icon } from '@/shared/ui';
 
 import { BOOKING_PANEL_COPY } from '../config/booking-panel-copy';
 import { BookNowAction } from './book-now-action';
 import { BookingDates } from './booking-dates';
 import { BookingExtras } from './booking-extras';
+import { BookingGuests } from './booking-guests';
+import { BookingOutcomeMessage } from './booking-outcome-message';
 import { CancellationNote } from './cancellation-note';
+import { NightlyPrice } from './nightly-price';
 import { PriceBreakdown } from './price-breakdown';
 
-export const BookingForm = ({ controller, nightlyPriceMinor, signInHref }: BookingFormProps) => {
+export const BookingForm = ({ controller, nightlyPriceMinor }: BookingFormProps) => {
   const { state, actions } = controller;
   const stayFieldRef = useRef<HTMLButtonElement>(null);
   const handleChooseDates = (): void => stayFieldRef.current?.click();
 
   return (
     <>
-      <p className="flex items-baseline gap-xs border-b border-neutral-100 pb-md font-price text-price-lg font-medium tabular-nums text-neutral-400">
-        <Price amountMinor={nightlyPriceMinor} />
-        <span className="font-body text-body-md font-normal text-neutral-300">
-          {BOOKING_PANEL_COPY.perNight}
-        </span>
-      </p>
+      <NightlyPrice nightlyPriceMinor={nightlyPriceMinor} />
       <BookingDates
         dates={state.dates}
         isRangeInvalid={state.isRangeInvalid}
+        ruleMessage={state.quote.ruleMessage}
         onDatesChange={actions.handleDatesChange}
         fieldRef={stayFieldRef}
       />
-      <BookingExtras
-        groups={state.extraGroups}
-        selectedIds={state.selectedIds}
-        onToggle={actions.handleExtraToggle}
+      <BookingGuests
+        guests={state.guests}
+        capacity={state.capacity}
+        onChange={actions.handleGuestsChange}
       />
-      <PriceBreakdown quote={state.quote} />
+      <BookingExtras
+        services={state.services}
+        selectedIds={state.selectedIds}
+        onToggle={actions.handleServiceToggle}
+        onRetry={actions.handleServicesRetry}
+      />
+      <PriceBreakdown
+        state={state.quote}
+        canBook={state.canBook}
+        onRetry={actions.handleQuoteRetry}
+      />
       <div className="flex flex-col gap-sm">
         <BookNowAction
           canBook={state.canBook}
-          isSignedIn={state.isSignedIn}
-          signInHref={signInHref}
+          isDisabled={state.isBookDisabled}
+          isSubmitting={state.isSubmitting}
           onBook={actions.handleBookNow}
           onChooseDates={handleChooseDates}
         />
@@ -51,6 +60,11 @@ export const BookingForm = ({ controller, nightlyPriceMinor, signInHref }: Booki
             <CancellationNote />
           </div>
         </div>
+        <BookingOutcomeMessage
+          outcome={state.outcome}
+          dates={state.dates}
+          onRetry={actions.handleBookNow}
+        />
       </div>
     </>
   );

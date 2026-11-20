@@ -44,7 +44,7 @@ export const RoomDetailsPage = async ({ roomId }: RoomDetailsPageProps) => {
           </div>
         </div>
         <div className="px-margin-sm pt-lg lg:sticky lg:top-24 lg:w-booking-panel lg:shrink-0 lg:px-0 lg:pt-0">
-          <BookingPanel roomId={roomId} title={title} nightlyPrice={room.nightlyPrice} />
+          <BookingPanel roomId={roomId} nightlyPrice={room.nightlyPrice} capacity={room.capacity} />
         </div>
       </div>
     </main>
