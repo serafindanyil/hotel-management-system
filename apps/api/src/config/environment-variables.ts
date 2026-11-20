@@ -19,13 +19,21 @@ const MAX_PORT = 65_535;
 const PRIVATE_KEY_PATTERN = /^-----BEGIN PRIVATE KEY-----(?:\\n|\s)+[A-Za-z0-9+/]{64}/;
 const ORIGIN_LIST_PATTERN = /^https?:\/\/[^\s,]+(\s*,\s*https?:\/\/[^\s,]+)*$/;
 
+// Intl.supportedValuesOf lists only canonical ICU names and misses aliases such as Europe/Kyiv,
+// so the zone is probed by building a formatter, which throws a RangeError for an unknown name.
+const isKnownTimeZone = (value: string): boolean => {
+  try {
+    new Intl.DateTimeFormat('en-US', { timeZone: value });
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 @ValidatorConstraint({ name: 'isTimeZoneName', async: false })
 class IsTimeZoneName implements ValidatorConstraintInterface {
   validate(value: unknown): boolean {
-    return (
-      typeof value === 'string' &&
-      (value === 'UTC' || Intl.supportedValuesOf('timeZone').includes(value))
-    );
+    return typeof value === 'string' && (value === 'UTC' || isKnownTimeZone(value));
   }
 
   defaultMessage(): string {
