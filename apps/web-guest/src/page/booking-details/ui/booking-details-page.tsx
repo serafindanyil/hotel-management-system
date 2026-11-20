@@ -3,16 +3,21 @@
 import type { BookingDetailsPageProps } from '../types/booking-details-page-props';
 
 import { BookingPrice, BookingStatusBadge, BookingStay, useBooking } from '@/entities/booking';
+import { canCancelBooking } from '@/features/cancel-booking';
 import { ROUTES } from '@/shared/config';
 import { Button, Icon, TextLink } from '@/shared/ui';
 
 import { BOOKING_DETAILS_PAGE_COPY as COPY } from '../config/booking-details-page-copy';
 
+import { BookingDetailsError } from './booking-details-error';
+import { BookingDetailsSkeleton } from './booking-details-skeleton';
 import { ManageStayPanel } from './manage-stay-panel';
 
-export const BookingDetailsPage = ({ bookingId }: BookingDetailsPageProps) => {
-  const { state } = useBooking(bookingId);
-  if (!state.booking) return null;
+export const BookingDetailsPage = ({ bookingId, notFoundView }: BookingDetailsPageProps) => {
+  const { state, actions } = useBooking(bookingId);
+  if (state.isNotFound) return notFoundView;
+  if (state.isPending) return <BookingDetailsSkeleton />;
+  if (!state.booking) return <BookingDetailsError onRetry={actions.retry} />;
   const { booking } = state;
 
   return (
@@ -46,9 +51,9 @@ export const BookingDetailsPage = ({ bookingId }: BookingDetailsPageProps) => {
           <div className="lg:col-span-8 lg:col-start-1">
             <BookingStay booking={booking} />
           </div>
-          {booking.status === 'CONFIRMED' && (
+          {canCancelBooking(booking.status) && (
             <div className="lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1">
-              <ManageStayPanel freeCancellationUntil={booking.freeCancellationUntil} />
+              <ManageStayPanel booking={booking} />
             </div>
           )}
           <div className="lg:col-span-8 lg:col-start-1">
