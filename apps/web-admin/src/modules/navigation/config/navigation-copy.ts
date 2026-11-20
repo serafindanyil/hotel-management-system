@@ -6,6 +6,7 @@ export const NAVIGATION_COPY = {
 } as const;
 
 export const NAVIGATION_LINKS = [
+  { href: ROUTES.frontDesk, label: 'Front desk' },
   { href: ROUTES.rooms, label: 'Rooms' },
   { href: ROUTES.services, label: 'Services' },
   { href: ROUTES.settings, label: 'Settings' },
