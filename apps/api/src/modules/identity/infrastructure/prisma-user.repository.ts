@@ -21,8 +21,9 @@ const toDomain = (record: UserRecord): User =>
     displayName: record.displayName,
   });
 
-// The upsert resolves a second insert with the same firebaseUid into an update, so a unique
-// violation here comes from the email column.
+// The repository maps any unique violation to EmailTakenError. A concurrent first insert can raise
+// it on the email or on the firebaseUid; the sync handler tells a parallel first sync of the same
+// person apart by re-reading the record.
 const isUniqueViolation = (error: unknown): boolean =>
   error instanceof Prisma.PrismaClientKnownRequestError && error.code === UNIQUE_VIOLATION;
 
@@ -36,12 +37,13 @@ export class PrismaUserRepository implements UserRepository {
   }
 
   async save(user: User): Promise<User> {
-    const fields = { email: user.email?.value ?? null, displayName: user.displayName };
+    const email = user.email?.value ?? null;
     try {
       const record = await this.prisma.user.upsert({
         where: { firebaseUid: user.firebaseUid },
-        create: { id: user.id, firebaseUid: user.firebaseUid, ...fields },
-        update: fields,
+        create: { id: user.id, firebaseUid: user.firebaseUid, email, displayName: user.displayName },
+        // A user without a name never overwrites a name a parallel first sync stored.
+        update: user.displayName === null ? { email } : { email, displayName: user.displayName },
       });
       return toDomain(record);
     } catch (error) {

@@ -46,13 +46,15 @@ export class User {
     return this.currentDisplayName;
   }
 
-  // Applies the token's email and name; reports whether anything changed, so sync writes only then.
+  // Applies the token's email, and its name when it carries one; reports whether anything changed,
+  // so sync writes only then. A token without a name leaves the stored name as it is.
   syncFrom(identity: VerifiedIdentity): boolean {
     const email = storedEmailOf(identity);
+    const displayName = identity.displayName ?? this.currentDisplayName;
     const changed =
-      !isSameEmail(this.currentEmail, email) || this.currentDisplayName !== identity.displayName;
+      !isSameEmail(this.currentEmail, email) || this.currentDisplayName !== displayName;
     this.currentEmail = email;
-    this.currentDisplayName = identity.displayName;
+    this.currentDisplayName = displayName;
     return changed;
   }
 }
