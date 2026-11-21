@@ -321,6 +321,60 @@ export const BonusResponse = z.object({
 });
 export type BonusResponse = z.infer<typeof BonusResponse>;
 
+export const OccupancyFiguresResponse = z.object({
+  roomNightsHeld: z.number(),
+  roomNightsOffered: z.number(),
+  rate: z.number(),
+});
+export type OccupancyFiguresResponse = z.infer<typeof OccupancyFiguresResponse>;
+
+export const CategoryOccupancyResponse = z.object({
+  roomNightsHeld: z.number(),
+  roomNightsOffered: z.number(),
+  rate: z.number(),
+  category: z.enum(['ECONOMY', 'STANDARD', 'LUXURY']),
+});
+export type CategoryOccupancyResponse = z.infer<typeof CategoryOccupancyResponse>;
+
+export const DayOccupancyResponse = z.object({
+  roomNightsHeld: z.number(),
+  roomNightsOffered: z.number(),
+  rate: z.number(),
+  date: z.string(),
+});
+export type DayOccupancyResponse = z.infer<typeof DayOccupancyResponse>;
+
+export const OccupancyReportResponse = z.object({
+  from: z.string(),
+  to: z.string(),
+  overall: OccupancyFiguresResponse,
+  byCategory: z.array(CategoryOccupancyResponse),
+  byDay: z.array(DayOccupancyResponse),
+});
+export type OccupancyReportResponse = z.infer<typeof OccupancyReportResponse>;
+
+export const CategoryPopularityResponse = z.object({
+  category: z.enum(['ECONOMY', 'STANDARD', 'LUXURY']),
+  bookings: z.number(),
+  nights: z.number(),
+});
+export type CategoryPopularityResponse = z.infer<typeof CategoryPopularityResponse>;
+
+export const MonthlyRevenueResponse = z.object({ month: z.number(), revenue: MoneyResponse });
+export type MonthlyRevenueResponse = z.infer<typeof MonthlyRevenueResponse>;
+
+export const RegularClientResponse = z.object({
+  guestId: z.string(),
+  name: z.string(),
+  email: z.string().nullable(),
+  stays: z.number(),
+  nights: z.number(),
+  totalSpent: MoneyResponse,
+  bonusPoints: z.number(),
+  lastStayDate: z.string(),
+});
+export type RegularClientResponse = z.infer<typeof RegularClientResponse>;
+
 export const HealthStatus = z.enum(['ok', 'unavailable']);
 export type HealthStatus = z.infer<typeof HealthStatus>;
 
@@ -635,6 +689,88 @@ export const quotesQuoteMutationOptions = () =>
   mutationOptions({
     mutationFn: (input: EndpointInput<typeof quotesQuoteEndpoint>) =>
       callEndpoint(quotesQuoteEndpoint, input),
+  });
+
+const reportsCategoryPopularityEndpoint = {
+  method: 'get',
+  path: '/api/v1/reports/category-popularity',
+  requestFormat: 'json',
+  queryParams: ['from', 'to'],
+  input: z.object({ from: z.string(), to: z.string() }),
+  response: z.array(CategoryPopularityResponse),
+} satisfies Endpoint;
+
+export const reportsCategoryPopularity = (
+  ...args: EndpointArgs<typeof reportsCategoryPopularityEndpoint>
+) => callEndpoint(reportsCategoryPopularityEndpoint, ...args);
+
+export const reportsCategoryPopularityQueryOptions = (
+  ...[input]: EndpointInputArgs<typeof reportsCategoryPopularityEndpoint>
+) =>
+  queryOptions({
+    queryKey: queryKeys.endpoint('reportsCategoryPopularity', input),
+    queryFn: ({ signal }) => callEndpoint(reportsCategoryPopularityEndpoint, input, { signal }),
+  });
+
+const reportsOccupancyEndpoint = {
+  method: 'get',
+  path: '/api/v1/reports/occupancy',
+  requestFormat: 'json',
+  queryParams: ['from', 'to'],
+  input: z.object({ from: z.string(), to: z.string() }),
+  response: OccupancyReportResponse,
+} satisfies Endpoint;
+
+export const reportsOccupancy = (...args: EndpointArgs<typeof reportsOccupancyEndpoint>) =>
+  callEndpoint(reportsOccupancyEndpoint, ...args);
+
+export const reportsOccupancyQueryOptions = (
+  ...[input]: EndpointInputArgs<typeof reportsOccupancyEndpoint>
+) =>
+  queryOptions({
+    queryKey: queryKeys.endpoint('reportsOccupancy', input),
+    queryFn: ({ signal }) => callEndpoint(reportsOccupancyEndpoint, input, { signal }),
+  });
+
+const reportsRegularClientsEndpoint = {
+  method: 'get',
+  path: '/api/v1/reports/regular-clients',
+  requestFormat: 'json',
+  queryParams: [],
+  input: z.object({}),
+  response: z.array(RegularClientResponse),
+} satisfies Endpoint;
+
+export const reportsRegularClients = (
+  ...args: EndpointArgs<typeof reportsRegularClientsEndpoint>
+) => callEndpoint(reportsRegularClientsEndpoint, ...args);
+
+export const reportsRegularClientsQueryOptions = (
+  ...[input]: EndpointInputArgs<typeof reportsRegularClientsEndpoint>
+) =>
+  queryOptions({
+    queryKey: queryKeys.endpoint('reportsRegularClients', input),
+    queryFn: ({ signal }) => callEndpoint(reportsRegularClientsEndpoint, input, { signal }),
+  });
+
+const reportsRevenueEndpoint = {
+  method: 'get',
+  path: '/api/v1/reports/revenue',
+  requestFormat: 'json',
+  queryParams: ['year'],
+  input: z.object({ year: z.number().int().gte(2000).lte(2100) }),
+  response: z.array(MonthlyRevenueResponse),
+} satisfies Endpoint;
+
+export const reportsRevenue = (...args: EndpointArgs<typeof reportsRevenueEndpoint>) =>
+  callEndpoint(reportsRevenueEndpoint, ...args);
+
+export const reportsRevenueQueryOptions = (
+  ...[input]: EndpointInputArgs<typeof reportsRevenueEndpoint>
+) =>
+  queryOptions({
+    queryKey: queryKeys.endpoint('reportsRevenue', input),
+    queryFn: ({ signal }) => callEndpoint(reportsRevenueEndpoint, input, { signal }),
   });
 
 const roomsListEndpoint = {
