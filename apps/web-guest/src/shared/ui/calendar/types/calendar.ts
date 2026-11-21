@@ -1,8 +1,8 @@
 export type ViewedMonth = { year: number; month: number };
 
-export type MonthCell = { iso: string; day: number; isOutside: boolean };
+export type DayStateKey = 'selected' | 'range' | 'blocked' | 'outside' | 'current';
 
-export type DayState = 'selected' | 'range' | 'disabled' | 'outside' | 'current';
+export type MonthLimits = { first: ViewedMonth; last: ViewedMonth };
 
 export type CalendarDayRules = {
   isDisabled: (iso: string) => boolean;
@@ -12,7 +12,9 @@ export type CalendarDayRules = {
 
 export type CalendarGridProps = CalendarDayRules & {
   viewedMonth: ViewedMonth;
+  monthLimits: MonthLimits;
   onDayClick: (iso: string) => void;
+  onMonthShift: (delta: number) => void;
 };
 
 export type CalendarMonthArrowsProps = {

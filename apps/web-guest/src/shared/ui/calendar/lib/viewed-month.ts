@@ -20,3 +20,6 @@ const toMonthIndex = ({ year, month }: ViewedMonth): number => year * MONTHS_PER
 
 export const isMonthBefore = (month: ViewedMonth, other: ViewedMonth): boolean =>
   toMonthIndex(month) < toMonthIndex(other);
+
+export const countMonthsBetween = (from: ViewedMonth, to: ViewedMonth): number =>
+  toMonthIndex(to) - toMonthIndex(from);

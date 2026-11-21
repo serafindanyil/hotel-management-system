@@ -1,5 +1,5 @@
 export type { ButtonProps } from './button';
-export type { CalendarDayRules, ViewedMonth } from './calendar';
+export type { CalendarDayRules, MonthLimits, ViewedMonth } from './calendar';
 export type { IconName } from './icon';
 
 export { Alert } from './alert';
@@ -8,7 +8,6 @@ export { Button } from './button';
 export {
   CalendarGrid,
   CalendarMonthArrows,
-  CalendarWeekdays,
   formatMonthTitle,
   isMonthBefore,
   shiftViewedMonth,

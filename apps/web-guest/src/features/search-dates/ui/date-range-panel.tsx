@@ -4,7 +4,6 @@ import { cn } from '@/shared/lib';
 import {
   CalendarGrid,
   CalendarMonthArrows,
-  CalendarWeekdays,
   formatMonthTitle,
   Icon,
   isMonthBefore,
@@ -13,7 +12,7 @@ import {
 
 import { SEARCH_DATES_COPY as COPY } from '../config/search-dates-copy';
 import { buildRangeDayRules } from '../lib/build-range-day-rules';
-import { isLastViewableMonth } from '../lib/viewed-month';
+import { isLastViewableMonth, resolveLastMonth } from '../lib/viewed-month';
 import { MonthYearList } from './month-year-list';
 
 const PANEL_CLASS =
@@ -39,6 +38,7 @@ export const DateRangePanel = ({
   const { state, actions } = controller;
   const todayMonth = toViewedMonth(state.today);
   const isCurrentMonthViewed = !isMonthBefore(todayMonth, state.viewedMonth);
+  const monthLimits = { first: todayMonth, last: resolveLastMonth(todayMonth) };
   const isLastMonthViewed = isLastViewableMonth(state.viewedMonth, todayMonth);
 
   return (
@@ -75,11 +75,12 @@ export const DateRangePanel = ({
         />
       ) : (
         <>
-          <CalendarWeekdays />
           <CalendarGrid
             {...buildRangeDayRules(dates, state.today)}
             viewedMonth={state.viewedMonth}
+            monthLimits={monthLimits}
             onDayClick={actions.handleDayClick}
+            onMonthShift={actions.handleMonthShift}
           />
           <div className="flex items-center justify-between border-t border-neutral-100 pt-xs">
             <button type="button" onClick={actions.handleClear} className={FOOTER_BUTTON_CLASS}>

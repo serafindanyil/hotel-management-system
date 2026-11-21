@@ -5,7 +5,6 @@ import {
   Button,
   CalendarGrid,
   CalendarMonthArrows,
-  CalendarWeekdays,
   Dialog,
   FieldMessage,
   formatMonthTitle,
@@ -40,11 +39,12 @@ export const ExtendStayDialog = ({ currentCheckOut, state, actions }: ExtendStay
             onShift={actions.handleMonthShift}
           />
         </div>
-        <CalendarWeekdays />
         <CalendarGrid
           {...state.dayRules}
           viewedMonth={state.viewedMonth}
+          monthLimits={state.monthLimits}
           onDayClick={actions.handleDayPick}
+          onMonthShift={actions.handleMonthShift}
         />
       </div>
     )}

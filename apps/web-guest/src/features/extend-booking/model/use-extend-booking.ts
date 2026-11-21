@@ -113,6 +113,7 @@ export const useExtendBooking = ({ booking, signInHref }: UseExtendBookingOption
     canConfirm: quote.summary !== null && (notice === null || notice.canRetry),
     pickedDate,
     viewedMonth: month.viewedMonth,
+    monthLimits: month.monthLimits,
     dayRules: buildDayRules(range, pickedDate),
     isPreviousDisabled: month.isPreviousDisabled,
     isNextDisabled: month.isNextDisabled,

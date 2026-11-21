@@ -1,5 +1,5 @@
 import type { BookingView } from '@/entities/booking';
-import type { CalendarDayRules, ViewedMonth } from '@/shared/ui';
+import type { CalendarDayRules, MonthLimits, ViewedMonth } from '@/shared/ui';
 
 export type ExtendBookingTarget = Pick<
   BookingView,
@@ -37,6 +37,7 @@ export type ExtendDialogState = {
   canConfirm: boolean;
   pickedDate: string;
   viewedMonth: ViewedMonth;
+  monthLimits: MonthLimits;
   dayRules: CalendarDayRules;
   isPreviousDisabled: boolean;
   isNextDisabled: boolean;

@@ -119,7 +119,6 @@ export const useDateRangePicker = ({
     }
     if (result.nextStep === step) return;
     setStep(result.nextStep);
-    focusField();
   };
 
   const handleMonthShift = (delta: number): void =>

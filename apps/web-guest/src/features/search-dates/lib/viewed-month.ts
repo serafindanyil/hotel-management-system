@@ -8,11 +8,13 @@ import { LAST_YEAR_OFFSET } from '../config/date-range-picker-config';
 
 const LAST_MONTH_INDEX = 11;
 
+export const resolveLastMonth = (todayMonth: ViewedMonth): ViewedMonth => ({
+  year: todayMonth.year + LAST_YEAR_OFFSET,
+  month: LAST_MONTH_INDEX,
+});
+
 export const isLastViewableMonth = (viewedMonth: ViewedMonth, todayMonth: ViewedMonth): boolean =>
-  !isMonthBefore(viewedMonth, {
-    year: todayMonth.year + LAST_YEAR_OFFSET,
-    month: LAST_MONTH_INDEX,
-  });
+  !isMonthBefore(viewedMonth, resolveLastMonth(todayMonth));
 
 export const resolveViewedMonth = (
   dates: SearchDates,
@@ -23,5 +25,7 @@ export const resolveViewedMonth = (
   const otherDate = step === 'checkIn' ? dates.checkOut : dates.checkIn;
   const todayMonth = toViewedMonth(todayIso);
   const candidate = toViewedMonth(ownDate || otherDate || todayIso);
-  return isMonthBefore(candidate, todayMonth) ? todayMonth : candidate;
+  const lastMonth = resolveLastMonth(todayMonth);
+  if (isMonthBefore(candidate, todayMonth)) return todayMonth;
+  return isMonthBefore(lastMonth, candidate) ? lastMonth : candidate;
 };
