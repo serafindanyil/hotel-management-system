@@ -20,3 +20,14 @@ export const loadVisibleBooking = async (
   if (!booking.isVisibleTo(actor)) throw new BookingNotFoundError();
   return booking;
 };
+
+// Only the guest who owns the booking may act on it; a manager and any other guest get the reply of a missing booking.
+export const loadOwnedBooking = async (
+  bookings: BookingRepository,
+  id: string,
+  actor: Actor,
+): Promise<Booking> => {
+  const booking = await loadBooking(bookings, id);
+  if (booking.guestId !== actor.userId) throw new BookingNotFoundError();
+  return booking;
+};

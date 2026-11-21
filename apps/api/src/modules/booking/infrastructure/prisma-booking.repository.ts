@@ -43,6 +43,7 @@ const toBooking = (record: BookingRecord): Booking =>
     total: Money.ofMinor(record.totalMinor),
     createdAt: record.createdAt,
     status: record.status,
+    checkedOutAt: record.checkedOutAt,
   });
 
 const toHistoryRow = (entry: HistoryEntry) => ({
@@ -92,13 +93,32 @@ class PrismaBookingUnitOfWork implements BookingUnitOfWork {
 
   async update(booking: Booking, expectedStatus: BookingStatus): Promise<void> {
     const { count } = await this.tx.booking.updateMany({
-      where: { id: booking.id, status: expectedStatus, checkOut: booking.stay.checkOut.toDate() },
-      data: { status: booking.status },
+      where: {
+        id: booking.id,
+        status: expectedStatus,
+        checkOut: booking.expectedCheckOut.toDate(),
+      },
+      data: {
+        status: booking.status,
+        checkOut: booking.stay.checkOut.toDate(),
+        totalMinor: booking.total.amountMinor,
+        checkedOutAt: booking.checkedOutAt,
+      },
     });
     if (count === 0) throw await this.refusalFor(booking.id);
+    if (booking.stay.checkOut.isAfter(booking.expectedCheckOut)) await this.updateLineAmounts(booking);
     await this.tx.bookingHistory.createMany({
       data: booking.pullHistory().map((entry) => ({ ...toHistoryRow(entry), bookingId: booking.id })),
     });
+  }
+
+  private async updateLineAmounts(booking: Booking): Promise<void> {
+    for (const line of booking.lines) {
+      await this.tx.bookingServiceLine.updateMany({
+        where: { bookingId: booking.id, serviceId: line.serviceId },
+        data: { amountMinor: line.amount.amountMinor },
+      });
+    }
   }
 
   private async refusalFor(id: string): Promise<BookingNotFoundError | InvalidBookingStateError> {
@@ -116,6 +136,18 @@ export class PrismaBookingRepository implements BookingRepository {
     return record === null ? null : toBooking(record);
   }
 
+  async historyOf(bookingId: string): Promise<HistoryEntry[]> {
+    const rows = await this.prisma.bookingHistory.findMany({
+      where: { bookingId },
+      orderBy: { at: 'asc' },
+    });
+    return rows.map((row) => ({
+      action: row.action,
+      actor: { userId: row.actorId, role: row.actorRole },
+      at: row.at,
+    }));
+  }
+
   async findForGuest(guestId: string): Promise<Booking[]> {
     const records = await this.prisma.booking.findMany({
       where: { guestId },
@@ -130,6 +162,33 @@ export class PrismaBookingRepository implements BookingRepository {
       where: { status: 'PENDING', checkOut: { gt: date.toDate() } },
       include: { lines: true },
       orderBy: [{ checkIn: 'asc' }, { createdAt: 'asc' }],
+    });
+    return records.map(toBooking);
+  }
+
+  async findArrivals(date: CalendarDate): Promise<Booking[]> {
+    const records = await this.prisma.booking.findMany({
+      where: { status: 'CONFIRMED', checkIn: { lte: date.toDate() }, checkOut: { gt: date.toDate() } },
+      include: { lines: true },
+      orderBy: [{ checkIn: 'asc' }, { createdAt: 'asc' }],
+    });
+    return records.map(toBooking);
+  }
+
+  async findInHouse(date: CalendarDate): Promise<Booking[]> {
+    const records = await this.prisma.booking.findMany({
+      where: { status: 'CHECKED_IN', checkOut: { gt: date.toDate() } },
+      include: { lines: true },
+      orderBy: [{ checkOut: 'asc' }, { createdAt: 'asc' }],
+    });
+    return records.map(toBooking);
+  }
+
+  async findDepartures(date: CalendarDate): Promise<Booking[]> {
+    const records = await this.prisma.booking.findMany({
+      where: { status: 'CHECKED_IN', checkOut: { lte: date.toDate() } },
+      include: { lines: true },
+      orderBy: [{ checkOut: 'asc' }, { createdAt: 'asc' }],
     });
     return records.map(toBooking);
   }

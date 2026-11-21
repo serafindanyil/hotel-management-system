@@ -2,13 +2,14 @@ import type { CalendarDate } from '../../../shared/calendar-date.js';
 import type { Amenity, RoomCategory, RoomSummaryView } from '../../catalog/index.js';
 import type { Actor } from '../domain/booking-status.js';
 import type { QuotedPrice } from '../domain/booking.js';
-import type { PriceQuote } from '../domain/price-calculator.js';
+import type { NamedService, PriceQuote, PricedService } from '../domain/price-calculator.js';
 import type { BookingView } from './booking-view.js';
 import type { QuoteLineView, QuoteView } from './quote-view.js';
 
 import { randomUUID } from 'node:crypto';
 
 import { Injectable, Logger } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 
 import { CatalogFacade } from '../../catalog/index.js';
 
@@ -22,10 +23,11 @@ import {
   PendingLimitReachedError,
   RoomUnavailableError,
 } from '../domain/errors.js';
+import { GuestCheckedOut } from '../domain/guest-checked-out.js';
 import { StayPeriod } from '../domain/stay-period.js';
 import { AvailabilityQuery } from './availability-query.js';
 import { BookingViewAssembler } from './booking-view-assembler.js';
-import { loadBooking, loadVisibleBooking } from './load-booking.js';
+import { loadBooking, loadOwnedBooking, loadVisibleBooking } from './load-booking.js';
 
 import { Clock } from '../../../shared/clock.js';
 
@@ -49,7 +51,11 @@ export type QuoteInput = {
 
 export type CreateBookingInput = QuoteInput & { quoted: QuotedPrice };
 
-const toQuoteLines = (quote: PriceQuote, roomNumber: string): QuoteLineView[] => [
+const toQuoteLines = <S extends PricedService>(
+  quote: PriceQuote<S>,
+  roomNumber: string,
+  nameOf: (line: S) => string,
+): QuoteLineView[] => [
   {
     kind: 'ROOM',
     serviceId: null,
@@ -62,7 +68,7 @@ const toQuoteLines = (quote: PriceQuote, roomNumber: string): QuoteLineView[] =>
   ...quote.serviceLines.map((line) => ({
     kind: 'SERVICE' as const,
     serviceId: line.serviceId,
-    name: line.name,
+    name: nameOf(line),
     unit: line.unit,
     quantity: line.quantity,
     unitPrice: line.unitPrice,
@@ -80,6 +86,7 @@ export class BookingService {
     private readonly bookings: BookingRepository,
     private readonly views: BookingViewAssembler,
     private readonly clock: Clock,
+    private readonly events: EventEmitter2,
   ) {}
 
   async searchAvailable(search: AvailableRoomSearch): Promise<RoomSummaryView[]> {
@@ -105,9 +112,57 @@ export class BookingService {
       checkOut: stay.checkOut.toString(),
       nights: quote.nights,
       guests: input.guests,
-      lines: toQuoteLines(quote, room.number),
+      lines: toQuoteLines(quote, room.number, (line: NamedService) => line.name),
       total: quote.total,
     };
+  }
+
+  // The price of the whole stay with a later check-out, at the booking's own prices.
+  async extensionQuote(id: string, newCheckOut: CalendarDate, actor: Actor): Promise<QuoteView> {
+    const booking = await loadOwnedBooking(this.bookings, id, actor);
+    const [room] = await this.catalog.describeRooms([booking.roomId]);
+    const nameOf = await this.nameServices(booking);
+    const quote = booking.priceExtension(newCheckOut, this.clock.today());
+    await this.assertAddedNightsFree(booking, newCheckOut);
+    return {
+      roomId: booking.roomId,
+      checkIn: booking.stay.checkIn.toString(),
+      checkOut: newCheckOut.toString(),
+      nights: quote.nights,
+      guests: booking.guests,
+      lines: toQuoteLines(quote, room.number, (line) => nameOf(line.serviceId)),
+      total: quote.total,
+    };
+  }
+
+  // The owner moves a confirmed or checked-in booking's check-out later; the stored row decides when
+  // another request changed the booking first, and the database refuses a night taken in the meantime.
+  async extend(id: string, newCheckOut: CalendarDate, actor: Actor): Promise<BookingView> {
+    const booking = await loadOwnedBooking(this.bookings, id, actor);
+    booking.extend(newCheckOut, actor, this.clock.today(), this.clock.now());
+    await this.assertAddedNightsFree(booking, newCheckOut);
+    const view = await this.views.assembleOne(booking);
+    await this.save(booking);
+    this.logger.log({ msg: 'booking extended', userId: actor.userId, objectId: id });
+    return view;
+  }
+
+  private async nameServices(booking: Booking): Promise<(serviceId: string) => string> {
+    const labels = await this.catalog.describeServices(booking.lines.map((line) => line.serviceId));
+    const names = new Map(labels.map((label) => [label.id, label.name]));
+    return (serviceId) => {
+      const name = names.get(serviceId);
+      if (name === undefined) throw new Error(`Service ${serviceId} is missing from the catalog.`);
+      return name;
+    };
+  }
+
+  // The nights from the booking's stored check-out up to the new one must be free of other bookings.
+  private async assertAddedNightsFree(booking: Booking, newCheckOut: CalendarDate): Promise<void> {
+    const added = StayPeriod.restore(booking.expectedCheckOut, newCheckOut);
+    if ((await this.availability.bookedRoomIds(added)).includes(booking.roomId)) {
+      throw new RoomUnavailableError();
+    }
   }
 
   // The checks that need no lock run first, so the guest's row is locked as briefly as possible.
@@ -147,6 +202,27 @@ export class BookingService {
     const view = await this.views.assembleOne(booking);
     await this.save(booking);
     this.logger.log({ msg: 'booking confirmed', userId: actor.userId, objectId: id });
+    return view;
+  }
+
+  // A manager records a confirmed booking's arrival.
+  async checkIn(id: string, actor: Actor): Promise<BookingView> {
+    const booking = await loadBooking(this.bookings, id);
+    booking.checkIn(actor, this.clock.today(), this.clock.now());
+    const view = await this.views.assembleOne(booking);
+    await this.save(booking);
+    this.logger.log({ msg: 'booking checked in', userId: actor.userId, objectId: id });
+    return view;
+  }
+
+  // A manager records a checked-in booking's departure; the event goes out once the row is stored.
+  async checkOut(id: string, actor: Actor): Promise<BookingView> {
+    const booking = await loadBooking(this.bookings, id);
+    booking.checkOut(actor, this.clock.now());
+    const view = await this.views.assembleOne(booking);
+    await this.save(booking);
+    for (const event of booking.pullEvents()) this.events.emit(GuestCheckedOut.name, event);
+    this.logger.log({ msg: 'booking checked out', userId: actor.userId, objectId: id });
     return view;
   }
 

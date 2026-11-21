@@ -30,7 +30,8 @@ export class FrontDeskController {
   @ManagerOnly()
   @ApiOkResponse({
     type: FrontDeskResponse,
-    description: 'Pending bookings that end after the date, earliest check-in first, with the guest\'s email.',
+    description:
+      'Four lists for the date, each booking with the guest\'s email: pending bookings that end after it, arrivals (confirmed stays covering its night), guests in the hotel (checked in, ending after it) and departures (checked in, ending on or before it).',
   })
   @ApiBadRequestResponse(errorReply('The date is not a real date written YYYY-MM-DD.'))
   @ApiUnauthorizedResponse(errorReply('Missing or invalid token, or the user is not synced.'))

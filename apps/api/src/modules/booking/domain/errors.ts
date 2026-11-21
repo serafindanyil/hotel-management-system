@@ -57,8 +57,11 @@ export class BookingBusyError extends DomainError {
 export class InvalidBookingStateError extends DomainError {
   readonly code = 'INVALID_BOOKING_STATE';
 
-  constructor(readonly currentStatus: BookingStatus) {
-    super(`This booking is ${currentStatus} and does not allow this action.`);
+  constructor(
+    readonly currentStatus: BookingStatus,
+    message?: string,
+  ) {
+    super(message ?? `This booking is ${currentStatus} and does not allow this action.`);
   }
 
   override replyFields(): Record<string, unknown> {

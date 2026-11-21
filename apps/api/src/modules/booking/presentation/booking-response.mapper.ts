@@ -1,5 +1,17 @@
-import type { BookingView, FrontDeskView } from '../application/booking-view.js';
-import type { BookingResponse, FrontDeskResponse } from './booking.response.js';
+import type {
+  BookingDetailsView,
+  BookingHistoryEntryView,
+  BookingView,
+  FrontDeskBookingView,
+  FrontDeskView,
+} from '../application/booking-view.js';
+import type {
+  BookingDetailsResponse,
+  BookingHistoryEntryResponse,
+  BookingResponse,
+  FrontDeskBookingResponse,
+  FrontDeskResponse,
+} from './booking.response.js';
 
 import { Injectable } from '@nestjs/common';
 
@@ -37,10 +49,34 @@ export class BookingResponseMapper {
     };
   }
 
+  toDetails(view: BookingDetailsView): BookingDetailsResponse {
+    return {
+      ...this.toResponse(view),
+      history: view.history.map((entry) => this.toHistoryEntry(entry)),
+      ...(view.guestEmail === undefined ? {} : { guestEmail: view.guestEmail }),
+    };
+  }
+
   toFrontDesk(view: FrontDeskView): FrontDeskResponse {
     return {
       date: view.date.toString(),
-      pending: view.pending.map((booking) => ({ ...this.toResponse(booking), guestEmail: booking.guestEmail })),
+      pending: view.pending.map((booking) => this.toFrontDeskBooking(booking)),
+      arrivals: view.arrivals.map((booking) => this.toFrontDeskBooking(booking)),
+      inHouse: view.inHouse.map((booking) => this.toFrontDeskBooking(booking)),
+      departures: view.departures.map((booking) => this.toFrontDeskBooking(booking)),
     };
+  }
+
+  private toHistoryEntry(entry: BookingHistoryEntryView): BookingHistoryEntryResponse {
+    return {
+      action: entry.action,
+      actorRole: entry.actorRole,
+      at: entry.at.toISOString(),
+      ...(entry.actorId === undefined ? {} : { actorId: entry.actorId }),
+    };
+  }
+
+  private toFrontDeskBooking(booking: FrontDeskBookingView): FrontDeskBookingResponse {
+    return { ...this.toResponse(booking), guestEmail: booking.guestEmail };
   }
 }

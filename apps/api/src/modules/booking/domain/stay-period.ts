@@ -33,6 +33,17 @@ export class StayPeriod {
     return new StayPeriod(checkIn, checkOut);
   }
 
+  // The same stay with a later check-out; the stay may already have started.
+  extendTo(newCheckOut: CalendarDate): StayPeriod {
+    if (!newCheckOut.isAfter(this.checkOut)) {
+      throw new InvalidStayError('The new check-out must be after the current check-out.');
+    }
+    if (this.checkIn.daysUntil(newCheckOut) > MAX_NIGHTS) {
+      throw new InvalidStayError(`A stay can be at most ${MAX_NIGHTS} nights.`);
+    }
+    return new StayPeriod(this.checkIn, newCheckOut);
+  }
+
   nights(): number {
     return this.checkIn.daysUntil(this.checkOut);
   }

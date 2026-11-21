@@ -18,4 +18,25 @@ export abstract class BookingState {
   cancel(): BookingState {
     throw new InvalidBookingStateError(this.status());
   }
+
+  extend(booking: Booking, today: CalendarDate): BookingState;
+  extend(): BookingState {
+    throw new InvalidBookingStateError(this.status());
+  }
+
+  checkIn(booking: Booking, today: CalendarDate): BookingState;
+  checkIn(): BookingState {
+    throw new InvalidBookingStateError(this.status());
+  }
+
+  checkOut(booking: Booking): BookingState;
+  checkOut(): BookingState {
+    throw new InvalidBookingStateError(this.status());
+  }
+
+  // A stay that has ended cannot be extended: the state stays, or the action is refused.
+  protected extendBeforeCheckOut(booking: Booking, today: CalendarDate): BookingState {
+    if (!today.isBefore(booking.stay.checkOut)) throw new InvalidBookingStateError(this.status());
+    return this;
+  }
 }

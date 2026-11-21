@@ -1,11 +1,11 @@
 import type { CalendarDate } from '../../../shared/calendar-date.js';
 import type { Money } from '../../../shared/money.js';
 import type { RoomCategory, RoomPhotoView, ServiceKind } from '../../catalog/index.js';
-import type { BookingStatus } from '../domain/booking-status.js';
+import type { BookingAction, BookingStatus } from '../domain/booking-status.js';
 import type { ServiceUnit } from '../domain/service-pricing.js';
 
 // The statuses a booking reply shows, as the presentation layer reads them.
-export type { BookingStatus };
+export type { BookingAction, BookingStatus };
 
 export type BookingServiceLineView = {
   serviceId: string;
@@ -32,6 +32,26 @@ export type BookingView = {
   freeCancellationUntil: Date | null;
 };
 
+export type BookingHistoryEntryView = {
+  action: BookingAction;
+  actorRole: 'GUEST' | 'MANAGER';
+  at: Date;
+  // Present only when a manager reads.
+  actorId?: string;
+};
+
+export type BookingDetailsView = BookingView & {
+  history: BookingHistoryEntryView[];
+  // Present only when a manager reads; null when no email is stored.
+  guestEmail?: string | null;
+};
+
 export type FrontDeskBookingView = BookingView & { guestEmail: string | null };
 
-export type FrontDeskView = { date: CalendarDate; pending: FrontDeskBookingView[] };
+export type FrontDeskView = {
+  date: CalendarDate;
+  pending: FrontDeskBookingView[];
+  arrivals: FrontDeskBookingView[];
+  inHouse: FrontDeskBookingView[];
+  departures: FrontDeskBookingView[];
+};
