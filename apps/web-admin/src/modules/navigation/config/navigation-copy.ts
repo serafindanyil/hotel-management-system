@@ -10,4 +10,5 @@ export const NAVIGATION_LINKS = [
   { href: ROUTES.rooms, label: 'Rooms' },
   { href: ROUTES.services, label: 'Services' },
   { href: ROUTES.settings, label: 'Settings' },
+  { href: ROUTES.reports, label: 'Reports' },
 ] as const;

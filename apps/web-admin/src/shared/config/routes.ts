@@ -7,6 +7,11 @@ export const ROUTES = {
   newRoom: '/rooms/new',
   services: '/services',
   settings: '/settings',
+  reports: '/reports',
+  reportsOccupancy: '/reports/occupancy',
+  reportsPopularity: '/reports/popularity',
+  reportsRevenue: '/reports/revenue',
+  reportsRegularClients: '/reports/regular-clients',
 } as const;
 
 export const buildBookingRoute = (bookingId: string): string =>
