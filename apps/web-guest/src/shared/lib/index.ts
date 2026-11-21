@@ -6,6 +6,7 @@ export { formatMoney, KOPIYKAS_PER_UAH, toMinor } from './format-money';
 export {
   formatDayMonth,
   formatDayMonthTime,
+  formatInstantWithYear,
   formatStayRange,
   formatWeekdayDate,
   formatWeekdayDateYear,

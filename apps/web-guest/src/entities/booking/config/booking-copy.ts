@@ -17,6 +17,8 @@ export const BOOKING_COPY = {
   checkOutLabel: 'Check-out',
   nightsLabel: 'Nights',
   priceHeading: 'Price',
+  historyHeading: 'History',
+  historySeparator: ' · ',
   payAtHotel: 'Pay at the hotel on arrival.',
   freeCancellationPrefix: 'Free cancellation until',
   checkInPrefix: 'from',

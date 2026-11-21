@@ -20,13 +20,24 @@ const WEEKDAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const
 const RANGE_SEPARATOR = ' – ';
 const DAY_DIGITS = 2;
 
-const INSTANT_FORMAT = new Intl.DateTimeFormat('en-GB', {
+const INSTANT_TIME_OPTIONS = {
   timeZone: HOTEL_TIME_ZONE,
-  day: '2-digit',
-  month: '2-digit',
   hour: '2-digit',
   minute: '2-digit',
   hourCycle: 'h23',
+} as const satisfies Intl.DateTimeFormatOptions;
+
+const INSTANT_FORMAT = new Intl.DateTimeFormat('en-GB', {
+  ...INSTANT_TIME_OPTIONS,
+  day: '2-digit',
+  month: '2-digit',
+});
+
+const INSTANT_YEAR_FORMAT = new Intl.DateTimeFormat('en-GB', {
+  ...INSTANT_TIME_OPTIONS,
+  day: 'numeric',
+  month: 'numeric',
+  year: 'numeric',
 });
 
 const toUtcDate = (isoDate: string): Date => new Date(`${isoDate}T00:00:00Z`);
@@ -46,9 +57,17 @@ export const formatWeekdayDateYear = (isoDate: string): string =>
 export const formatStayRange = (checkIn: string, checkOut: string): string =>
   `${formatDayMonth(checkIn)}${RANGE_SEPARATOR}${formatDayMonth(checkOut)} ${toUtcDate(checkOut).getUTCFullYear()}`;
 
-export const formatDayMonthTime = (isoInstant: string): string => {
+const formatInstant = (format: Intl.DateTimeFormat, isoInstant: string): string => {
   const parts = Object.fromEntries(
-    INSTANT_FORMAT.formatToParts(new Date(isoInstant)).map(({ type, value }) => [type, value]),
+    format.formatToParts(new Date(isoInstant)).map(({ type, value }) => [type, value]),
   );
-  return `${parts.day} ${MONTH_NAMES[Number(parts.month) - 1]}, ${parts.hour}:${parts.minute}`;
+  const dayMonth = `${parts.day} ${MONTH_NAMES[Number(parts.month) - 1]}`;
+  const date = parts.year ? `${dayMonth} ${parts.year}` : dayMonth;
+  return `${date}, ${parts.hour}:${parts.minute}`;
 };
+
+export const formatDayMonthTime = (isoInstant: string): string =>
+  formatInstant(INSTANT_FORMAT, isoInstant);
+
+export const formatInstantWithYear = (isoInstant: string): string =>
+  formatInstant(INSTANT_YEAR_FORMAT, isoInstant);

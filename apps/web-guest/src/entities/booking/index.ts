@@ -7,6 +7,8 @@ export { BOOKING_COPY, CHECK_IN_TIME, CHECK_OUT_TIME } from './config/booking-co
 export type {
   BookingCategory,
   BookingCharge,
+  BookingDetailsView,
+  BookingHistoryView,
   BookingStatus,
   BookingView,
   ChargeKind,
@@ -14,6 +16,7 @@ export type {
   PriceLine,
 } from './types/booking-view';
 export { BookingCard } from './ui/booking-card';
+export { BookingHistory } from './ui/booking-history';
 export { BookingPrice } from './ui/booking-price';
 export { BookingStatusBadge } from './ui/booking-status-badge';
 export { BookingStay } from './ui/booking-stay';

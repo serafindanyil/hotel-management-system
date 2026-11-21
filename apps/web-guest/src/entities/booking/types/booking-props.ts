@@ -1,4 +1,10 @@
-import type { BookingCategory, BookingCharge, BookingStatus, BookingView } from './booking-view';
+import type {
+  BookingCategory,
+  BookingCharge,
+  BookingHistoryView,
+  BookingStatus,
+  BookingView,
+} from './booking-view';
 
 export type BookingCardProps = { booking: BookingView };
 
@@ -13,3 +19,5 @@ export type BookingStayMomentProps = { isoDate: string; time: string; prefix: st
 export type BookingStayProps = { booking: BookingView };
 
 export type BookingPriceProps = { booking: BookingView };
+
+export type BookingHistoryProps = { entries: readonly BookingHistoryView[] };

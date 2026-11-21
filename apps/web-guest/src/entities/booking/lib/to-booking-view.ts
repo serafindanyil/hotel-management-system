@@ -1,8 +1,10 @@
-import type { BookingResponse, BookingServiceResponse } from '@/shared/types';
-import type { BookingCharge, BookingView, ChargeUnit } from '../types/booking-view';
+import type { BookingDetailsResponse, BookingResponse, BookingServiceResponse } from '@/shared/types';
+import type { BookingCharge, BookingDetailsView, BookingView, ChargeUnit } from '../types/booking-view';
 
 import { BOOKING_CATEGORY_LABELS } from '../config/booking-category-labels';
 import { BOOKING_COPY } from '../config/booking-copy';
+
+import { toBookingHistoryView } from './to-booking-history-view';
 
 const REFERENCE_LENGTH = 8;
 
@@ -39,4 +41,9 @@ export const toBookingView = (booking: BookingResponse): BookingView => ({
   totalMinor: booking.total.amountMinor,
   charges: booking.services.map(toBookingCharge),
   freeCancellationUntil: booking.freeCancellationUntil,
+});
+
+export const toBookingDetailsView = (booking: BookingDetailsResponse): BookingDetailsView => ({
+  ...toBookingView(booking),
+  history: booking.history.map(toBookingHistoryView),
 });

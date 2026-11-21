@@ -1,4 +1,4 @@
-import type { BookingResponse, BookingServiceResponse } from '@/shared/types';
+import type { BookingHistoryEntryResponse, BookingResponse, BookingServiceResponse } from '@/shared/types';
 import type { IconName } from '@/shared/ui';
 
 export type BookingStatus = BookingResponse['status'];
@@ -36,6 +36,18 @@ export type BookingView = {
   freeCancellationUntil: string | null;
 };
 
+export type BookingHistoryAction = BookingHistoryEntryResponse['action'];
+
+export type BookingHistoryActor = 'you' | 'hotel';
+
+export type BookingHistoryView = {
+  action: string;
+  who: BookingHistoryActor;
+  at: string;
+};
+
+export type BookingDetailsView = BookingView & { history: readonly BookingHistoryView[] };
+
 export type PriceLine = { label: string; detail: string; amountMinor: number };
 
 export type BookingStatusView = {
@@ -52,7 +64,7 @@ export type BookingsState = {
 };
 
 export type BookingState = {
-  booking: BookingView | undefined;
+  booking: BookingDetailsView | undefined;
   isPending: boolean;
   isError: boolean;
   isNotFound: boolean;
