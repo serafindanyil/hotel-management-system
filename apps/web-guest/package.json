@@ -17,6 +17,7 @@
     "next": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "sonner": "^2.0.8",
     "tailwind-merge": "^2.6.2",
     "zod": "catalog:",
     "zustand": "^5.1.0"

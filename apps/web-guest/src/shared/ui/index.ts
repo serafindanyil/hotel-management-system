@@ -20,3 +20,4 @@ export { StatusPage } from './status-page';
 export { Spinner } from './spinner';
 export { TextField } from './text-field';
 export { TextLink } from './text-link';
+export { showToast, Toaster } from './toaster';
