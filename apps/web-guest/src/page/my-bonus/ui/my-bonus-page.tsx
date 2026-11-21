@@ -2,13 +2,18 @@
 
 import { AccountTabs } from '@/widgets/account-tabs';
 
-import { PointsBalance, PointsHistory, useBonus } from '@/entities/bonus';
+import { useBonus } from '@/entities/bonus';
 
 import { MY_BONUS_PAGE_COPY } from '../config/my-bonus-page-copy';
+import { useBonusRule } from '../model/use-bonus-rule';
+import { BonusError } from './bonus-error';
+import { BonusHistorySection } from './bonus-history-section';
+import { BonusTile } from './bonus-tile';
 import { HowPointsWork } from './how-points-work';
 
 export const MyBonusPage = () => {
-  const { state } = useBonus();
+  const { state, actions } = useBonus();
+  const rule = useBonusRule();
   return (
     <main className="flex-1 bg-surface-200 pb-section">
       <div className="mx-auto flex max-w-container flex-col gap-lg px-margin-sm pt-md lg:gap-xl lg:px-margin lg:pt-lg">
@@ -17,12 +22,14 @@ export const MyBonusPage = () => {
           {MY_BONUS_PAGE_COPY.title}
         </h1>
         <div className="grid items-stretch gap-gutter lg:grid-cols-12">
-          <PointsBalance points={state.balancePoints} className="lg:col-span-5" />
+          <div className="lg:col-span-5">
+            {state.isError ? <BonusError onRetry={actions.retry} /> : <BonusTile state={state} />}
+          </div>
           <div className="lg:col-span-7">
-            <HowPointsWork />
+            <HowPointsWork rule={rule} />
           </div>
         </div>
-        <PointsHistory entries={state.history} />
+        {state.isError ? null : <BonusHistorySection state={state} />}
       </div>
     </main>
   );

@@ -1,6 +1,7 @@
 export { buildPrivatePageMetadata } from './build-private-page-metadata';
 export { cn } from './cn';
 export { countNights } from './count-nights';
+export { formatBonusRate } from './format-bonus-rate';
 export { formatMoney, KOPIYKAS_PER_UAH, toMinor } from './format-money';
 export {
   formatDayMonth,

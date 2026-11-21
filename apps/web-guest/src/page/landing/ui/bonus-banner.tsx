@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { Skeleton } from '@/shared/ui';
 
 import { LANDING_PAGE_COPY as COPY, REWARDS_PHOTO } from '../config/landing-page-copy';
-import { formatBonusRate } from '../lib/format-bonus-rate';
+import { buildBonusRateLine } from '../lib/build-bonus-rate-line';
 import { useBonusBanner } from '../model/use-bonus-banner';
 import { BonusAction } from './bonus-action';
 
@@ -39,7 +39,7 @@ export const BonusBanner = () => {
               <p className="max-w-prose text-body-lg text-neutral-300 lg:text-title-md">
                 {state.bonusRateUah === undefined
                   ? COPY.bonusFallback
-                  : formatBonusRate(state.bonusRateUah)}
+                  : buildBonusRateLine(state.bonusRateUah)}
               </p>
             )}
           </div>

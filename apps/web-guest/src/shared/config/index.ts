@@ -4,6 +4,7 @@ export { HOTEL_TIME_ZONE } from './hotel-time-zone';
 export { PUBLIC_ENV } from './public-env';
 export { ROUTES } from './routes';
 export {
+  BONUS_STALE_TIME_MS,
   BOOKINGS_STALE_TIME_MS,
   ROOMS_STALE_TIME_MS,
   SETTINGS_STALE_TIME_MS,

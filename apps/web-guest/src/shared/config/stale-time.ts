@@ -1,3 +1,4 @@
 export const SETTINGS_STALE_TIME_MS = 60_000;
 export const ROOMS_STALE_TIME_MS = 60_000;
 export const BOOKINGS_STALE_TIME_MS = 60_000;
+export const BONUS_STALE_TIME_MS = 60_000;

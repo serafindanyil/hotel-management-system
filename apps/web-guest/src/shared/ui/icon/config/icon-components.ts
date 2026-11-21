@@ -23,6 +23,7 @@ import {
   EyeOff,
   Fence,
   Flower2,
+  Gift,
   Images,
   Info,
   KeyRound,
@@ -82,4 +83,5 @@ export const ICON_COMPONENTS = {
   copy: Copy,
   arrowUp: ArrowUp,
   arrowDown: ArrowDown,
+  gift: Gift,
 } as const;

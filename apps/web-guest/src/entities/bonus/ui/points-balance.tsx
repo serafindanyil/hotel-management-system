@@ -1,6 +1,6 @@
 import type { PointsBalanceProps } from '../types/bonus-props';
 
-import { cn } from '@/shared/lib';
+import { cn, pluralize } from '@/shared/lib';
 
 import { BONUS_COPY } from '../config/bonus-copy';
 
@@ -14,7 +14,7 @@ export const PointsBalance = ({ points, className }: PointsBalanceProps) => (
         {points}
       </span>
       <span className="font-headline text-headline-sm font-medium text-surface-100">
-        {BONUS_COPY.balanceUnit}
+        {pluralize(points, BONUS_COPY.balanceUnitSingular, BONUS_COPY.balanceUnitPlural)}
       </span>
     </div>
   </section>
