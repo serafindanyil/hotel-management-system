@@ -1,9 +1,19 @@
 export type { ButtonProps } from './button';
+export type { CalendarDayRules, ViewedMonth } from './calendar';
 export type { IconName } from './icon';
 
 export { Alert } from './alert';
 export { Badge } from './badge';
 export { Button } from './button';
+export {
+  CalendarGrid,
+  CalendarMonthArrows,
+  CalendarWeekdays,
+  formatMonthTitle,
+  isMonthBefore,
+  shiftViewedMonth,
+  toViewedMonth,
+} from './calendar';
 export { CenteredCard } from './centered-card';
 export { Checkbox } from './checkbox';
 export { Dialog } from './dialog';

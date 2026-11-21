@@ -1,7 +1,8 @@
 import type { SearchDates } from '../types/search-dates';
 
+import { toViewedMonth } from '@/shared/ui';
+
 import { SEARCH_DATES_COPY as COPY } from '../config/search-dates-copy';
-import { toViewedMonth } from './viewed-month';
 
 const YEAR_END = 4;
 const DAY_START = 8;

@@ -9,5 +9,7 @@ export {
   formatWeekdayDate,
   formatWeekdayDateYear,
 } from './format-stay-dates';
+export { getHotelToday } from './get-hotel-today';
 export { pluralize } from './pluralize';
+export { toIsoDate } from './to-iso-date';
 export { useRetryRender } from './use-retry-render';

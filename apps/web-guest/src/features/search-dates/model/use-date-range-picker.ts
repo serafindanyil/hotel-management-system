@@ -3,17 +3,19 @@ import type {
   DateRangePickerOptions,
   DateStep,
   PanelPlacement,
-  ViewedMonth,
 } from '../types/date-range-picker';
 import type { SearchDates } from '../types/search-dates';
+import type { ViewedMonth } from '@/shared/ui';
 
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
+
+import { getHotelToday } from '@/shared/lib';
+import { shiftViewedMonth, toViewedMonth } from '@/shared/ui';
 
 import { applyDayPick } from '../lib/apply-day-pick';
 import { resolveOpeningStep } from '../lib/resolve-opening-step';
 import { resolvePanelPlacement } from '../lib/resolve-panel-placement';
-import { getTodayIso } from '../lib/to-iso-date';
-import { resolveViewedMonth, shiftViewedMonth, toViewedMonth } from '../lib/viewed-month';
+import { resolveViewedMonth } from '../lib/viewed-month';
 
 const EMPTY_DATES: SearchDates = { checkIn: '', checkOut: '' };
 const ESCAPE_KEY = 'Escape';
@@ -25,8 +27,8 @@ export const useDateRangePicker = ({
 }: DateRangePickerOptions): DateRangePickerController => {
   const [isOpen, setIsOpen] = useState(false);
   const [step, setStep] = useState<DateStep>('checkIn');
-  const [today, setToday] = useState(getTodayIso);
-  const [viewedMonth, setViewedMonth] = useState<ViewedMonth>(() => toViewedMonth(getTodayIso()));
+  const [today, setToday] = useState(getHotelToday);
+  const [viewedMonth, setViewedMonth] = useState<ViewedMonth>(() => toViewedMonth(getHotelToday()));
   const [isMonthViewOpen, setIsMonthViewOpen] = useState(false);
   const [placement, setPlacement] = useState<PanelPlacement>('below');
 
@@ -97,7 +99,7 @@ export const useDateRangePicker = ({
       setIsOpen(false);
       return;
     }
-    const todayIso = getTodayIso();
+    const todayIso = getHotelToday();
     const openingStep = resolveOpeningStep(dates);
     setToday(todayIso);
     setStep(openingStep);
@@ -137,7 +139,7 @@ export const useDateRangePicker = ({
   };
 
   const handleToday = (): void => {
-    const todayIso = getTodayIso();
+    const todayIso = getHotelToday();
     setToday(todayIso);
     onChange({ checkIn: todayIso, checkOut: '' });
     setStep('checkOut');

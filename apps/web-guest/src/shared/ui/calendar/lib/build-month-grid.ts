@@ -1,7 +1,9 @@
-import type { MonthCell, ViewedMonth } from '../types/date-range-picker';
+import type { MonthCell, ViewedMonth } from '../types/calendar';
 
-import { DAY_MS, DAYS_PER_WEEK, MONTH_GRID_CELL_COUNT } from '../config/date-range-picker-config';
-import { toIsoDate } from './to-iso-date';
+import { DAY_MS } from '@/shared/config';
+import { toIsoDate } from '@/shared/lib';
+
+import { DAYS_PER_WEEK, MONTH_GRID_CELL_COUNT } from '../config/calendar-config';
 
 const getMondayOffset = (firstDay: Date): number =>
   (firstDay.getUTCDay() + DAYS_PER_WEEK - 1) % DAYS_PER_WEEK;

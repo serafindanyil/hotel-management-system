@@ -1,3 +1,4 @@
+export { DAY_MS } from './day-ms';
 export { HOTEL_NAME } from './app-name';
 export { HOTEL_TIME_ZONE } from './hotel-time-zone';
 export { PUBLIC_ENV } from './public-env';

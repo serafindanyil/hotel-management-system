@@ -1,4 +1,4 @@
-const DAY_MS = 86_400_000;
+import { DAY_MS } from '@/shared/config';
 
 const parseIsoDate = (isoDate: string): number => Date.parse(`${isoDate}T00:00:00Z`);
 

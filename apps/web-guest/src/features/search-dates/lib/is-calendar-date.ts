@@ -1,5 +1,6 @@
+import { toIsoDate } from '@/shared/lib';
+
 import { DATE_PATTERN } from '../config/search-dates-config';
-import { toIsoDate } from './to-iso-date';
 
 export const isCalendarDate = (value: string): boolean => {
   if (!DATE_PATTERN.test(value)) return false;

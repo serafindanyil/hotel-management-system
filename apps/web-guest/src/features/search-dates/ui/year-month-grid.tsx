@@ -1,9 +1,9 @@
 import type { YearMonthGridProps } from '../types/date-range-picker';
 
 import { cn } from '@/shared/lib';
+import { isMonthBefore } from '@/shared/ui';
 
 import { SEARCH_DATES_COPY as COPY } from '../config/search-dates-copy';
-import { isPastMonth } from '../lib/viewed-month';
 
 const MONTH_GRID_CLASS =
   'grid grid-cols-4 gap-xs border-b border-neutral-100 bg-surface-100 py-xs';
@@ -19,7 +19,7 @@ export const YearMonthGrid = ({ year, viewedMonth, todayMonth, onPick }: YearMon
         <button
           key={label}
           type="button"
-          disabled={isPastMonth({ year, month }, todayMonth)}
+          disabled={isMonthBefore({ year, month }, todayMonth)}
           aria-current={isViewed ? 'true' : undefined}
           onClick={() => onPick({ year, month })}
           className={cn(MONTH_CLASS, isViewed && VIEWED_MONTH_CLASS)}

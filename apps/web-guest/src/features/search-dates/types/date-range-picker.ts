@@ -1,4 +1,5 @@
 import type { RefObject } from 'react';
+import type { ViewedMonth } from '@/shared/ui';
 import type { SearchDates } from './search-dates';
 
 export type DateStep = 'checkIn' | 'checkOut';
@@ -8,12 +9,6 @@ export type PanelPlacement = 'below' | 'above';
 export type PanelFit = { placement: PanelPlacement; isCut: boolean };
 
 export type PanelSpace = { above: number; below: number; panelHeight: number };
-
-export type ViewedMonth = { year: number; month: number };
-
-export type MonthCell = { iso: string; day: number; isOutside: boolean };
-
-export type DayState = 'selected' | 'range' | 'disabled' | 'outside' | 'current';
 
 export type DayPickResult = { dates: SearchDates; nextStep: DateStep; isComplete: boolean };
 
@@ -59,13 +54,6 @@ export type DateRangePanelProps = {
   panelRef: RefObject<HTMLDivElement | null>;
   placement: PanelPlacement;
   className?: string;
-};
-
-export type CalendarGridProps = {
-  dates: SearchDates;
-  today: string;
-  viewedMonth: ViewedMonth;
-  onDayClick: (iso: string) => void;
 };
 
 export type MonthYearListProps = {

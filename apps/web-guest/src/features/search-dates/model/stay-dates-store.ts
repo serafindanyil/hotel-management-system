@@ -3,9 +3,10 @@ import type { StayDatesState } from '../types/search-dates';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { getHotelToday } from '@/shared/lib';
+
 import { STAY_DATES_STORAGE_KEY } from '../config/search-dates-config';
 import { sanitizeStayDates } from '../lib/sanitize-stay-dates';
-import { getTodayIso } from '../lib/to-iso-date';
 
 const EMPTY_DATES = { checkIn: '', checkOut: '' };
 
@@ -25,7 +26,7 @@ export const useStayDatesStore = create<StayDatesState>()(
       partialize: ({ dates }) => ({ dates }),
       merge: (persisted, current) =>
         hasStoredDates(persisted)
-          ? { ...current, dates: sanitizeStayDates(persisted.dates, getTodayIso()) }
+          ? { ...current, dates: sanitizeStayDates(persisted.dates, getHotelToday()) }
           : current,
     },
   ),

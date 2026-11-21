@@ -1,11 +1,11 @@
-import type { CalendarGridProps, DayState } from '../types/date-range-picker';
+import type { CalendarGridProps, DayState } from '../types/calendar';
 
 import { cn } from '@/shared/lib';
 
 import { buildMonthGrid } from '../lib/build-month-grid';
 import { formatDayLabel } from '../lib/format-day-label';
 import { formatMonthTitle } from '../lib/format-month-title';
-import { isPastDay, resolveDayState } from '../lib/resolve-day-state';
+import { resolveDayState } from '../lib/resolve-day-state';
 
 const DAY_BASE_CLASS =
   'flex size-8 items-center justify-center rounded-none text-body-sm tabular-nums transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-300 focus-visible:-outline-offset-2';
@@ -18,19 +18,19 @@ const DAY_STATE_CLASSES = {
   current: 'bg-surface-100 text-neutral-400 hover:bg-secondary-100',
 } as const satisfies Record<DayState, string>;
 
-export const CalendarGrid = ({ dates, today, viewedMonth, onDayClick }: CalendarGridProps) => (
+export const CalendarGrid = ({ viewedMonth, onDayClick, ...rules }: CalendarGridProps) => (
   <div
     role="group"
     aria-label={formatMonthTitle(viewedMonth)}
     className="grid w-full grid-cols-calendar-week justify-between"
   >
     {buildMonthGrid(viewedMonth).map((cell) => {
-      const dayState = resolveDayState(cell, dates, today);
+      const dayState = resolveDayState(cell, rules);
       return (
         <button
           key={cell.iso}
           type="button"
-          disabled={isPastDay(cell.iso, today)}
+          disabled={rules.isDisabled(cell.iso)}
           aria-pressed={dayState === 'selected'}
           aria-label={formatDayLabel(cell.iso)}
           onClick={() => onDayClick(cell.iso)}

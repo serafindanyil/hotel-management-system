@@ -1,4 +1,4 @@
-import type { ViewedMonth } from '../types/date-range-picker';
+import type { ViewedMonth } from '../types/calendar';
 
 const MONTH_TITLE_FORMAT = new Intl.DateTimeFormat('en-GB', {
   month: 'long',
