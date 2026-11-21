@@ -2,7 +2,7 @@ import type { ValidationOptions } from 'class-validator';
 
 import { registerDecorator } from 'class-validator';
 
-import { CalendarDate } from '../../../shared/calendar-date.js';
+import { CalendarDate } from '../../shared/calendar-date.js';
 
 const isCalendarDate = (value: unknown): boolean => {
   if (typeof value !== 'string') return false;

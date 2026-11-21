@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { ArrayMaxSize, ArrayUnique, IsArray, IsInt, IsUUID, Max, Min } from 'class-validator';
 
-import { IsCalendarDate } from './is-calendar-date.js';
+import { IsCalendarDate } from '../../../infrastructure/http/is-calendar-date.js';
 
 const MAX_GUESTS = 10;
 const MAX_SERVICES = 10;
