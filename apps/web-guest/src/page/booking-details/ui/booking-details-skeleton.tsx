@@ -14,6 +14,7 @@ export const BookingDetailsSkeleton = () => (
         <Skeleton className="h-64 w-full rounded-none lg:col-span-8" />
         <Skeleton className="h-40 w-full rounded-none lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1" />
         <Skeleton className="h-48 w-full rounded-none lg:col-span-8" />
+        <Skeleton className="h-40 w-full rounded-none lg:col-span-8" />
       </div>
       <p className="sr-only" role="status">
         {COPY.loading}
