@@ -7,7 +7,7 @@ import { FrontDeskRow } from './front-desk-row';
 
 const COLUMN_LABELS = Object.values(FRONT_DESK_COPY.columns);
 
-export const FrontDeskTable = ({ bookings }: FrontDeskTableProps) => (
+export const FrontDeskTable = ({ bookings, actions }: FrontDeskTableProps) => (
   <Table>
     <TableHeader>
       <TableRow>
@@ -18,7 +18,7 @@ export const FrontDeskTable = ({ bookings }: FrontDeskTableProps) => (
     </TableHeader>
     <TableBody>
       {bookings.map((booking) => (
-        <FrontDeskRow key={booking.id} booking={booking} />
+        <FrontDeskRow key={booking.id} booking={booking} actions={actions} />
       ))}
     </TableBody>
   </Table>

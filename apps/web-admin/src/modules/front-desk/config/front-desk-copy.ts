@@ -1,13 +1,11 @@
-import type { BookingAction, BookingActionCopy, BookingStatus } from '../types/front-desk-types';
+import type { BookingAction, BookingActionCopy } from '../types/front-desk-types';
 
 export const FRONT_DESK_COPY = {
   loading: 'Loading bookings…',
-  empty: 'No pending bookings for this date.',
   errorTitle: 'The bookings could not be loaded. Please try again.',
   retry: 'Try again',
   dateLabel: 'Show bookings ending after',
   noGuest: '—',
-  stayEnded: "This stay has already ended and can't be confirmed.",
   nowStatus: (statusLabel: string) => `This booking is now ${statusLabel}`,
   stay: ({ checkIn, checkOut, nights }: { checkIn: string; checkOut: string; nights: number }) =>
     `${checkIn} → ${checkOut} (${nights} ${nights === 1 ? 'night' : 'nights'})`,
@@ -28,6 +26,7 @@ export const FRONT_DESK_COPY = {
     stay: 'Stay',
     guests: 'Guests',
     total: 'Total',
+    status: 'Status',
     created: 'Requested',
     actions: 'Actions',
   },
@@ -39,14 +38,6 @@ export const FRONT_DESK_DIALOG_COPY = {
 } as const;
 
 export const FRONT_DESK_ERROR_FALLBACK = 'Something went wrong. Please try again.';
-
-export const BOOKING_STATUS_LABELS = {
-  PENDING: 'Pending',
-  CONFIRMED: 'Confirmed',
-  CHECKED_IN: 'Checked in',
-  CHECKED_OUT: 'Checked out',
-  CANCELLED: 'Cancelled',
-} as const satisfies Record<BookingStatus, string>;
 
 export const BOOKING_ACTION_COPY = {
   confirm: {
@@ -64,4 +55,20 @@ export const BOOKING_ACTION_COPY = {
     describe: (summary) =>
       `The guest's request for ${summary} is cancelled and the room is released.`,
   },
+  checkIn: {
+    label: 'Check in',
+    title: 'Check this guest in?',
+    confirm: 'Check in',
+    done: 'Guest checked in',
+    describe: (summary) => `The guest arrives for ${summary} and the booking becomes checked in.`,
+  },
+  checkOut: {
+    label: 'Check out',
+    title: 'Check this guest out?',
+    confirm: 'Check out',
+    done: 'Guest checked out',
+    describe: (summary) => `The stay for ${summary} ends and the booking becomes checked out.`,
+  },
 } as const satisfies Record<BookingAction, BookingActionCopy>;
+
+export const CONFIRM_ENDED_STAY_COPY = "This stay has already ended and can't be confirmed.";

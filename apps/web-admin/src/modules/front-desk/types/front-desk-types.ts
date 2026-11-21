@@ -1,10 +1,21 @@
-import type { FrontDeskBookingResponse } from '@/shared/types';
+import type { FrontDeskBookingResponse, FrontDeskResponse } from '@/shared/types';
 
 export type FrontDeskBooking = FrontDeskBookingResponse;
 
 export type BookingStatus = FrontDeskBooking['status'];
 
-export type BookingAction = 'confirm' | 'cancel';
+export type BookingAction = 'confirm' | 'cancel' | 'checkIn' | 'checkOut';
+
+export type FrontDeskSectionKey = Exclude<keyof FrontDeskResponse, 'date'>;
+
+export type FrontDeskLists = Pick<FrontDeskResponse, FrontDeskSectionKey>;
+
+export type FrontDeskSection = {
+  key: FrontDeskSectionKey;
+  heading: string;
+  empty: string;
+  actions: readonly BookingAction[];
+};
 
 export type BookingActionCopy = {
   label: string;

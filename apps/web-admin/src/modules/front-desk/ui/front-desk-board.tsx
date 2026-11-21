@@ -10,7 +10,7 @@ export const FrontDeskBoard = () => {
   return (
     <div className="grid gap-4">
       <FrontDeskDateField date={state.date} onChange={actions.changeDate} />
-      <FrontDeskContent status={state.status} bookings={state.bookings} onRetry={actions.retry} />
+      <FrontDeskContent status={state.status} lists={state.lists} onRetry={actions.retry} />
     </div>
   );
 };

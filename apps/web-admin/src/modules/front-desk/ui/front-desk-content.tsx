@@ -3,21 +3,26 @@ import type { FrontDeskContentProps } from '../types/front-desk-ui-props';
 import { ErrorState, LoadingState } from '@/shared/ui';
 
 import { FRONT_DESK_COPY } from '../config/front-desk-copy';
-import { FrontDeskTable } from './front-desk-table';
+import { FRONT_DESK_SECTIONS } from '../config/front-desk-sections';
+import { FrontDeskSectionView } from './front-desk-section-view';
 
-export const FrontDeskContent = ({ status, bookings, onRetry }: FrontDeskContentProps) => {
-  if (status === 'pending') return <LoadingState label={FRONT_DESK_COPY.loading} />;
-  if (status === 'error') {
-    return (
-      <ErrorState
-        message={FRONT_DESK_COPY.errorTitle}
-        retryLabel={FRONT_DESK_COPY.retry}
-        onRetry={onRetry}
-      />
-    );
+export const FrontDeskContent = ({ status, lists, onRetry }: FrontDeskContentProps) => {
+  const errorState = (
+    <ErrorState
+      message={FRONT_DESK_COPY.errorTitle}
+      retryLabel={FRONT_DESK_COPY.retry}
+      onRetry={onRetry}
+    />
+  );
+  if (lists === undefined) {
+    return status === 'error' ? errorState : <LoadingState label={FRONT_DESK_COPY.loading} />;
   }
-  if (bookings.length === 0) {
-    return <p className="text-muted-foreground">{FRONT_DESK_COPY.empty}</p>;
-  }
-  return <FrontDeskTable bookings={bookings} />;
+  return (
+    <div className="grid gap-8">
+      {status === 'error' && errorState}
+      {FRONT_DESK_SECTIONS.map((section) => (
+        <FrontDeskSectionView key={section.key} section={section} bookings={lists[section.key]} />
+      ))}
+    </div>
+  );
 };

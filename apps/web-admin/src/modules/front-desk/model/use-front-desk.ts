@@ -24,7 +24,7 @@ export const useFrontDesk = () => {
     state: {
       status: query.status,
       date: requestedDate ?? query.data?.date ?? '',
-      bookings: query.data?.pending ?? [],
+      lists: query.data,
     },
     actions: { retry: handleRetry, changeDate: handleChangeDate },
   };

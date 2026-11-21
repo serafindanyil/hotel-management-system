@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import { notifyError, notifySuccess } from '@/shared/lib';
-import { bookingsCancel, bookingsConfirm } from '@/shared/types';
+import { bookingsCancel, bookingsCheckIn, bookingsCheckOut, bookingsConfirm } from '@/shared/types';
 
 import { BOOKING_ACTION_COPY } from '../config/front-desk-copy';
 import { resolveBookingActionOutcome } from '../lib/resolve-booking-action-outcome';
@@ -13,6 +13,8 @@ import { invalidateFrontDeskQueries } from './front-desk-queries';
 const BOOKING_ACTION_CALLS = {
   confirm: bookingsConfirm,
   cancel: bookingsCancel,
+  checkIn: bookingsCheckIn,
+  checkOut: bookingsCheckOut,
 } as const satisfies Record<BookingAction, unknown>;
 
 type UseBookingActionOptions = { bookingId: string; action: BookingAction };
