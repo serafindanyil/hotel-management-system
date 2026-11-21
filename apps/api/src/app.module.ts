@@ -7,6 +7,7 @@ import { BookingModule } from './modules/booking/index.js';
 import { CatalogModule } from './modules/catalog/index.js';
 import { AuthGuard, IdentityModule, RolesGuard } from './modules/identity/index.js';
 import { LoyaltyModule } from './modules/loyalty/index.js';
+import { ReportingModule } from './modules/reporting/index.js';
 
 import { HealthModule } from './health/health.module.js';
 
@@ -26,6 +27,7 @@ import { validateEnvironment } from './config/validate-environment.js';
     CatalogModule,
     BookingModule,
     LoyaltyModule,
+    ReportingModule,
     HealthModule,
   ],
   providers: [
