@@ -1,4 +1,5 @@
 export { cn } from './cn';
+export { formatDateTime } from './format-date-time';
 export { formatMoney } from './format-money';
 export { formatPriceInput, isPriceInRange, parsePriceMinor, PRICE_PATTERN } from './price-minor';
 export { KOPIYKAS_PER_UAH } from './kopiykas-per-uah';

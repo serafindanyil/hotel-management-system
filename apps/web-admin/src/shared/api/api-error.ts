@@ -36,6 +36,11 @@ export class ApiError extends Error {
   }
 }
 
+const NOT_FOUND_STATUS = 404;
+
+export const isNotFoundError = (error: unknown): boolean =>
+  error instanceof ApiError && error.status === NOT_FOUND_STATUS;
+
 const parseErrorBody = (body: unknown): ErrorBody => {
   const parsed = ERROR_BODY_SCHEMA.safeParse(body);
   return parsed.success ? parsed.data : ERROR_BODY_FALLBACK;
