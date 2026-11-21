@@ -1,10 +1,12 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
+import { EventEmitterModule } from '@nestjs/event-emitter';
 
 import { BookingModule } from './modules/booking/index.js';
 import { CatalogModule } from './modules/catalog/index.js';
 import { AuthGuard, IdentityModule, RolesGuard } from './modules/identity/index.js';
+import { LoyaltyModule } from './modules/loyalty/index.js';
 
 import { HealthModule } from './health/health.module.js';
 
@@ -17,11 +19,13 @@ import { validateEnvironment } from './config/validate-environment.js';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true, ignoreEnvFile: true, validate: validateEnvironment }),
+    EventEmitterModule.forRoot(),
     PrismaModule,
     ClockModule,
     IdentityModule,
     CatalogModule,
     BookingModule,
+    LoyaltyModule,
     HealthModule,
   ],
   providers: [
