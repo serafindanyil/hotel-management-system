@@ -1,8 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
 import { useRouter, useSearchParams } from 'next/navigation';
 
+import { isDateInput, parseDateParam } from '@/shared/lib';
+
 import { FRONT_DESK_DATE_PARAM } from '../config/front-desk-rules';
-import { buildFrontDeskRoute, isDateInput, parseDateParam } from '../lib/front-desk-date';
+import { buildFrontDeskRoute } from '../lib/front-desk-date';
 import { frontDeskQueryOptions } from './front-desk-queries';
 
 export const useFrontDesk = () => {

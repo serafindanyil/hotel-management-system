@@ -6,8 +6,6 @@ export const FRONT_DESK_STALE_TIME_MS = 60_000;
 
 export const FRONT_DESK_DATE_PARAM = 'date';
 
-export const DATE_INPUT_PATTERN = /^[1-9]\d{3}-\d{2}-\d{2}$/;
-
 export const ACTION_TARGET_STATUS = {
   confirm: 'CONFIRMED',
   cancel: 'CANCELLED',
