@@ -3,8 +3,8 @@
 import type { FormEvent } from 'react';
 import type { RoomFormProps } from '../types/room-ui-props';
 
-import { resolveFieldError } from '@/shared/lib';
-import { Button, TextField } from '@/shared/ui';
+import { resolveFieldError, useFieldControl } from '@/shared/lib';
+import { Button, Field, FieldErrorSlot, FieldLabel, Input } from '@/shared/ui';
 
 import { ROOM_FORM_COPY } from '../config/room-copy';
 import { useRoomForm } from '../model/use-room-form';
@@ -21,6 +21,7 @@ const TEXT_FIELDS = [
 
 export const RoomForm = ({ room }: RoomFormProps) => {
   const { form, state, actions } = useRoomForm({ room });
+  const getFieldControl = useFieldControl();
   const submitLabel = state.isEdit ? ROOM_FORM_COPY.save : ROOM_FORM_COPY.create;
   const busyLabel = state.isEdit ? ROOM_FORM_COPY.saving : ROOM_FORM_COPY.creating;
 
@@ -33,21 +34,30 @@ export const RoomForm = ({ room }: RoomFormProps) => {
     <form noValidate onSubmit={handleSubmit} className="grid max-w-xl gap-1">
       {TEXT_FIELDS.map(({ name, label, inputMode }) => (
         <form.Field key={name} name={name}>
-          {(field) => (
-            <TextField
-              label={label}
-              inputMode={inputMode}
-              isRequired
-              name={field.name}
-              value={field.state.value}
-              onChange={(event) => {
-                actions.changeField(name);
-                field.handleChange(event.target.value);
-              }}
-              onBlur={field.handleBlur}
-              error={state.fieldErrors[name] ?? resolveFieldError(field.state.meta)}
-            />
-          )}
+          {(field) => {
+            const error = state.fieldErrors[name] ?? resolveFieldError(field.state.meta);
+            const { id, errorId, control } = getFieldControl(name, { error, isRequired: true });
+
+            return (
+              <Field data-invalid={Boolean(error)} className="gap-2">
+                <FieldLabel htmlFor={id} required>
+                  {label}
+                </FieldLabel>
+                <Input
+                  {...control}
+                  inputMode={inputMode}
+                  name={field.name}
+                  value={field.state.value}
+                  onChange={(event) => {
+                    actions.changeField(name);
+                    field.handleChange(event.target.value);
+                  }}
+                  onBlur={field.handleBlur}
+                />
+                <FieldErrorSlot id={errorId} message={error} />
+              </Field>
+            );
+          }}
         </form.Field>
       ))}
       <form.Field name="category">

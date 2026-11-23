@@ -2,15 +2,15 @@
 
 import type { RoomAmenitiesFieldProps } from '../types/room-ui-props';
 
-import { useId } from 'react';
-
-import { Checkbox, FieldError, Label } from '@/shared/ui';
+import { useFieldControl } from '@/shared/lib';
+import { Checkbox, FieldErrorSlot, Label } from '@/shared/ui';
 
 import { ROOM_FORM_COPY } from '../config/room-copy';
 import { AMENITIES, AMENITY_LABELS } from '../config/room-labels';
 
 export const RoomAmenitiesField = ({ value, error, onChange }: RoomAmenitiesFieldProps) => {
-  const errorId = `${useId()}-error`;
+  const getFieldControl = useFieldControl();
+  const { errorId } = getFieldControl('amenities', { error });
 
   const handleToggle = (amenity: (typeof AMENITIES)[number], checked: boolean): void => {
     const others = value.filter((item) => item !== amenity);
@@ -31,7 +31,7 @@ export const RoomAmenitiesField = ({ value, error, onChange }: RoomAmenitiesFiel
           </Label>
         ))}
       </div>
-      <FieldError id={errorId} message={error} />
+      <FieldErrorSlot id={errorId} message={error} />
     </fieldset>
   );
 };

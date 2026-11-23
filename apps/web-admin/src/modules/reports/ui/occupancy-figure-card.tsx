@@ -6,7 +6,7 @@ import { REPORTS_COPY } from '../config/reports-copy';
 import { formatRate } from '../lib/format-rate';
 
 export const OccupancyFigureCard = ({ title, rate, held, offered }: OccupancyFigureCardProps) => (
-  <Card size="sm">
+  <Card className="gap-3 py-4">
     <CardHeader>
       <CardTitle>{title}</CardTitle>
     </CardHeader>

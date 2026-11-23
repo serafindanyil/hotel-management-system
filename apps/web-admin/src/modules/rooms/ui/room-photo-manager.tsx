@@ -10,7 +10,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  FieldError,
+  FieldErrorSlot,
   Label,
 } from '@/shared/ui';
 
@@ -74,7 +74,7 @@ export const RoomPhotoManager = ({ roomId, photos }: RoomPhotoManagerProps) => {
             </Button>
           )}
         </div>
-        <FieldError id={PHOTO_ERROR_ID} message={state.checkError} />
+        <FieldErrorSlot id={PHOTO_ERROR_ID} message={state.checkError} />
       </div>
       <Dialog open={Boolean(state.photoToRemove)} onOpenChange={actions.removeOpenChange}>
         <DialogContent>

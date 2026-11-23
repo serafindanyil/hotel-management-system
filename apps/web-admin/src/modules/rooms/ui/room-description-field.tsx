@@ -2,7 +2,8 @@
 
 import type { RoomDescriptionFieldProps } from '../types/room-ui-props';
 
-import { FieldFrame, Textarea } from '@/shared/ui';
+import { useFieldControl } from '@/shared/lib';
+import { Field, FieldErrorSlot, FieldLabel, Textarea } from '@/shared/ui';
 
 import { ROOM_FORM_COPY } from '../config/room-copy';
 
@@ -12,9 +13,15 @@ export const RoomDescriptionField = ({
   isRequired,
   onChange,
   onBlur,
-}: RoomDescriptionFieldProps) => (
-  <FieldFrame label={ROOM_FORM_COPY.description} error={error} isRequired={isRequired}>
-    {(control) => (
+}: RoomDescriptionFieldProps) => {
+  const getFieldControl = useFieldControl();
+  const { id, errorId, control } = getFieldControl('description', { error, isRequired });
+
+  return (
+    <Field data-invalid={Boolean(error)} className="gap-2">
+      <FieldLabel htmlFor={id} required={isRequired}>
+        {ROOM_FORM_COPY.description}
+      </FieldLabel>
       <Textarea
         {...control}
         rows={5}
@@ -22,6 +29,7 @@ export const RoomDescriptionField = ({
         onChange={(event) => onChange(event.target.value)}
         onBlur={onBlur}
       />
-    )}
-  </FieldFrame>
-);
+      <FieldErrorSlot id={errorId} message={error} />
+    </Field>
+  );
+};

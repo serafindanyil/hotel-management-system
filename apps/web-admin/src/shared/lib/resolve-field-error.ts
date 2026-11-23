@@ -1,4 +1,4 @@
-type FieldMeta = { isTouched: boolean; errors: unknown[] };
+type FieldMeta = { isTouched: boolean; isDirty: boolean; errors: unknown[] };
 
 const hasMessage = (issue: unknown): issue is { message: string } =>
   typeof issue === 'object' &&
@@ -6,7 +6,10 @@ const hasMessage = (issue: unknown): issue is { message: string } =>
   'message' in issue &&
   typeof issue.message === 'string';
 
-export const resolveFieldError = ({ isTouched, errors }: FieldMeta): string | undefined => {
-  if (!isTouched) return undefined;
-  return errors.find(hasMessage)?.message;
+const shouldShowFieldError = ({ isTouched, isDirty }: Pick<FieldMeta, 'isTouched' | 'isDirty'>) =>
+  isDirty || isTouched;
+
+export const resolveFieldError = (meta: FieldMeta): string | undefined => {
+  if (!shouldShowFieldError(meta)) return undefined;
+  return meta.errors.find(hasMessage)?.message;
 };

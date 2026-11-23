@@ -3,8 +3,11 @@
 import type { PricingUnit } from '../types/service-types';
 import type { ServiceUnitFieldProps } from '../types/service-ui-props';
 
+import { useFieldControl } from '@/shared/lib';
 import {
-  FieldFrame,
+  Field,
+  FieldErrorSlot,
+  FieldLabel,
   Select,
   SelectContent,
   SelectItem,
@@ -19,26 +22,31 @@ const isPricingUnit = (value: string): value is PricingUnit =>
   PRICING_UNITS.some((unit) => unit === value);
 
 export const ServiceUnitField = ({ value, error, isRequired, onChange }: ServiceUnitFieldProps) => {
+  const getFieldControl = useFieldControl();
+  const { id, errorId, control } = getFieldControl('select', { error, isRequired });
+
   const handleValueChange = (next: string): void => {
     if (isPricingUnit(next)) onChange(next);
   };
 
   return (
-    <FieldFrame label={SERVICE_FORM_COPY.unit} error={error} isRequired={isRequired}>
-      {(control) => (
-        <Select value={value} onValueChange={handleValueChange}>
-          <SelectTrigger {...control} className="w-full">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {PRICING_UNITS.map((unit) => (
-              <SelectItem key={unit} value={unit}>
-                {PRICING_UNIT_LABELS[unit]}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      )}
-    </FieldFrame>
+    <Field data-invalid={Boolean(error)} className="gap-2">
+      <FieldLabel htmlFor={id} required={isRequired}>
+        {SERVICE_FORM_COPY.unit}
+      </FieldLabel>
+      <Select value={value} onValueChange={handleValueChange}>
+        <SelectTrigger {...control} className="w-full">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {PRICING_UNITS.map((unit) => (
+            <SelectItem key={unit} value={unit}>
+              {PRICING_UNIT_LABELS[unit]}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <FieldErrorSlot id={errorId} message={error} />
+    </Field>
   );
 };

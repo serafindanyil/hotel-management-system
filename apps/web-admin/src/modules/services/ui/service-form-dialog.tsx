@@ -3,7 +3,7 @@
 import type { FormEvent } from 'react';
 import type { ServiceFormDialogProps } from '../types/service-ui-props';
 
-import { resolveFieldError } from '@/shared/lib';
+import { resolveFieldError, useFieldControl } from '@/shared/lib';
 import {
   Button,
   Dialog,
@@ -12,7 +12,10 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  TextField,
+  Field,
+  FieldErrorSlot,
+  FieldLabel,
+  Input,
 } from '@/shared/ui';
 
 import { SERVICE_FORM_COPY } from '../config/service-copy';
@@ -22,6 +25,7 @@ import { ServiceUnitField } from './service-unit-field';
 
 export const ServiceFormDialog = ({ service, onClose }: ServiceFormDialogProps) => {
   const { form, state, actions } = useServiceForm({ service, onClose });
+  const getFieldControl = useFieldControl();
   const title = state.isEdit ? SERVICE_FORM_COPY.editTitle : SERVICE_FORM_COPY.createTitle;
   const submitLabel = state.isEdit ? SERVICE_FORM_COPY.save : SERVICE_FORM_COPY.create;
   const busyLabel = state.isEdit ? SERVICE_FORM_COPY.saving : SERVICE_FORM_COPY.creating;
@@ -40,20 +44,29 @@ export const ServiceFormDialog = ({ service, onClose }: ServiceFormDialogProps) 
         </DialogHeader>
         <form noValidate onSubmit={handleSubmit} className="grid gap-1">
           <form.Field name="name">
-            {(field) => (
-              <TextField
-                label={SERVICE_FORM_COPY.name}
-                isRequired
-                name={field.name}
-                value={field.state.value}
-                onChange={(event) => {
-                  actions.changeField('name');
-                  field.handleChange(event.target.value);
-                }}
-                onBlur={field.handleBlur}
-                error={state.fieldErrors.name ?? resolveFieldError(field.state.meta)}
-              />
-            )}
+            {(field) => {
+              const error = state.fieldErrors.name ?? resolveFieldError(field.state.meta);
+              const { id, errorId, control } = getFieldControl('name', { error, isRequired: true });
+
+              return (
+                <Field data-invalid={Boolean(error)} className="gap-2">
+                  <FieldLabel htmlFor={id} required>
+                    {SERVICE_FORM_COPY.name}
+                  </FieldLabel>
+                  <Input
+                    {...control}
+                    name={field.name}
+                    value={field.state.value}
+                    onChange={(event) => {
+                      actions.changeField('name');
+                      field.handleChange(event.target.value);
+                    }}
+                    onBlur={field.handleBlur}
+                  />
+                  <FieldErrorSlot id={errorId} message={error} />
+                </Field>
+              );
+            }}
           </form.Field>
           <form.Field name="kind">
             {(field) => (
@@ -69,21 +82,33 @@ export const ServiceFormDialog = ({ service, onClose }: ServiceFormDialogProps) 
             )}
           </form.Field>
           <form.Field name="priceUah">
-            {(field) => (
-              <TextField
-                label={SERVICE_FORM_COPY.price}
-                isRequired
-                inputMode="decimal"
-                name={field.name}
-                value={field.state.value}
-                onChange={(event) => {
-                  actions.changeField('priceUah');
-                  field.handleChange(event.target.value);
-                }}
-                onBlur={field.handleBlur}
-                error={state.fieldErrors.priceUah ?? resolveFieldError(field.state.meta)}
-              />
-            )}
+            {(field) => {
+              const error = state.fieldErrors.priceUah ?? resolveFieldError(field.state.meta);
+              const { id, errorId, control } = getFieldControl('priceUah', {
+                error,
+                isRequired: true,
+              });
+
+              return (
+                <Field data-invalid={Boolean(error)} className="gap-2">
+                  <FieldLabel htmlFor={id} required>
+                    {SERVICE_FORM_COPY.price}
+                  </FieldLabel>
+                  <Input
+                    {...control}
+                    inputMode="decimal"
+                    name={field.name}
+                    value={field.state.value}
+                    onChange={(event) => {
+                      actions.changeField('priceUah');
+                      field.handleChange(event.target.value);
+                    }}
+                    onBlur={field.handleBlur}
+                  />
+                  <FieldErrorSlot id={errorId} message={error} />
+                </Field>
+              );
+            }}
           </form.Field>
           <form.Field name="unit">
             {(field) => (

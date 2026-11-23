@@ -5,7 +5,7 @@ import type { ReportRangeFormProps } from '../types/report-ui-props';
 
 import { useState } from 'react';
 
-import { Button, FieldError, Input, Label } from '@/shared/ui';
+import { Button, FieldErrorSlot, Input, Label } from '@/shared/ui';
 
 import { MAX_DATE_INPUT } from '../config/report-rules';
 import { REPORTS_COPY } from '../config/reports-copy';
@@ -56,7 +56,7 @@ export const ReportRangeForm = ({ from, to, error, onApply }: ReportRangeFormPro
         </div>
         <Button type="submit">{REPORTS_COPY.apply}</Button>
       </div>
-      <FieldError id={ERROR_ID} message={error} />
+      <FieldErrorSlot id={ERROR_ID} message={error} />
     </form>
   );
 };
