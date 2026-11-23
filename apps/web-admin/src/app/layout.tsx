@@ -7,7 +7,6 @@ import { Geist } from 'next/font/google';
 
 import { APP_NAME } from '@/shared/config';
 import { cn } from '@/shared/lib';
-import { Toaster } from '@/shared/ui';
 
 import { Providers } from './providers';
 
@@ -21,10 +20,9 @@ export const metadata: Metadata = {
 type RootLayoutProps = Readonly<{ children: ReactNode }>;
 
 const RootLayout = ({ children }: RootLayoutProps) => (
-  <html lang="en" className={cn('font-sans', geist.variable)}>
+  <html lang="en" suppressHydrationWarning className={cn('font-sans', geist.variable)}>
     <body>
       <Providers>{children}</Providers>
-      <Toaster />
     </body>
   </html>
 );

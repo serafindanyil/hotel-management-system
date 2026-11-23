@@ -1,12 +1,18 @@
 "use client"
 
+import { useTheme } from "next-themes"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
 
+const resolveToasterTheme = (resolvedTheme: string | undefined): ToasterProps["theme"] =>
+  resolvedTheme === "light" || resolvedTheme === "dark" ? resolvedTheme : "system"
+
 const Toaster = ({ ...props }: ToasterProps) => {
+  const { resolvedTheme } = useTheme()
+
   return (
     <Sonner
-      theme="light"
+      theme={resolveToasterTheme(resolvedTheme)}
       className="toaster group"
       icons={{
         success: (
