@@ -102,6 +102,16 @@ export class RoomService {
     return toRoomPhotoView(photo);
   }
 
+  // The photos come back in the stored order; an unchanged order writes and logs nothing.
+  async reorderPhotos(roomId: string, photoIds: readonly string[], userId: string | null): Promise<RoomPhotoView[]> {
+    const { changed, photos } = await this.rooms.changePhotos(roomId, (room) => ({
+      changed: room.reorderPhotos(photoIds),
+      photos: room.photos,
+    }));
+    if (changed) this.logger.log({ msg: 'photos reordered', userId, objectId: roomId });
+    return photos.map(toRoomPhotoView);
+  }
+
   async removePhoto(roomId: string, photoId: string, userId: string | null): Promise<void> {
     const photo = await this.rooms.changePhotos(roomId, (room) => room.removePhoto(photoId));
     this.logger.log({ msg: 'photo removed', userId, objectId: roomId, photoId });

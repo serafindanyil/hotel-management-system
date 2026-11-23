@@ -48,6 +48,14 @@ export class PhotoRuleError extends DomainError {
   }
 }
 
+export class PhotosChangedError extends DomainError {
+  readonly code = 'CONFLICT';
+
+  constructor() {
+    super('The room\'s photos changed. Reload the room and try again.');
+  }
+}
+
 export class StorageUnavailableError extends DomainError {
   readonly code = 'UPSTREAM_UNAVAILABLE';
 

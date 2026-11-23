@@ -3,7 +3,7 @@ import type { Amenity } from './amenity.js';
 import type { RoomCategory } from './room-category.js';
 import type { RoomPhoto } from './room-photo.js';
 
-import { PhotoRuleError, RoomPhotoNotFoundError, RoomRuleError } from './errors.js';
+import { PhotoRuleError, PhotosChangedError, RoomPhotoNotFoundError, RoomRuleError } from './errors.js';
 import { AMENITIES } from './amenity.js';
 
 export const MAX_ROOM_PHOTOS = 10;
@@ -164,5 +164,24 @@ export class Room {
       photos: this.values.photos.filter((candidate) => candidate !== photo),
     };
     return photo;
+  }
+
+  // Puts the photos in the given order and returns true; returns false when the order is
+  // already that. Throws PhotosChangedError unless the ids are exactly the room's photos.
+  reorderPhotos(photoIds: readonly string[]): boolean {
+    const current = this.values.photos;
+    const known = new Set(current.map((photo) => photo.id));
+    const isSameSet =
+      photoIds.length === current.length &&
+      new Set(photoIds).size === photoIds.length &&
+      photoIds.every((id) => known.has(id));
+    if (!isSameSet) throw new PhotosChangedError();
+    if (photoIds.every((id, index) => current[index]?.id === id)) return false;
+    const byId = new Map(current.map((photo) => [photo.id, photo]));
+    this.values = {
+      ...this.values,
+      photos: photoIds.flatMap((id, index) => byId.get(id)?.withPosition(index) ?? []),
+    };
+    return true;
   }
 }
