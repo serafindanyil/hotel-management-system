@@ -3,14 +3,10 @@
 import { Button } from '@/shared/ui';
 
 import { SESSION_COPY } from '../config/auth-copy';
-import { signOutUser } from '../model/session-sync';
-
-const handleSignOut = (): void => {
-  void signOutUser();
-};
+import { requestSignOut } from '../model/request-sign-out';
 
 export const SignOutButton = () => (
-  <Button variant="outline" onClick={handleSignOut}>
+  <Button variant="outline" onClick={requestSignOut}>
     {SESSION_COPY.signOut}
   </Button>
 );

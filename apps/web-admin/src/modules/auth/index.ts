@@ -1,5 +1,5 @@
+export { requestSignOut } from './model/request-sign-out';
 export { watchSession } from './model/session-sync';
+export { useSessionEmail } from './model/use-session-email';
 export { ManagerGuard } from './ui/manager-guard';
-export { SessionEmail } from './ui/session-email';
 export { SignInForm } from './ui/sign-in-form';
-export { SignOutButton } from './ui/sign-out-button';

@@ -1,1 +1,1 @@
-export { ManagementShell } from './ui/management-shell';
+export { AdminShell } from './ui/admin-shell';

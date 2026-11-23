@@ -4,3 +4,4 @@ export { HOTEL_TIME_ZONE } from './hotel-time-zone';
 export { PUBLIC_ENV } from './public-env';
 export { ROOM_CATEGORY_LABELS } from './room-category-labels';
 export { ROUTES, buildBookingRoute, buildRoomRoute } from './routes';
+export { ROUTE_TITLES, type RouteTitle } from './route-titles';

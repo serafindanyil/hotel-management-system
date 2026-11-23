@@ -1,14 +1,16 @@
-import { APP_NAME, ROUTES } from '@/shared/config';
+import { APP_NAME } from '@/shared/config';
 
 export const NAVIGATION_COPY = {
   appName: APP_NAME,
-  label: 'Management',
+  signOut: 'Sign out',
+  userFallbackInitial: 'M',
+  toggleTheme: 'Toggle theme',
+  roomCrumb: 'Room',
+  bookingCrumb: 'Booking',
 } as const;
 
-export const NAVIGATION_LINKS = [
-  { href: ROUTES.frontDesk, label: 'Front desk' },
-  { href: ROUTES.rooms, label: 'Rooms' },
-  { href: ROUTES.services, label: 'Services' },
-  { href: ROUTES.settings, label: 'Settings' },
-  { href: ROUTES.reports, label: 'Reports' },
-] as const;
+export const THEME_LABELS = {
+  light: 'Light',
+  dark: 'Dark',
+  system: 'System',
+} as const;
