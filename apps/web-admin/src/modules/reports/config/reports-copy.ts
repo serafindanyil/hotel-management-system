@@ -1,5 +1,4 @@
 export const REPORTS_COPY = {
-  tabsLabel: 'Reports',
   rangeLabel: 'Report range',
   fromLabel: 'From',
   toLabel: 'To',
