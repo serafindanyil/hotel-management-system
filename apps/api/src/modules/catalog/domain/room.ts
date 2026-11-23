@@ -56,10 +56,9 @@ const trimText = (details: RoomDetails): RoomDetails => ({
 
 const byAmenityOrder = (a: Amenity, b: Amenity): number => AMENITIES.indexOf(a) - AMENITIES.indexOf(b);
 
-const byUploadOrder = (a: RoomPhoto, b: RoomPhoto): number =>
-  a.createdAt.getTime() - b.createdAt.getTime() || a.id.localeCompare(b.id);
+const byPosition = (a: RoomPhoto, b: RoomPhoto): number => a.position - b.position || a.id.localeCompare(b.id);
 
-// A bookable room with its photos; amenities read in the list's order, photos in upload order.
+// A bookable room with its photos; amenities read in the list's order, photos by position.
 export class Room {
   private constructor(private values: RoomValues) {}
 
@@ -73,7 +72,7 @@ export class Room {
     return new Room({
       ...values,
       amenities: [...values.amenities].sort(byAmenityOrder),
-      photos: [...values.photos].sort(byUploadOrder),
+      photos: [...values.photos].sort(byPosition),
     });
   }
 
@@ -146,12 +145,14 @@ export class Room {
     this.values = { ...this.values, onSale: true };
   }
 
-  // Adds the photo as the room's last one.
+  // Adds the photo as the room's last one, whatever position it carries.
   addPhoto(photo: RoomPhoto): void {
     if (this.values.photos.length >= MAX_ROOM_PHOTOS) {
       throw new PhotoRuleError(`A room holds at most ${MAX_ROOM_PHOTOS} photos.`);
     }
-    this.values = { ...this.values, photos: [...this.values.photos, photo] };
+    const last = this.values.photos.at(-1);
+    const position = last === undefined ? 0 : last.position + 1;
+    this.values = { ...this.values, photos: [...this.values.photos, photo.withPosition(position)] };
   }
 
   // Returns the removed photo so the caller can delete its file.

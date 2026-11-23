@@ -81,8 +81,9 @@ model RoomPhoto {
   room       Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
   storageKey String   @unique
   createdAt  DateTime @default(now()) @db.Timestamptz(3)
+  position   Int
 
-  @@index([roomId])
+  @@index([roomId, position])
 }
 
 model AdditionalService {

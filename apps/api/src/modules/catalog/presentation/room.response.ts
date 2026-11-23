@@ -48,6 +48,6 @@ export class RoomDetailsResponse {
 
   description: string;
 
-  // In upload order.
+  // In the order the manager set; new photos come last.
   photos: RoomPhotoResponse[];
 }

@@ -35,8 +35,8 @@ export abstract class RoomRepository {
   // Writes the room's sale state only, so a concurrent details edit stays.
   abstract saveSaleState(room: Room): Promise<void>;
 
-  // Runs the change on the room under its row lock and stores the photos it added or
-  // removed in the same transaction; throws RoomNotFoundError when the room is missing.
+  // Runs the change on the room under its row lock and stores the photos it added,
+  // removed or moved in the same transaction; throws RoomNotFoundError when the room is missing.
   // The change must not wait on anything outside the database.
   abstract changePhotos<T>(roomId: string, change: (room: Room) => T): Promise<T>;
 }

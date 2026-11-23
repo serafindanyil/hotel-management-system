@@ -2,6 +2,7 @@ export type RoomPhotoValues = {
   id: string;
   storageKey: string;
   createdAt: Date;
+  position: number;
 };
 
 // A stored picture of a room; the file lives in object storage under the key.
@@ -22,5 +23,14 @@ export class RoomPhoto {
 
   get createdAt(): Date {
     return this.values.createdAt;
+  }
+
+  // The place in the room's photo list, counted from 0; gaps are allowed.
+  get position(): number {
+    return this.values.position;
+  }
+
+  withPosition(position: number): RoomPhoto {
+    return new RoomPhoto({ ...this.values, position });
   }
 }

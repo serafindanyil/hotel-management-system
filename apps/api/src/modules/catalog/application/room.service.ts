@@ -89,6 +89,7 @@ export class RoomService {
       id: photoId,
       storageKey: `rooms/${roomId}/${photoId}.${getFileExtension(type)}`,
       createdAt: new Date(),
+      position: 0,
     });
     await this.storage.put(photo.storageKey, upload.bytes, getMimeType(type));
     try {

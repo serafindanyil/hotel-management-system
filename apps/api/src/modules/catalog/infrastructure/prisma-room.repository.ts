@@ -125,11 +125,14 @@ export class PrismaRoomRepository implements RoomRepository {
         include: WITH_PHOTOS,
       });
       const room = toDomain(record);
-      const before = new Set(room.photos.map((photo) => photo.id));
+      const positionsBefore = new Map(room.photos.map((photo) => [photo.id, photo.position]));
       const result = change(room);
       const after = new Set(room.photos.map((photo) => photo.id));
-      const added = room.photos.filter((photo) => !before.has(photo.id));
-      const removedIds = [...before].filter((id) => !after.has(id));
+      const added = room.photos.filter((photo) => !positionsBefore.has(photo.id));
+      const moved = room.photos.filter(
+        (photo) => positionsBefore.has(photo.id) && positionsBefore.get(photo.id) !== photo.position,
+      );
+      const removedIds = [...positionsBefore.keys()].filter((id) => !after.has(id));
       if (removedIds.length > 0) await tx.roomPhoto.deleteMany({ where: { id: { in: removedIds } } });
       if (added.length > 0) {
         await tx.roomPhoto.createMany({
@@ -138,8 +141,12 @@ export class PrismaRoomRepository implements RoomRepository {
             roomId,
             storageKey: photo.storageKey,
             createdAt: photo.createdAt,
+            position: photo.position,
           })),
         });
+      }
+      for (const photo of moved) {
+        await tx.roomPhoto.update({ where: { id: photo.id }, data: { position: photo.position } });
       }
       return result;
     }, PHOTO_TRANSACTION_OPTIONS);
