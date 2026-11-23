@@ -140,6 +140,11 @@ export type UpdateRoomRequest = z.infer<typeof UpdateRoomRequest>;
 export const UploadPhotoRequest = z.object({ file: z.instanceof(File) });
 export type UploadPhotoRequest = z.infer<typeof UploadPhotoRequest>;
 
+export const ReorderPhotosRequest = z.object({
+  photoIds: z.array(z.string().uuid()).min(1).max(10),
+});
+export type ReorderPhotosRequest = z.infer<typeof ReorderPhotosRequest>;
+
 export const ServiceResponse = z.object({
   id: z.string(),
   name: z.string(),
@@ -906,6 +911,24 @@ export const roomPhotosRemoveMutationOptions = () =>
   mutationOptions({
     mutationFn: (input: EndpointInput<typeof roomPhotosRemoveEndpoint>) =>
       callEndpoint(roomPhotosRemoveEndpoint, input),
+  });
+
+const roomPhotosReorderEndpoint = {
+  method: 'put',
+  path: '/api/v1/rooms/:roomId/photos/order',
+  requestFormat: 'json',
+  queryParams: [],
+  input: z.object({ body: ReorderPhotosRequest, roomId: z.string() }),
+  response: z.array(RoomPhotoResponse),
+} satisfies Endpoint;
+
+export const roomPhotosReorder = (...args: EndpointArgs<typeof roomPhotosReorderEndpoint>) =>
+  callEndpoint(roomPhotosReorderEndpoint, ...args);
+
+export const roomPhotosReorderMutationOptions = () =>
+  mutationOptions({
+    mutationFn: (input: EndpointInput<typeof roomPhotosReorderEndpoint>) =>
+      callEndpoint(roomPhotosReorderEndpoint, input),
   });
 
 const roomManagementRestoreEndpoint = {
