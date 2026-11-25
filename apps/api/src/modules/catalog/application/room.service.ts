@@ -1,5 +1,6 @@
 import type { Amenity } from '../domain/amenity.js';
 import type { RoomCategory } from '../domain/room-category.js';
+import type { RoomPhoto } from '../domain/room-photo.js';
 import type { RoomDetailsView, RoomPhotoView } from './room-view.js';
 
 import { randomUUID } from 'node:crypto';
@@ -9,7 +10,6 @@ import { Injectable, Logger } from '@nestjs/common';
 import { PhotoRuleError, RoomNotFoundError } from '../domain/errors.js';
 import { getFileExtension, getMimeType, MAX_PHOTO_BYTES, parsePhotoType } from '../domain/photo-type.js';
 import { Room } from '../domain/room.js';
-import { RoomPhoto } from '../domain/room-photo.js';
 import { RoomRepository } from '../domain/room-repository.js';
 import { PhotoStorage } from './ports/photo-storage.js';
 import { toRoomDetailsView, toRoomPhotoView } from './room-view.js';
@@ -85,17 +85,17 @@ export class RoomService {
     if (type === null) throw new PhotoRuleError('A photo must be a JPEG, PNG or WebP image.');
     if (upload.bytes.byteLength > MAX_PHOTO_BYTES) throw new PhotoRuleError('A photo must be at most 5 MB.');
     const photoId = randomUUID();
-    const photo = RoomPhoto.restore({
+    const draft = {
       id: photoId,
       storageKey: `rooms/${roomId}/${photoId}.${getFileExtension(type)}`,
       createdAt: new Date(),
-      position: 0,
-    });
-    await this.storage.put(photo.storageKey, upload.bytes, getMimeType(type));
+    };
+    await this.storage.put(draft.storageKey, upload.bytes, getMimeType(type));
+    let photo: RoomPhoto;
     try {
-      await this.rooms.changePhotos(roomId, (room) => room.addPhoto(photo));
+      photo = await this.rooms.changePhotos(roomId, (room) => room.addPhoto(draft));
     } catch (error) {
-      await this.deleteFile(photo.storageKey);
+      await this.deleteFile(draft.storageKey);
       throw error;
     }
     this.logger.log({ msg: 'photo added', userId, objectId: roomId, photoId });

@@ -5,6 +5,9 @@ export type RoomPhotoValues = {
   position: number;
 };
 
+// A photo's values before the room gives it a place in its list.
+export type RoomPhotoDraft = Omit<RoomPhotoValues, 'position'>;
+
 // A stored picture of a room; the file lives in object storage under the key.
 export class RoomPhoto {
   private constructor(private readonly values: RoomPhotoValues) {}

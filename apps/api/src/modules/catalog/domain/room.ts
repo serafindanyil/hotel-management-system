@@ -1,10 +1,11 @@
 import type { Money } from '../../../shared/money.js';
 import type { Amenity } from './amenity.js';
 import type { RoomCategory } from './room-category.js';
-import type { RoomPhoto } from './room-photo.js';
+import type { RoomPhotoDraft } from './room-photo.js';
 
 import { PhotoRuleError, PhotosChangedError, RoomPhotoNotFoundError, RoomRuleError } from './errors.js';
 import { AMENITIES } from './amenity.js';
+import { RoomPhoto } from './room-photo.js';
 
 export const MAX_ROOM_PHOTOS = 10;
 
@@ -145,14 +146,15 @@ export class Room {
     this.values = { ...this.values, onSale: true };
   }
 
-  // Adds the photo as the room's last one, whatever position it carries.
-  addPhoto(photo: RoomPhoto): void {
+  // Adds the photo as the room's last one, one place after the highest, and returns it.
+  addPhoto(draft: RoomPhotoDraft): RoomPhoto {
     if (this.values.photos.length >= MAX_ROOM_PHOTOS) {
       throw new PhotoRuleError(`A room holds at most ${MAX_ROOM_PHOTOS} photos.`);
     }
     const last = this.values.photos.at(-1);
-    const position = last === undefined ? 0 : last.position + 1;
-    this.values = { ...this.values, photos: [...this.values.photos, photo.withPosition(position)] };
+    const photo = RoomPhoto.restore({ ...draft, position: last === undefined ? 0 : last.position + 1 });
+    this.values = { ...this.values, photos: [...this.values.photos, photo] };
+    return photo;
   }
 
   // Returns the removed photo so the caller can delete its file.
