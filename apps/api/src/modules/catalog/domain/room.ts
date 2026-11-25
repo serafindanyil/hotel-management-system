@@ -179,10 +179,10 @@ export class Room {
       photoIds.every((id) => known.has(id));
     if (!isSameSet) throw new PhotosChangedError();
     if (photoIds.every((id, index) => current[index]?.id === id)) return false;
-    const byId = new Map(current.map((photo) => [photo.id, photo]));
+    const ordered = [...current].sort((a, b) => photoIds.indexOf(a.id) - photoIds.indexOf(b.id));
     this.values = {
       ...this.values,
-      photos: photoIds.flatMap((id, index) => byId.get(id)?.withPosition(index) ?? []),
+      photos: ordered.map((photo, index) => photo.withPosition(index)),
     };
     return true;
   }

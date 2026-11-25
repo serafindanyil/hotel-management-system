@@ -17,6 +17,6 @@ export class ReorderPhotosRequest {
   @ArrayMinSize(1)
   @ArrayMaxSize(MAX_ROOM_PHOTOS)
   @ArrayUnique()
-  @IsUUID('4', { each: true })
+  @IsUUID('all', { each: true })
   photoIds: string[];
 }
