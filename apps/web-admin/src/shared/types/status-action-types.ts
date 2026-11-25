@@ -11,7 +11,7 @@ export type StatusActionCopy = {
   working: string;
 };
 
-export type StatusActionButtonProps = {
+export type StatusConfirmOptions = {
   isOnSale: boolean;
   subject: string;
   copy: StatusActionCopy;

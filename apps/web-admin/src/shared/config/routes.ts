@@ -1,6 +1,7 @@
 export const ROUTES = {
   home: '/',
   signIn: '/sign-in',
+  forgotPassword: '/forgot-password',
   frontDesk: '/front-desk',
   bookings: '/bookings',
   rooms: '/rooms',
