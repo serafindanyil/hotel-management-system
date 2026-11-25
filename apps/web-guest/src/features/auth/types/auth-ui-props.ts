@@ -22,7 +22,9 @@ export type AuthLinkPromptProps = { prompt: string; label: string; href: string 
 
 export type PasswordResetRequestFormProps = { initialEmail: string };
 
-export type NewPasswordFormProps = { oobCode: string | null };
+export type NewPasswordFormProps = { oobCode: string | null; signInHref: string };
+
+export type BackToSignInLinkProps = { href?: string };
 
 export type ResultPanelIcon = 'mail' | 'check';
 

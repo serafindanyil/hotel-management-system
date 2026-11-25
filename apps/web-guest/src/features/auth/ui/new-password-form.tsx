@@ -3,7 +3,6 @@
 import type { FormEvent } from 'react';
 import type { NewPasswordFormProps } from '../types/auth-ui-props';
 
-import { ROUTES } from '@/shared/config';
 import { Button, LinkButton, PasswordField } from '@/shared/ui';
 
 import { AUTH_FIELD_COPY, NEW_PASSWORD_COPY } from '../config/auth-copy';
@@ -14,7 +13,7 @@ import { BackToSignInLink } from './back-to-sign-in-link';
 import { NewPasswordSkeleton } from './new-password-skeleton';
 import { ResultPanel } from './result-panel';
 
-export const NewPasswordForm = ({ oobCode }: NewPasswordFormProps) => {
+export const NewPasswordForm = ({ oobCode, signInHref }: NewPasswordFormProps) => {
   const { form, state, actions } = useNewPasswordForm({ oobCode });
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>): void => {
@@ -26,7 +25,7 @@ export const NewPasswordForm = ({ oobCode }: NewPasswordFormProps) => {
     return (
       <ResultPanel icon="check" title={NEW_PASSWORD_COPY.doneTitle}>
         <p className="text-body-md text-neutral-400">{NEW_PASSWORD_COPY.doneText}</p>
-        <LinkButton href={ROUTES.signIn} isFullWidth>
+        <LinkButton href={signInHref} isFullWidth>
           {NEW_PASSWORD_COPY.signIn}
         </LinkButton>
       </ResultPanel>
@@ -83,7 +82,7 @@ export const NewPasswordForm = ({ oobCode }: NewPasswordFormProps) => {
       <Button type="submit" isFullWidth disabled={state.isLocked} isLoading={state.isBusy}>
         {state.isBusy ? NEW_PASSWORD_COPY.submitting : NEW_PASSWORD_COPY.submit}
       </Button>
-      <BackToSignInLink />
+      <BackToSignInLink href={signInHref} />
     </form>
   );
 };

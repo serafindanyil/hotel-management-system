@@ -1,3 +1,4 @@
+export { resolveSignInHref } from './lib/resolve-sign-in-href';
 export { parseInitialEmail, parseResetCode } from './lib/reset-link-params';
 export { buildPathWithReturn, parseReturnPath } from './lib/return-path';
 export { watchSession } from './model/session-sync';
