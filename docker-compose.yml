@@ -83,6 +83,7 @@ services:
     restart: unless-stopped
     environment:
       API_INTERNAL_URL: http://api:4000
+      ADMIN_APP_ORIGIN: ${ADMIN_APP_ORIGIN:-http://localhost:3001}
     ports:
       - '127.0.0.1:3000:3000'
     depends_on:

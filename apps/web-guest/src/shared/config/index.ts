@@ -9,4 +9,4 @@ export {
   ROOMS_STALE_TIME_MS,
   SETTINGS_STALE_TIME_MS,
 } from './stale-time';
-export { getServerEnv } from './server-env';
+export { getAdminAppOrigin, getServerEnv } from './server-env';
