@@ -1,0 +1,1 @@
+export const FRONT_DESK_STALE_TIME_MS = 60_000;
