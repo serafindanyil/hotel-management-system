@@ -1,0 +1,7 @@
+export const DATA_TABLE_MIN_PAGE_SIZE = 10;
+
+export const DATA_TABLE_PAGE_SIZES = [DATA_TABLE_MIN_PAGE_SIZE, 20, 25, 30, 40, 50] as const;
+
+export const DATA_TABLE_DEFAULT_PAGE_SIZE = 20;
+
+export const DATA_TABLE_FIRST_PAGE_INDEX = 0;
