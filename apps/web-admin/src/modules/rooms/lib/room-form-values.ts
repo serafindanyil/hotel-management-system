@@ -1,7 +1,9 @@
 import type { CreateRoomRequest, RoomDetailsResponse } from '@/shared/types';
-import type { RoomFormValues } from '../types/room-types';
+import type { Amenity, RoomFormValues } from '../types/room-types';
 
 import { formatPriceInput, parsePriceMinor } from '@/shared/lib';
+
+import { AMENITIES } from '../config/room-labels';
 
 export const ROOM_FORM_DEFAULTS: RoomFormValues = {
   number: '',
@@ -13,13 +15,16 @@ export const ROOM_FORM_DEFAULTS: RoomFormValues = {
   description: '',
 };
 
+export const sortAmenities = (amenities: readonly Amenity[]): Amenity[] =>
+  AMENITIES.filter((amenity) => amenities.includes(amenity));
+
 export const buildRoomFormValues = (room: RoomDetailsResponse): RoomFormValues => ({
   number: room.number,
   category: room.category,
   priceUah: formatPriceInput(room.nightlyPrice.amountMinor),
   capacity: String(room.capacity),
   beds: String(room.beds),
-  amenities: room.amenities,
+  amenities: sortAmenities(room.amenities),
   description: room.description,
 });
 

@@ -7,6 +7,7 @@ import { Checkbox, FieldErrorSlot, Label } from '@/shared/ui';
 
 import { ROOM_FORM_COPY } from '../config/room-copy';
 import { AMENITIES, AMENITY_LABELS } from '../config/room-labels';
+import { sortAmenities } from '../lib/room-form-values';
 
 export const RoomAmenitiesField = ({ value, error, onChange }: RoomAmenitiesFieldProps) => {
   const getFieldControl = useFieldControl();
@@ -14,7 +15,7 @@ export const RoomAmenitiesField = ({ value, error, onChange }: RoomAmenitiesFiel
 
   const handleToggle = (amenity: (typeof AMENITIES)[number], checked: boolean): void => {
     const others = value.filter((item) => item !== amenity);
-    onChange(checked ? [...others, amenity] : others);
+    onChange(sortAmenities(checked ? [...others, amenity] : others));
   };
 
   return (

@@ -1,18 +1,19 @@
 'use client';
 
-import type { RoomEditorProps } from '../types/room-ui-props';
-
 import Link from 'next/link';
 
-import { ROUTES } from '@/shared/config';
-import { ErrorState, LoadingState } from '@/shared/ui';
+import type { RoomEditorProps } from '../types/room-ui-props';
 
-import { ROOM_FORM_COPY, ROOMS_COPY } from '../config/room-copy';
+import { ROUTES } from '@/shared/config';
+import { ErrorState, LoadingState, Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui';
+
+import { ROOM_EDITOR_COPY, ROOM_FORM_COPY, ROOMS_COPY } from '../config/room-copy';
 import { useRoomEditor } from '../model/use-room-editor';
 import { RoomForm } from './room-form';
-import { RoomPhotoManager } from './room-photo-manager';
-import { RoomStatusBadge } from './room-status-badge';
-import { RoomStatusButton } from './room-status-button';
+import { RoomPhotosTab } from './room-photos-tab';
+import { RoomSaleStatusCard } from './room-sale-status-card';
+
+const KEPT_MOUNTED_CLASS = 'data-[state=inactive]:hidden';
 
 export const RoomEditor = ({ roomId }: RoomEditorProps) => {
   const { state, actions } = useRoomEditor(roomId);
@@ -40,13 +41,21 @@ export const RoomEditor = ({ roomId }: RoomEditorProps) => {
   }
 
   return (
-    <div className="grid gap-6">
-      <div className="flex items-center gap-3">
-        <RoomStatusBadge isOnSale={room.onSale} />
-        <RoomStatusButton roomId={room.id} roomNumber={room.number} isOnSale={room.onSale} />
-      </div>
-      <RoomForm key={room.id} room={room} />
-      <RoomPhotoManager roomId={room.id} photos={room.photos} />
-    </div>
+    <Tabs defaultValue="details">
+      <TabsList variant="line" aria-label={ROOM_EDITOR_COPY.tabsLabel}>
+        <TabsTrigger value="details">{ROOM_EDITOR_COPY.details}</TabsTrigger>
+        <TabsTrigger value="photos">{ROOM_EDITOR_COPY.photos}</TabsTrigger>
+        <TabsTrigger value="sale-status">{ROOM_EDITOR_COPY.saleStatus}</TabsTrigger>
+      </TabsList>
+      <TabsContent value="details" forceMount className={KEPT_MOUNTED_CLASS}>
+        <RoomForm key={room.id} room={room} />
+      </TabsContent>
+      <TabsContent value="photos" forceMount className={KEPT_MOUNTED_CLASS}>
+        <RoomPhotosTab key={room.id} room={room} />
+      </TabsContent>
+      <TabsContent value="sale-status">
+        <RoomSaleStatusCard room={room} />
+      </TabsContent>
+    </Tabs>
   );
 };

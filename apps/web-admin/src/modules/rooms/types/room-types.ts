@@ -1,4 +1,4 @@
-import type { FormFailure, RoomSummaryResponse } from '@/shared/types';
+import type { FormFailure, RoomSummaryResponse, UploaderItem } from '@/shared/types';
 
 export type RoomCategory = RoomSummaryResponse['category'];
 
@@ -16,6 +16,20 @@ export type RoomFormValues = {
 
 export type RoomFieldName = keyof RoomFormValues;
 
-export type RoomFieldErrors = Partial<Record<RoomFieldName, string>>;
-
 export type RoomFormFailure = FormFailure<RoomFieldName>;
+
+export type PhotoSaveFailure = {
+  isOk: false;
+  error: unknown;
+  sentLocalIds: string[];
+  lostLocalId: string | undefined;
+  knownIds: string[];
+};
+
+export type PhotoSaveResult = { isOk: true } | PhotoSaveFailure;
+
+export type PendingPhotoReload = {
+  updatedAt: number;
+  items: UploaderItem[];
+  result: PhotoSaveResult;
+};

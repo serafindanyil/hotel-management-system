@@ -3,13 +3,24 @@
 import type { FormEvent } from 'react';
 import type { RoomFormProps } from '../types/room-ui-props';
 
-import { resolveFieldError, useFieldControl } from '@/shared/lib';
-import { Button, Field, FieldErrorSlot, FieldLabel, Input } from '@/shared/ui';
+import { resolveFieldError } from '@/shared/lib';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  FieldSet,
+  SaveButton,
+  SelectField,
+  TextField,
+} from '@/shared/ui';
 
 import { ROOM_FORM_COPY } from '../config/room-copy';
+import { ROOM_CATEGORY_OPTIONS } from '../config/room-labels';
 import { useRoomForm } from '../model/use-room-form';
 import { RoomAmenitiesField } from './room-amenities-field';
-import { RoomCategoryField } from './room-category-field';
 import { RoomDescriptionField } from './room-description-field';
 
 const TEXT_FIELDS = [
@@ -21,9 +32,6 @@ const TEXT_FIELDS = [
 
 export const RoomForm = ({ room }: RoomFormProps) => {
   const { form, state, actions } = useRoomForm({ room });
-  const getFieldControl = useFieldControl();
-  const submitLabel = state.isEdit ? ROOM_FORM_COPY.save : ROOM_FORM_COPY.create;
-  const busyLabel = state.isEdit ? ROOM_FORM_COPY.saving : ROOM_FORM_COPY.creating;
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
@@ -31,79 +39,70 @@ export const RoomForm = ({ room }: RoomFormProps) => {
   };
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="grid max-w-xl gap-1">
-      {TEXT_FIELDS.map(({ name, label, inputMode }) => (
-        <form.Field key={name} name={name}>
-          {(field) => {
-            const error = state.fieldErrors[name] ?? resolveFieldError(field.state.meta);
-            const { id, errorId, control } = getFieldControl(name, { error, isRequired: true });
-
-            return (
-              <Field data-invalid={Boolean(error)} className="gap-2">
-                <FieldLabel htmlFor={id} required>
-                  {label}
-                </FieldLabel>
-                <Input
-                  {...control}
-                  inputMode={inputMode}
-                  name={field.name}
+    <form noValidate onSubmit={handleSubmit} className="max-w-2xl">
+      <Card>
+        <CardHeader>
+          <CardTitle>{ROOM_FORM_COPY.formTitle}</CardTitle>
+          <CardDescription>{ROOM_FORM_COPY.formDescription}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <FieldSet disabled={state.isSubmitting} className="min-w-0 gap-1">
+            {TEXT_FIELDS.map(({ name, label, inputMode }) => (
+              <form.Field key={name} name={name}>
+                {(field) => (
+                  <TextField
+                    label={label}
+                    isRequired
+                    inputMode={inputMode}
+                    name={field.name}
+                    value={field.state.value}
+                    error={state.fieldErrors[name] ?? resolveFieldError(field.state.meta)}
+                    onChange={actions.changeField(name, field.handleChange)}
+                    onBlur={field.handleBlur}
+                  />
+                )}
+              </form.Field>
+            ))}
+            <form.Field name="category">
+              {(field) => (
+                <SelectField
+                  label={ROOM_FORM_COPY.category}
+                  options={ROOM_CATEGORY_OPTIONS}
                   value={field.state.value}
-                  onChange={(event) => {
-                    actions.changeField(name);
-                    field.handleChange(event.target.value);
-                  }}
+                  error={state.fieldErrors.category ?? resolveFieldError(field.state.meta)}
+                  isRequired
+                  onChange={actions.changeField('category', field.handleChange)}
+                />
+              )}
+            </form.Field>
+            <form.Field name="amenities">
+              {(field) => (
+                <RoomAmenitiesField
+                  value={field.state.value}
+                  error={state.fieldErrors.amenities ?? resolveFieldError(field.state.meta)}
+                  onChange={actions.changeField('amenities', field.handleChange)}
+                />
+              )}
+            </form.Field>
+            <form.Field name="description">
+              {(field) => (
+                <RoomDescriptionField
+                  value={field.state.value}
+                  error={state.fieldErrors.description ?? resolveFieldError(field.state.meta)}
+                  isRequired
+                  onChange={actions.changeField('description', field.handleChange)}
                   onBlur={field.handleBlur}
                 />
-                <FieldErrorSlot id={errorId} message={error} />
-              </Field>
-            );
-          }}
-        </form.Field>
-      ))}
-      <form.Field name="category">
-        {(field) => (
-          <RoomCategoryField
-            value={field.state.value}
-            error={state.fieldErrors.category ?? resolveFieldError(field.state.meta)}
-            isRequired
-            onChange={(value) => {
-              actions.changeField('category');
-              field.handleChange(value);
-            }}
-          />
-        )}
-      </form.Field>
-      <form.Field name="amenities">
-        {(field) => (
-          <RoomAmenitiesField
-            value={field.state.value}
-            error={state.fieldErrors.amenities ?? resolveFieldError(field.state.meta)}
-            onChange={(value) => {
-              actions.changeField('amenities');
-              field.handleChange(value);
-            }}
-          />
-        )}
-      </form.Field>
-      <form.Field name="description">
-        {(field) => (
-          <RoomDescriptionField
-            value={field.state.value}
-            error={state.fieldErrors.description ?? resolveFieldError(field.state.meta)}
-            isRequired
-            onChange={(value) => {
-              actions.changeField('description');
-              field.handleChange(value);
-            }}
-            onBlur={field.handleBlur}
-          />
-        )}
-      </form.Field>
-      <div className="mt-3">
-        <Button type="submit" disabled={state.isSubmitDisabled}>
-          {state.isSubmitting ? busyLabel : submitLabel}
-        </Button>
-      </div>
+              )}
+            </form.Field>
+          </FieldSet>
+        </CardContent>
+        <CardFooter>
+          <SaveButton isLoading={state.isSubmitting} disabled={state.isSaveDisabled}>
+            {state.isEdit ? undefined : ROOM_FORM_COPY.create}
+          </SaveButton>
+        </CardFooter>
+      </Card>
     </form>
   );
 };

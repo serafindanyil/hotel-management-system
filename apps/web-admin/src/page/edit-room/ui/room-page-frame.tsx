@@ -1,19 +1,28 @@
-import type { RoomPageFrameProps } from '../types/edit-room-page-props';
-
 import Link from 'next/link';
 
+import type { RoomPageFrameProps } from '../types/edit-room-page-props';
+
+import { ArrowLeftIcon } from 'lucide-react';
+
 import { ROUTES } from '@/shared/config';
+import { Button, PageHeader } from '@/shared/ui';
 
 import { EDIT_ROOM_PAGE_COPY } from '../config/edit-room-page-copy';
 
-export const RoomPageFrame = ({ title, children }: RoomPageFrameProps) => (
+export const RoomPageFrame = ({ title, description, children }: RoomPageFrameProps) => (
   <>
-    <div className="grid gap-2">
-      <Link href={ROUTES.rooms} className="text-sm text-muted-foreground hover:text-foreground">
-        {EDIT_ROOM_PAGE_COPY.backToRooms}
-      </Link>
-      <h1 className="text-2xl font-semibold">{title}</h1>
-    </div>
+    <PageHeader
+      title={title}
+      description={description}
+      actions={
+        <Button asChild variant="outline">
+          <Link href={ROUTES.rooms}>
+            <ArrowLeftIcon />
+            {EDIT_ROOM_PAGE_COPY.backToRooms}
+          </Link>
+        </Button>
+      }
+    />
     {children}
   </>
 );

@@ -16,6 +16,7 @@ export const ROOMS_COPY = {
     status: 'Status',
     actions: 'Actions',
   },
+  tableLabel: 'Rooms',
   edit: 'Edit',
   onSale: 'On sale',
   offSale: 'Off sale',
@@ -25,6 +26,8 @@ export const ROOM_FORM_COPY = {
   createTitle: 'New room',
   editTitle: 'Edit room',
   backToRooms: 'Back to rooms',
+  formTitle: 'Room details',
+  formDescription: 'The number, category, price, capacity, amenities and description.',
   loading: 'Loading the room…',
   notFound: 'This room does not exist.',
   number: 'Number',
@@ -34,10 +37,7 @@ export const ROOM_FORM_COPY = {
   beds: 'Beds',
   amenities: 'Amenities',
   description: 'Description',
-  create: 'Create',
-  creating: 'Creating…',
-  save: 'Save',
-  saving: 'Saving…',
+  create: 'Create room',
 } as const;
 
 export const ROOM_NOTICE_COPY = {
@@ -45,8 +45,7 @@ export const ROOM_NOTICE_COPY = {
   saved: (number: string) => `Room ${number} saved.`,
   withdrawn: (number: string) => `Room ${number} withdrawn.`,
   restored: (number: string) => `Room ${number} back on sale.`,
-  photoUploaded: 'Photo uploaded.',
-  photoRemoved: 'Photo removed.',
+  photosSaved: (number: string) => `Photos of room ${number} saved.`,
 } as const;
 
 export const ROOM_VALIDATION_MESSAGES = {
@@ -63,15 +62,15 @@ export const ROOM_VALIDATION_MESSAGES = {
 
 export const ROOM_STATUS_COPY = {
   withdrawTitle: 'Withdraw this room?',
-  restoreTitle: 'Restore this room?',
+  restoreTitle: 'Return this room to sale?',
   withdrawDescription: (number: string) =>
     `Room ${number} disappears from the guest catalog until you restore it.`,
   restoreDescription: (number: string) => `Room ${number} returns to the guest catalog.`,
   cancel: 'Cancel',
   withdrawLabel: 'Withdraw',
-  restoreLabel: 'Restore',
+  restoreLabel: 'Return to sale',
   withdrawConfirm: 'Withdraw',
-  restoreConfirm: 'Restore',
+  restoreConfirm: 'Return to sale',
   working: 'Working…',
 } as const;
 
@@ -79,17 +78,28 @@ export const ROOM_ERROR_FALLBACK = 'Something went wrong. Please try again.';
 
 export const ROOM_PHOTO_COPY = {
   title: 'Photos',
-  empty: 'This room has no photos yet.',
-  upload: 'Upload a photo',
-  uploading: 'Uploading…',
+  description: 'Drag photos to set their order. Changes apply when you save.',
+  hint: 'Up to 5 MB each · JPEG, PNG or WebP',
+  dropzoneText: 'Drop photos here or',
+  dropzoneAction: 'choose files',
+  dropzoneSuffix: 'to add them',
+  move: 'Move photo',
+  remove: 'Remove photo',
+  previewError: 'The photo could not be shown',
   limitReached: 'A room holds at most 10 photos.',
-  retry: 'Try again',
-  remove: 'Remove',
-  removing: 'Removing…',
-  cancel: 'Cancel',
-  removeTitle: 'Remove this photo?',
-  removeDescription: 'The photo disappears from the room page for guests.',
   tooLarge: 'Choose a photo of at most 5 MB.',
   wrongType: 'Choose a JPEG, PNG or WebP photo.',
-  alt: (position: number) => `Room photo ${position}`,
+  staleSet:
+    "The room's photos changed meanwhile. The latest photos are shown; arrange them and save again.",
+  reloadFailedSaved: 'Saved, but the photos could not be reloaded. Reload the page.',
+  reloadFailed: 'The photos could not be reloaded. Reload the page.',
+  remoteLabel: (position: number) => `Photo ${position}`,
+} as const;
+
+export const ROOM_EDITOR_COPY = {
+  tabsLabel: 'Room sections',
+  details: 'Details',
+  photos: 'Photos',
+  saleStatus: 'Sale status',
+  saleStatusDescription: 'Withdrawn rooms are hidden from the guest catalog.',
 } as const;

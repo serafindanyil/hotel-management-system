@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
-export type RoomPageFrameProps = { title: string; children: ReactNode };
+import type { PageHeading } from '@/shared/types';
+
+export type RoomPageFrameProps = PageHeading & { children: ReactNode };
 
 export type EditRoomPageProps = { roomId: string };
