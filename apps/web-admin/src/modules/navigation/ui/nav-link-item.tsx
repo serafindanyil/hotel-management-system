@@ -1,8 +1,8 @@
 'use client';
 
-import type { NavItemProps } from '../types/navigation-props';
-
 import Link from 'next/link';
+
+import type { NavItemProps } from '../types/navigation-props';
 
 import { SidebarMenuButton, SidebarMenuItem } from '@/shared/ui';
 

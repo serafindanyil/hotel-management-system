@@ -1,4 +1,4 @@
-import type { DetailKind } from '../types/navigation-types';
+import type { DetailKind, DetailPath } from '../types/navigation-types';
 
 import { useQuery } from '@tanstack/react-query';
 
@@ -8,19 +8,17 @@ import { adminRoomQueryOptions } from '@/modules/rooms';
 import { formatDetailLabel } from '../lib/format-detail-label';
 import { matchDetailPath } from '../lib/match-detail-path';
 
-const readValidId = (kind: DetailKind, pathname: string): string => {
-  const detail = matchDetailPath(pathname);
-  return detail?.kind === kind && detail.isValidId ? detail.id : '';
-};
+const readValidId = (kind: DetailKind, detail: DetailPath | null): string =>
+  detail?.kind === kind && detail.isValidId ? detail.id : '';
 
 export const useDetailLabel = (pathname: string): string | undefined => {
   const detail = matchDetailPath(pathname);
   const room = useQuery({
-    ...adminRoomQueryOptions(readValidId('room', pathname)),
+    ...adminRoomQueryOptions(readValidId('room', detail)),
     enabled: false,
   });
   const booking = useQuery({
-    ...bookingDetailsQueryOptions(readValidId('booking', pathname)),
+    ...bookingDetailsQueryOptions(readValidId('booking', detail)),
     enabled: false,
   });
 

@@ -1,8 +1,7 @@
 import type { DetailPath } from '../types/navigation-types';
 
-import { ROUTE_TITLES } from '@/shared/config';
-
 import { DETAIL_ID_PATTERN, DETAIL_KINDS, DETAIL_ROUTE_PATTERN } from '../config/detail-routes';
+import { ROUTE_TITLES } from '../config/route-titles';
 
 export const matchDetailPath = (pathname: string): DetailPath | null => {
   if (ROUTE_TITLES[pathname]) return null;

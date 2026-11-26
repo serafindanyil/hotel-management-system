@@ -19,7 +19,8 @@ import { useDetailLabel } from '../model/use-detail-label';
 
 export const AppBreadcrumbs = () => {
   const pathname = usePathname();
-  const { group, items } = buildBreadcrumbs(pathname, useDetailLabel(pathname));
+  const detailLabel = useDetailLabel(pathname);
+  const { group, items } = buildBreadcrumbs(pathname, detailLabel);
 
   if (!group) return null;
 

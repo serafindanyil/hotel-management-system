@@ -12,6 +12,8 @@ export type NavigationItem = {
 
 export type NavigationGroup = { label: string; items: readonly NavigationItem[] };
 
+export type RouteTitle = { title: string; group: string; href?: string };
+
 export type BreadcrumbItemData = { label: string; href?: string };
 
 export type BreadcrumbTrail = { group: string | null; items: BreadcrumbItemData[] };

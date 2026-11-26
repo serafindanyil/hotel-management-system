@@ -1,6 +1,8 @@
 import type { BreadcrumbItemData, BreadcrumbTrail } from '../types/navigation-types';
 
-import { ROUTE_TITLES, ROUTES } from '@/shared/config';
+import { ROUTES } from '@/shared/config';
+
+import { ROUTE_TITLES } from '../config/route-titles';
 
 type MatchedCrumb = BreadcrumbItemData & { group: string };
 
