@@ -1,20 +1,10 @@
 'use client';
 
-import {
-  ErrorState,
-  LoadingState,
-  Table,
-  TableBody,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/shared/ui';
+import { DataTable, ErrorState, LoadingState } from '@/shared/ui';
 
 import { ROOMS_COPY } from '../config/room-copy';
 import { useRoomsTable } from '../model/use-rooms-table';
-import { RoomTableRow } from './room-table-row';
-
-const COLUMN_LABELS = Object.values(ROOMS_COPY.columns);
+import { ROOM_COLUMNS } from './room-columns';
 
 export const RoomTable = () => {
   const { state, actions } = useRoomsTable();
@@ -29,22 +19,14 @@ export const RoomTable = () => {
       />
     );
   }
-  if (state.rooms.length === 0) return <p className="text-muted-foreground">{ROOMS_COPY.empty}</p>;
 
   return (
-    <Table>
-      <TableHeader>
-        <TableRow>
-          {COLUMN_LABELS.map((label) => (
-            <TableHead key={label}>{label}</TableHead>
-          ))}
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {state.rooms.map((room) => (
-          <RoomTableRow key={room.id} room={room} />
-        ))}
-      </TableBody>
-    </Table>
+    <DataTable
+      data={state.rooms}
+      columns={ROOM_COLUMNS}
+      emptyLabel={ROOMS_COPY.empty}
+      ariaLabel={ROOMS_COPY.tableLabel}
+      getRowId={(room) => room.id}
+    />
   );
 };
