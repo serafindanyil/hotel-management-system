@@ -1,25 +1,23 @@
+'use client';
+
 import type { FrontDeskTableProps } from '../types/front-desk-ui-props';
 
-import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/shared/ui';
+import { useMemo } from 'react';
 
-import { FRONT_DESK_COPY } from '../config/front-desk-copy';
-import { FrontDeskRow } from './front-desk-row';
+import { DataTable } from '@/shared/ui';
 
-const COLUMN_LABELS = Object.values(FRONT_DESK_COPY.columns);
+import { buildFrontDeskColumns } from './front-desk-columns';
 
-export const FrontDeskTable = ({ bookings, actions }: FrontDeskTableProps) => (
-  <Table>
-    <TableHeader>
-      <TableRow>
-        {COLUMN_LABELS.map((label) => (
-          <TableHead key={label}>{label}</TableHead>
-        ))}
-      </TableRow>
-    </TableHeader>
-    <TableBody>
-      {bookings.map((booking) => (
-        <FrontDeskRow key={booking.id} booking={booking} actions={actions} />
-      ))}
-    </TableBody>
-  </Table>
-);
+export const FrontDeskTable = ({ bookings, actions, heading, emptyLabel }: FrontDeskTableProps) => {
+  const columns = useMemo(() => buildFrontDeskColumns(actions), [actions]);
+
+  return (
+    <DataTable
+      data={bookings}
+      columns={columns}
+      emptyLabel={emptyLabel}
+      ariaLabel={heading}
+      getRowId={(booking) => booking.id}
+    />
+  );
+};

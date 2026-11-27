@@ -25,7 +25,7 @@ export const FrontDeskDateField = ({ date, onChange }: FrontDeskDateFieldProps) 
   };
 
   return (
-    <div className="grid max-w-xs gap-2">
+    <div className="grid gap-2">
       <Label htmlFor={DATE_INPUT_ID}>{FRONT_DESK_COPY.dateLabel}</Label>
       <Input
         id={DATE_INPUT_ID}

@@ -2,8 +2,6 @@ import type { BookingAction, BookingStatus } from '../types/front-desk-types';
 
 import { CONFIRM_ENDED_STAY_COPY } from './front-desk-copy';
 
-export const FRONT_DESK_STALE_TIME_MS = 60_000;
-
 export const FRONT_DESK_DATE_PARAM = 'date';
 
 export const ACTION_TARGET_STATUS = {

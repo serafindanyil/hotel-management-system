@@ -27,3 +27,13 @@ export type BookingActionCopy = {
 
 export type BookingActionOutcome =
   { kind: 'done' } | { kind: 'changed'; message: string } | { kind: 'failed'; message: string };
+
+export type BuildBookingConfirmOptions = {
+  booking: FrontDeskBooking;
+  action: BookingAction;
+  state: { openAction: BookingAction | null; isPending: boolean };
+  actions: {
+    openChange: (action: BookingAction, open: boolean) => void;
+    confirm: (action: BookingAction) => void;
+  };
+};

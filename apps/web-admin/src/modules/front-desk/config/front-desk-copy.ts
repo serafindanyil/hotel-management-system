@@ -6,6 +6,7 @@ export const FRONT_DESK_COPY = {
   retry: 'Try again',
   dateLabel: 'Show bookings ending after',
   noGuest: '—',
+  viewDetails: 'View details',
   nowStatus: (statusLabel: string) => `This booking is now ${statusLabel}`,
   stay: ({ checkIn, checkOut, nights }: { checkIn: string; checkOut: string; nights: number }) =>
     `${checkIn} → ${checkOut} (${nights} ${nights === 1 ? 'night' : 'nights'})`,
@@ -33,7 +34,7 @@ export const FRONT_DESK_COPY = {
 } as const;
 
 export const FRONT_DESK_DIALOG_COPY = {
-  dismiss: 'Close',
+  dismiss: 'Back',
   working: 'Working…',
 } as const;
 

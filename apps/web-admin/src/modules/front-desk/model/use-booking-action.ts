@@ -17,47 +17,45 @@ const BOOKING_ACTION_CALLS = {
   checkOut: bookingsCheckOut,
 } as const satisfies Record<BookingAction, unknown>;
 
-type UseBookingActionOptions = { bookingId: string; action: BookingAction };
-
-export const useBookingAction = ({ bookingId, action }: UseBookingActionOptions) => {
+export const useBookingAction = (bookingId: string) => {
   const queryClient = useQueryClient();
-  const [isOpen, setIsOpen] = useState(false);
+  const [openAction, setOpenAction] = useState<BookingAction | null>(null);
 
   const finish = async (): Promise<void> => {
     await invalidateFrontDeskQueries(queryClient);
-    setIsOpen(false);
+    setOpenAction(null);
   };
 
-  const handleSuccess = async (): Promise<void> => {
+  const handleSuccess = async (action: BookingAction): Promise<void> => {
     notifySuccess(BOOKING_ACTION_COPY[action].done);
     await finish();
   };
 
-  const handleError = async (error: unknown): Promise<void> => {
+  const handleError = async (error: unknown, action: BookingAction): Promise<void> => {
     const outcome = resolveBookingActionOutcome(error, action);
-    if (outcome.kind === 'done') return handleSuccess();
+    if (outcome.kind === 'done') return handleSuccess(action);
     notifyError(outcome.message);
     if (outcome.kind === 'changed') await finish();
   };
 
   const mutation = useMutation({
-    mutationFn: () => BOOKING_ACTION_CALLS[action]({ bookingId }),
-    onSuccess: handleSuccess,
+    mutationFn: (action: BookingAction) => BOOKING_ACTION_CALLS[action]({ bookingId }),
+    onSuccess: (_result, action) => handleSuccess(action),
     onError: handleError,
   });
 
-  const handleOpenChange = (open: boolean): void => {
+  const handleOpenChange = (action: BookingAction, open: boolean): void => {
     if (mutation.isPending) return;
     mutation.reset();
-    setIsOpen(open);
+    setOpenAction(open ? action : null);
   };
 
-  const handleConfirm = (): void => {
-    mutation.mutate();
+  const handleConfirm = (action: BookingAction): void => {
+    mutation.mutate(action);
   };
 
   return {
-    state: { isOpen, isPending: mutation.isPending },
+    state: { openAction, isPending: mutation.isPending },
     actions: { openChange: handleOpenChange, confirm: handleConfirm },
   };
 };

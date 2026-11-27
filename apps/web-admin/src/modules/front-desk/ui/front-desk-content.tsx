@@ -18,11 +18,11 @@ export const FrontDeskContent = ({ status, lists, onRetry }: FrontDeskContentPro
     return status === 'error' ? errorState : <LoadingState label={FRONT_DESK_COPY.loading} />;
   }
   return (
-    <div className="grid gap-8">
+    <>
       {status === 'error' && errorState}
       {FRONT_DESK_SECTIONS.map((section) => (
         <FrontDeskSectionView key={section.key} section={section} bookings={lists[section.key]} />
       ))}
-    </div>
+    </>
   );
 };
