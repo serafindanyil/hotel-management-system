@@ -28,10 +28,10 @@ export const BookingDetails = ({ bookingId }: BookingDetailsProps) => {
   }
 
   return (
-    <div className="grid gap-6">
+    <>
       <BookingDetailsCard booking={booking} />
       <BookingServicesTable services={booking.services} />
       <BookingHistoryTable history={booking.history} />
-    </div>
+    </>
   );
 };

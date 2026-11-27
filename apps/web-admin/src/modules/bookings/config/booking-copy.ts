@@ -11,6 +11,7 @@ export const BOOKING_DETAILS_COPY = {
   notFound: 'Booking not found',
   noValue: '—',
   noServices: 'No extra services',
+  noHistory: 'No history yet',
   servicesHeading: 'Services',
   historyHeading: 'History',
   nights: (count: number) => `${count} ${count === 1 ? 'night' : 'nights'}`,
