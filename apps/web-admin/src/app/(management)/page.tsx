@@ -1,7 +1,3 @@
-import { redirect } from 'next/navigation';
+import { DashboardPage } from '@/page/dashboard';
 
-import { ROUTES } from '@/shared/config';
-
-const ManagementHomeRoute = () => redirect(ROUTES.frontDesk);
-
-export default ManagementHomeRoute;
+export default DashboardPage;
