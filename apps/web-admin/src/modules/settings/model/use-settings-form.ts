@@ -1,15 +1,18 @@
-import type {
-  SettingsFieldName,
-  SettingsFormFailure,
-  SettingsFormValues,
-} from '../types/settings-types';
+import type { SettingsFieldName, SettingsFormValues } from '../types/settings-types';
 import type { SettingsFormFieldsProps } from '../types/settings-ui-props';
 
-import { useForm, useStore } from '@tanstack/react-form';
+import { useForm } from '@tanstack/react-form';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
 
-import { notifyError, notifySuccess, removeFieldError, useSchemaValid } from '@/shared/lib';
+import {
+  notifyLoading,
+  notifySuccess,
+  submitOnce,
+  useFormFailure,
+  useSaveGate,
+  validateWith,
+} from '@/shared/lib';
+import { SAVE_COPY } from '@/shared/config';
 import { settingsSaveMutationOptions } from '@/shared/types';
 
 import { SETTINGS_COPY } from '../config/settings-copy';
@@ -18,57 +21,40 @@ import { SETTINGS_FORM_SCHEMA } from '../lib/settings-form-schema';
 import { buildSettingsFormValues, buildSettingsRequest } from '../lib/settings-form-values';
 import { invalidateSettingsQueries } from './settings-queries';
 
-const EMPTY_FAILURE: SettingsFormFailure = { fieldErrors: {} };
-
 export const useSettingsForm = ({ settings }: SettingsFormFieldsProps) => {
   const queryClient = useQueryClient();
-  const [failure, setFailure] = useState<SettingsFormFailure>(EMPTY_FAILURE);
+  const failure = useFormFailure<SettingsFieldName>();
   const saveSettings = useMutation(settingsSaveMutationOptions());
 
-  const applyFailure = (next: SettingsFormFailure): void => {
-    setFailure({ fieldErrors: next.fieldErrors });
-    if (next.message) notifyError(next.message);
-  };
-
   const submitValues = async (values: SettingsFormValues): Promise<void> => {
-    setFailure(EMPTY_FAILURE);
+    failure.clearFailure();
+    const toastId = notifyLoading(SAVE_COPY.saving);
     try {
       await saveSettings.mutateAsync({ body: buildSettingsRequest(values) });
       await invalidateSettingsQueries(queryClient);
       form.reset(values);
-      notifySuccess(SETTINGS_COPY.saved);
+      notifySuccess(SETTINGS_COPY.saved, toastId);
     } catch (error) {
-      applyFailure(mapSettingsError(error));
+      failure.applyFailure(mapSettingsError(error), toastId);
     }
   };
 
   const form = useForm({
     defaultValues: buildSettingsFormValues(settings),
-    validators: {
-      onChange: SETTINGS_FORM_SCHEMA,
-      onBlur: SETTINGS_FORM_SCHEMA,
-      onSubmit: SETTINGS_FORM_SCHEMA,
-    },
+    validators: validateWith(SETTINGS_FORM_SCHEMA),
     onSubmit: ({ value }) => submitValues(value),
   });
-  const isSubmitting = useStore(form.store, (state) => state.isSubmitting);
-  const isSchemaValid = useSchemaValid(form.store, SETTINGS_FORM_SCHEMA);
+  const { isSubmitting, isSaveDisabled } = useSaveGate(form.store, SETTINGS_FORM_SCHEMA);
 
-  const handleSubmit = (): void => {
-    if (!isSubmitting) void form.handleSubmit();
-  };
-
-  const handleFieldChange = (name: SettingsFieldName): void => {
-    setFailure((current) => removeFieldError(current, name));
-  };
+  const handleSubmit = (): void => submitOnce(form);
 
   return {
     form,
     state: {
       isSubmitting,
-      isSubmitDisabled: isSubmitting || !isSchemaValid,
+      isSaveDisabled,
       fieldErrors: failure.fieldErrors,
     },
-    actions: { submit: handleSubmit, changeField: handleFieldChange },
+    actions: { submit: handleSubmit, changeField: failure.bindFieldChange },
   };
 };

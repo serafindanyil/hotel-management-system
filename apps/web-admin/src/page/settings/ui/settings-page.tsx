@@ -1,10 +1,11 @@
 import { SettingsForm } from '@/modules/settings';
+import { PageHeader } from '@/shared/ui';
 
 import { SETTINGS_PAGE_COPY } from '../config/settings-page-copy';
 
 export const SettingsPage = () => (
   <>
-    <h1 className="text-2xl font-semibold">{SETTINGS_PAGE_COPY.title}</h1>
+    <PageHeader title={SETTINGS_PAGE_COPY.title} description={SETTINGS_PAGE_COPY.description} />
     <SettingsForm />
   </>
 );
