@@ -1,29 +1,38 @@
+import type { ColumnDef } from '@tanstack/react-table';
+import type { PopularityRow } from '../types/report-types';
 import type { PopularityTableProps } from '../types/report-ui-props';
 
 import { ROOM_CATEGORY_LABELS } from '@/shared/config';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui';
+import { DataTable, sortableHeader } from '@/shared/ui';
 
 import { REPORTS_COPY } from '../config/reports-copy';
 
-const { columns } = REPORTS_COPY.popularity;
+const { columns, tableHeading, empty } = REPORTS_COPY.popularity;
+
+const POPULARITY_COLUMNS: ColumnDef<PopularityRow>[] = [
+  {
+    id: 'category',
+    accessorFn: (row) => ROOM_CATEGORY_LABELS[row.category],
+    ...sortableHeader(columns.category),
+  },
+  {
+    id: 'bookings',
+    accessorFn: (row) => row.bookings,
+    ...sortableHeader(columns.bookings),
+  },
+  {
+    id: 'nights',
+    accessorFn: (row) => row.nights,
+    ...sortableHeader(columns.nights),
+  },
+];
 
 export const PopularityTable = ({ rows }: PopularityTableProps) => (
-  <Table>
-    <TableHeader>
-      <TableRow>
-        <TableHead>{columns.category}</TableHead>
-        <TableHead>{columns.bookings}</TableHead>
-        <TableHead>{columns.nights}</TableHead>
-      </TableRow>
-    </TableHeader>
-    <TableBody>
-      {rows.map((row) => (
-        <TableRow key={row.category}>
-          <TableCell>{ROOM_CATEGORY_LABELS[row.category]}</TableCell>
-          <TableCell>{row.bookings}</TableCell>
-          <TableCell>{row.nights}</TableCell>
-        </TableRow>
-      ))}
-    </TableBody>
-  </Table>
+  <DataTable
+    data={rows}
+    columns={POPULARITY_COLUMNS}
+    emptyLabel={empty}
+    ariaLabel={tableHeading}
+    getRowId={(row) => row.category}
+  />
 );

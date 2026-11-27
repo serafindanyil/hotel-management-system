@@ -11,6 +11,8 @@ export type ParamSource = { get: (name: string) => string | null };
 
 export type OccupancyReport = OccupancyReportResponse;
 
+export type OccupancyDay = OccupancyReportResponse['byDay'][number];
+
 export type PopularityRow = CategoryPopularityResponse;
 
 export type RevenueMonth = MonthlyRevenueResponse;
@@ -20,6 +22,7 @@ export type RegularClient = RegularClientResponse;
 export type ReportStatus<TReport> = {
   report: TReport | undefined;
   isLoading: boolean;
+  isRefreshing: boolean;
   hasFailed: boolean;
 };
 

@@ -2,61 +2,56 @@
 
 import type { ChartConfig } from '@/shared/ui/chart';
 
-import type { PopularityChartProps } from '../types/report-ui-props';
+import type { BarChartTooltipItem, PopularityChartProps } from '../types/report-ui-props';
 
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
+import { Cell } from 'recharts';
 
 import { ROOM_CATEGORY_LABELS } from '@/shared/config';
-import { cn } from '@/shared/lib';
-// Imported from the file, not the shared/ui barrel, so Recharts stays out of pages that use the barrel.
-import {
-  ChartContainer,
-  ChartLegend,
-  ChartLegendContent,
-  ChartTooltip,
-  ChartTooltipContent,
-} from '@/shared/ui/chart';
 
-import {
-  BAR_RADIUS,
-  CHART_HEIGHT_CLASS,
-  CHART_MARGIN,
-  CHART_TICK_MARGIN,
-  MIN_POPULARITY_AXIS_MAX,
-} from '../config/report-rules';
+import { CHART_COLOR_COUNT, MIN_POPULARITY_AXIS_MAX } from '../config/report-rules';
 import { REPORTS_COPY } from '../config/reports-copy';
+import { BarReportChart } from './bar-report-chart';
+
+const { popularity: copy } = REPORTS_COPY;
 
 const CHART_CONFIG = {
-  bookings: { label: REPORTS_COPY.popularity.bookingsLabel, color: 'var(--chart-2)' },
-  nights: { label: REPORTS_COPY.popularity.nightsLabel, color: 'var(--chart-4)' },
+  bookings: { label: copy.bookingsLabel, color: 'var(--chart-1)' },
 } satisfies ChartConfig;
 
-export const PopularityChart = ({ rows }: PopularityChartProps) => {
-  const data = rows.map((row) => ({
+const pickCategoryColor = (index: number): string =>
+  `var(--chart-${(index % CHART_COLOR_COUNT) + 1})`;
+
+const getTooltipRow = (value: unknown, item: BarChartTooltipItem) => ({
+  color: item.payload?.fill,
+  value: String(value),
+});
+
+export const PopularityChart = ({ rows, isRefreshing }: PopularityChartProps) => {
+  const data = rows.map((row, index) => ({
     category: ROOM_CATEGORY_LABELS[row.category],
     bookings: row.bookings,
-    nights: row.nights,
+    fill: pickCategoryColor(index),
   }));
 
   return (
-    <ChartContainer
+    <BarReportChart
+      card={{
+        title: copy.chartTitle,
+        description: copy.chartDescription,
+        ariaLabel: copy.chartLabel,
+        isRefreshing,
+        emptyMessage: rows.every((row) => row.bookings === 0 && row.nights === 0)
+          ? copy.empty
+          : undefined,
+      }}
+      series={{ data, categoryKey: 'category', valueKey: 'bookings', label: copy.bookingsLabel }}
+      axis={{ minMax: MIN_POPULARITY_AXIS_MAX }}
       config={CHART_CONFIG}
-      role="img"
-      aria-label={REPORTS_COPY.popularity.chartLabel}
-      className={cn(CHART_HEIGHT_CLASS, 'w-full')}
+      getTooltipRow={getTooltipRow}
     >
-      <BarChart data={data} margin={CHART_MARGIN}>
-        <CartesianGrid vertical={false} />
-        <XAxis dataKey="category" tickMargin={CHART_TICK_MARGIN} />
-        <YAxis
-          allowDecimals={false}
-          domain={[0, (max: number) => Math.max(max, MIN_POPULARITY_AXIS_MAX)]}
-        />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <ChartLegend content={<ChartLegendContent />} />
-        <Bar dataKey="bookings" fill="var(--color-bookings)" radius={BAR_RADIUS} />
-        <Bar dataKey="nights" fill="var(--color-nights)" radius={BAR_RADIUS} />
-      </BarChart>
-    </ChartContainer>
+      {data.map((entry) => (
+        <Cell key={entry.category} fill={entry.fill} />
+      ))}
+    </BarReportChart>
   );
 };

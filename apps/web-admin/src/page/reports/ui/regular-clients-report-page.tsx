@@ -1,10 +1,12 @@
-import { Suspense } from 'react';
+import { RegularClientsReportView } from '@/modules/reports';
 
-import { REPORTS_COPY, RegularClientsReportView } from '@/modules/reports';
-import { LoadingState } from '@/shared/ui';
+import { REPORTS_PAGE_COPY } from '../config/reports-page-copy';
+import { ReportPageFrame } from './report-page-frame';
+
+const HEADING = REPORTS_PAGE_COPY.regularClients;
 
 export const RegularClientsReportPage = () => (
-  <Suspense fallback={<LoadingState label={REPORTS_COPY.loading} />}>
-    <RegularClientsReportView />
-  </Suspense>
+  <ReportPageFrame heading={HEADING}>
+    <RegularClientsReportView heading={HEADING} />
+  </ReportPageFrame>
 );

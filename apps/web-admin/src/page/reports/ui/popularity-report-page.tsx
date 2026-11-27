@@ -1,10 +1,12 @@
-import { Suspense } from 'react';
+import { PopularityReportView } from '@/modules/reports';
 
-import { PopularityReportView, REPORTS_COPY } from '@/modules/reports';
-import { LoadingState } from '@/shared/ui';
+import { REPORTS_PAGE_COPY } from '../config/reports-page-copy';
+import { ReportPageFrame } from './report-page-frame';
+
+const HEADING = REPORTS_PAGE_COPY.popularity;
 
 export const PopularityReportPage = () => (
-  <Suspense fallback={<LoadingState label={REPORTS_COPY.loading} />}>
-    <PopularityReportView />
-  </Suspense>
+  <ReportPageFrame heading={HEADING}>
+    <PopularityReportView heading={HEADING} />
+  </ReportPageFrame>
 );

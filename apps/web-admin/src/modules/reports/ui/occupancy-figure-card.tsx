@@ -1,9 +1,9 @@
 import type { OccupancyFigureCardProps } from '../types/report-ui-props';
 
+import { formatRate } from '@/shared/lib';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui';
 
 import { REPORTS_COPY } from '../config/reports-copy';
-import { formatRate } from '../lib/format-rate';
 
 export const OccupancyFigureCard = ({ title, rate, held, offered }: OccupancyFigureCardProps) => (
   <Card className="gap-3 py-4">

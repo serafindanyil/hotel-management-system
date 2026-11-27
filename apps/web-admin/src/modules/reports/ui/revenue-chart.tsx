@@ -1,54 +1,58 @@
-'use client';
-
 import type { ChartConfig } from '@/shared/ui/chart';
 
-import type { RevenueChartProps } from '../types/report-ui-props';
+import type { BarChartTooltipItem, RevenueChartProps } from '../types/report-ui-props';
 
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
-
-import { cn, KOPIYKAS_PER_UAH } from '@/shared/lib';
-// Imported from the file, not the shared/ui barrel, so Recharts stays out of pages that use the barrel.
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/shared/ui/chart';
+import { formatMoney, KOPIYKAS_PER_UAH } from '@/shared/lib';
 
 import {
-  BAR_RADIUS,
-  CHART_HEIGHT_CLASS,
-  CHART_MARGIN,
-  CHART_TICK_MARGIN,
   MIN_REVENUE_AXIS_MAX_UAH,
+  MONTH_ABBREVIATION_LENGTH,
   REVENUE_AXIS_WIDTH,
 } from '../config/report-rules';
 import { REPORTS_COPY } from '../config/reports-copy';
-import { formatMonthName } from '../lib/format-month-name';
+import { formatMonthLongName } from '../lib/format-month-name';
+import { BarReportChart } from './bar-report-chart';
+
+const { revenue: copy } = REPORTS_COPY;
 
 const CHART_CONFIG = {
-  revenue: { label: REPORTS_COPY.revenue.seriesLabel, color: 'var(--chart-3)' },
+  revenue: { label: copy.seriesLabel, color: 'var(--chart-2)' },
 } satisfies ChartConfig;
 
-export const RevenueChart = ({ months }: RevenueChartProps) => {
+const formatTick = (value: string): string => value.slice(0, MONTH_ABBREVIATION_LENGTH);
+
+const getTooltipRow = (value: unknown, item: BarChartTooltipItem) => ({
+  color: item.color,
+  value: formatMoney(Math.round(Number(value) * KOPIYKAS_PER_UAH)),
+});
+
+export const RevenueChart = ({ months, isRefreshing }: RevenueChartProps) => {
   const data = months.map((entry) => ({
-    month: formatMonthName(entry.month),
+    month: formatMonthLongName(entry.month),
     revenue: entry.revenue.amountMinor / KOPIYKAS_PER_UAH,
   }));
 
   return (
-    <ChartContainer
+    <BarReportChart
+      card={{
+        title: copy.chartTitle,
+        description: copy.chartDescription,
+        ariaLabel: copy.chartLabel,
+        isRefreshing,
+        emptyMessage: months.every((entry) => entry.revenue.amountMinor === 0)
+          ? copy.empty
+          : undefined,
+      }}
+      series={{
+        data,
+        categoryKey: 'month',
+        valueKey: 'revenue',
+        label: copy.seriesLabel,
+        fill: 'var(--color-revenue)',
+      }}
+      axis={{ minMax: MIN_REVENUE_AXIS_MAX_UAH, width: REVENUE_AXIS_WIDTH, formatTick }}
       config={CHART_CONFIG}
-      role="img"
-      aria-label={REPORTS_COPY.revenue.chartLabel}
-      className={cn(CHART_HEIGHT_CLASS, 'w-full')}
-    >
-      <BarChart data={data} margin={CHART_MARGIN}>
-        <CartesianGrid vertical={false} />
-        <XAxis dataKey="month" tickMargin={CHART_TICK_MARGIN} />
-        <YAxis
-          allowDecimals={false}
-          domain={[0, (max: number) => Math.max(max, MIN_REVENUE_AXIS_MAX_UAH)]}
-          width={REVENUE_AXIS_WIDTH}
-        />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <Bar dataKey="revenue" fill="var(--color-revenue)" radius={BAR_RADIUS} />
-      </BarChart>
-    </ChartContainer>
+      getTooltipRow={getTooltipRow}
+    />
   );
 };

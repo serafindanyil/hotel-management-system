@@ -1,31 +1,44 @@
+import type { ColumnDef } from '@tanstack/react-table';
+import type { OccupancyDay } from '../types/report-types';
 import type { OccupancyDaysProps } from '../types/report-ui-props';
 
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui';
+import { formatRate } from '@/shared/lib';
+import { DataTable, sortableHeader } from '@/shared/ui';
 
 import { REPORTS_COPY } from '../config/reports-copy';
-import { formatRate } from '../lib/format-rate';
 
-const { columns } = REPORTS_COPY.occupancy;
+const { columns, tableHeading, empty } = REPORTS_COPY.occupancy;
+
+const DAY_COLUMNS: ColumnDef<OccupancyDay>[] = [
+  {
+    id: 'date',
+    accessorFn: (day) => day.date,
+    ...sortableHeader(columns.date),
+  },
+  {
+    id: 'held',
+    accessorFn: (day) => day.roomNightsHeld,
+    ...sortableHeader(columns.held),
+  },
+  {
+    id: 'offered',
+    accessorFn: (day) => day.roomNightsOffered,
+    ...sortableHeader(columns.offered),
+  },
+  {
+    id: 'rate',
+    accessorFn: (day) => day.rate,
+    ...sortableHeader(columns.rate),
+    cell: ({ row }) => formatRate(row.original.rate),
+  },
+];
 
 export const OccupancyDayTable = ({ days }: OccupancyDaysProps) => (
-  <Table>
-    <TableHeader>
-      <TableRow>
-        <TableHead>{columns.date}</TableHead>
-        <TableHead>{columns.held}</TableHead>
-        <TableHead>{columns.offered}</TableHead>
-        <TableHead>{columns.rate}</TableHead>
-      </TableRow>
-    </TableHeader>
-    <TableBody>
-      {days.map((day) => (
-        <TableRow key={day.date}>
-          <TableCell>{day.date}</TableCell>
-          <TableCell>{day.roomNightsHeld}</TableCell>
-          <TableCell>{day.roomNightsOffered}</TableCell>
-          <TableCell>{formatRate(day.rate)}</TableCell>
-        </TableRow>
-      ))}
-    </TableBody>
-  </Table>
+  <DataTable
+    data={days}
+    columns={DAY_COLUMNS}
+    emptyLabel={empty}
+    ariaLabel={tableHeading}
+    getRowId={(day) => day.date}
+  />
 );

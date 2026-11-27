@@ -1,10 +1,12 @@
-import { Suspense } from 'react';
+import { OccupancyReportView } from '@/modules/reports';
 
-import { OccupancyReportView, REPORTS_COPY } from '@/modules/reports';
-import { LoadingState } from '@/shared/ui';
+import { REPORTS_PAGE_COPY } from '../config/reports-page-copy';
+import { ReportPageFrame } from './report-page-frame';
+
+const HEADING = REPORTS_PAGE_COPY.occupancy;
 
 export const OccupancyReportPage = () => (
-  <Suspense fallback={<LoadingState label={REPORTS_COPY.loading} />}>
-    <OccupancyReportView />
-  </Suspense>
+  <ReportPageFrame heading={HEADING}>
+    <OccupancyReportView heading={HEADING} />
+  </ReportPageFrame>
 );

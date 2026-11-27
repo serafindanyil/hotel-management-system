@@ -2,19 +2,23 @@ import type { RegularClientsActions, RegularClient, ReportStatus } from '../type
 
 import { useQuery } from '@tanstack/react-query';
 
+import { readQueryStatus } from '@/shared/lib';
 import { reportsRegularClientsQueryOptions } from '@/shared/types';
-
-import { readQueryStatus } from './read-query-status';
 
 export const useRegularClientsReport = (): {
   state: ReportStatus<RegularClient[]>;
   actions: RegularClientsActions;
 } => {
   const query = useQuery(reportsRegularClientsQueryOptions({}));
-  const { isLoading, hasFailed, retry } = readQueryStatus(query);
+  const { isLoading, retry } = readQueryStatus([query]);
 
   return {
-    state: { report: query.data, isLoading, hasFailed },
+    state: {
+      report: query.data,
+      isLoading,
+      isRefreshing: query.isPlaceholderData,
+      hasFailed: query.isError,
+    },
     actions: { retry },
   };
 };

@@ -1,16 +1,16 @@
 import type { UseQueryOptions } from '@tanstack/react-query';
 import type { ReportActions, ReportRange, ReportState } from '../types/report-types';
 
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 
 import { ApiError, queryKeys } from '@/shared/api';
+import { readQueryStatus } from '@/shared/lib';
 
 import { RULE_VIOLATION_STATUS } from '../config/report-rules';
 import { buildReportRoute } from '../lib/build-report-route';
 import { parseReportRange } from '../lib/parse-report-range';
-import { readQueryStatus } from './read-query-status';
 
 type ReportQueryKey = ReturnType<typeof queryKeys.endpoint>;
 
@@ -28,8 +28,8 @@ export const useReport = <TReport>(
   const router = useRouter();
   const searchParams = useSearchParams();
   const range = parseReportRange(searchParams);
-  const query = useQuery(buildQuery(range));
-  const { isLoading, hasFailed, retry } = readQueryStatus(query);
+  const query = useQuery({ ...buildQuery(range), placeholderData: keepPreviousData });
+  const { isLoading, retry } = readQueryStatus([query]);
   const [lastLoaded, setLastLoaded] = useState<TReport>();
 
   if (query.data !== undefined && query.data !== lastLoaded) setLastLoaded(query.data);
@@ -45,7 +45,8 @@ export const useReport = <TReport>(
       range,
       report: query.data ?? (rangeError === undefined ? undefined : lastLoaded),
       isLoading,
-      hasFailed: hasFailed && rangeError === undefined,
+      isRefreshing: query.isPlaceholderData,
+      hasFailed: query.isError && rangeError === undefined,
       rangeError,
     },
     actions: { applyRange: handleApplyRange, retry },
