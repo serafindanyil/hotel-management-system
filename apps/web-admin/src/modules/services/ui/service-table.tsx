@@ -1,8 +1,9 @@
 'use client';
 
 import type { ServiceEditorState } from '../types/service-types';
+import type { ServiceTableProps } from '../types/service-ui-props';
 
-import { Button } from '@/shared/ui';
+import { Button, Card, CardContent, PageHeader } from '@/shared/ui';
 
 import { SERVICES_COPY } from '../config/service-copy';
 import { useServicesTable } from '../model/use-services-table';
@@ -17,21 +18,26 @@ const renderEditor = (editor: ServiceEditorState, onClose: () => void) => {
   return null;
 };
 
-export const ServiceTable = () => {
+export const ServiceTable = ({ heading }: ServiceTableProps) => {
   const { state, actions } = useServicesTable();
 
   return (
-    <div className="grid gap-4">
-      <div>
-        <Button onClick={actions.create}>{SERVICES_COPY.newService}</Button>
-      </div>
-      <ServiceTableContent
-        status={state.status}
-        services={state.services}
-        onEdit={actions.edit}
-        onRetry={actions.retry}
+    <>
+      <PageHeader
+        {...heading}
+        actions={<Button onClick={actions.create}>{SERVICES_COPY.newService}</Button>}
       />
+      <Card>
+        <CardContent>
+          <ServiceTableContent
+            status={state.status}
+            services={state.services}
+            onEdit={actions.edit}
+            onRetry={actions.retry}
+          />
+        </CardContent>
+      </Card>
       {renderEditor(state.editor, actions.closeEditor)}
-    </div>
+    </>
   );
 };

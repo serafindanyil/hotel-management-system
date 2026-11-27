@@ -14,6 +14,7 @@ export const SERVICES_COPY = {
     status: 'Status',
     actions: 'Actions',
   },
+  tableLabel: 'Services',
   edit: 'Edit',
   onSale: 'On sale',
   offSale: 'Off sale',
@@ -27,11 +28,7 @@ export const SERVICE_FORM_COPY = {
   kind: 'Type',
   price: 'Price, UAH',
   unit: 'Pricing unit',
-  create: 'Create',
-  creating: 'Creating…',
-  save: 'Save',
-  saving: 'Saving…',
-  cancel: 'Cancel',
+  create: 'Create service',
 } as const;
 
 export const SERVICE_NOTICE_COPY = {
@@ -50,15 +47,15 @@ export const SERVICE_VALIDATION_MESSAGES = {
 
 export const SERVICE_STATUS_COPY = {
   withdrawTitle: 'Withdraw this service?',
-  restoreTitle: 'Restore this service?',
+  restoreTitle: 'Return this service to sale?',
   withdrawDescription: (name: string) =>
     `${name} disappears from the guest catalog until you restore it.`,
   restoreDescription: (name: string) => `${name} returns to the guest catalog.`,
   cancel: 'Cancel',
   withdrawLabel: 'Withdraw',
-  restoreLabel: 'Restore',
+  restoreLabel: 'Return to sale',
   withdrawConfirm: 'Withdraw',
-  restoreConfirm: 'Restore',
+  restoreConfirm: 'Return to sale',
   working: 'Working…',
 } as const;
 

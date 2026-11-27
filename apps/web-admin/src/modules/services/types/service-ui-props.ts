@@ -1,5 +1,4 @@
-import type { ServiceResponse } from '@/shared/types';
-import type { PricingUnit, ServiceKind } from './service-types';
+import type { PageHeading, ServiceResponse } from '@/shared/types';
 
 export type ServiceFormDialogProps = {
   service?: ServiceResponse;
@@ -11,7 +10,7 @@ export type ServiceRowProps = {
   onEdit: (service: ServiceResponse) => void;
 };
 
-export type ServiceStatusButtonProps = {
+export type ServiceStatusTarget = {
   serviceId: string;
   serviceName: string;
   isOnSale: boolean;
@@ -19,26 +18,11 @@ export type ServiceStatusButtonProps = {
 
 export type ServiceStatusBadgeProps = { isOnSale: boolean };
 
-export type ServiceKindFieldProps = {
-  value: ServiceKind;
-  error?: string;
-  isRequired?: boolean;
-  onChange: (value: ServiceKind) => void;
-};
-
-export type ServiceUnitFieldProps = {
-  value: PricingUnit;
-  error?: string;
-  isRequired?: boolean;
-  onChange: (value: PricingUnit) => void;
-};
-
-export type ServiceGridProps = {
+export type ServiceTableContentProps = {
+  status: 'pending' | 'error' | 'success';
   services: ServiceResponse[];
   onEdit: (service: ServiceResponse) => void;
-};
-
-export type ServiceTableContentProps = ServiceGridProps & {
-  status: 'pending' | 'error' | 'success';
   onRetry: () => void;
 };
+
+export type ServiceTableProps = { heading: PageHeading };

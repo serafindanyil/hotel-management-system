@@ -1,17 +1,20 @@
 import type { CreateServiceRequest, ServiceResponse } from '@/shared/types';
-import type {
-  ServiceFieldName,
-  ServiceFormFailure,
-  ServiceFormValues,
-} from '../types/service-types';
+import type { ServiceFieldName, ServiceFormValues } from '../types/service-types';
 import type { ServiceFormDialogProps } from '../types/service-ui-props';
 
-import { useForm, useStore } from '@tanstack/react-form';
+import { useForm } from '@tanstack/react-form';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
 
 import { NetworkError } from '@/shared/api';
-import { notifyError, notifySuccess, removeFieldError, useSchemaValid } from '@/shared/lib';
+import {
+  notifyLoading,
+  notifySuccess,
+  submitOnce,
+  useFormFailure,
+  useSaveGate,
+  validateWith,
+} from '@/shared/lib';
+import { SAVE_COPY } from '@/shared/config';
 import {
   serviceManagementCreateMutationOptions,
   serviceManagementUpdateMutationOptions,
@@ -27,11 +30,9 @@ import {
 } from '../lib/service-form-values';
 import { invalidateServiceQueries } from './service-queries';
 
-const EMPTY_FAILURE: ServiceFormFailure = { fieldErrors: {} };
-
 export const useServiceForm = ({ service, onClose }: ServiceFormDialogProps) => {
   const queryClient = useQueryClient();
-  const [failure, setFailure] = useState<ServiceFormFailure>(EMPTY_FAILURE);
+  const failure = useFormFailure<ServiceFieldName>();
   const createService = useMutation(serviceManagementCreateMutationOptions());
   const updateService = useMutation(serviceManagementUpdateMutationOptions());
 
@@ -40,49 +41,36 @@ export const useServiceForm = ({ service, onClose }: ServiceFormDialogProps) => 
       ? updateService.mutateAsync({ serviceId: service.id, body })
       : createService.mutateAsync({ body });
 
-  const announceSaved = (saved: ServiceResponse): void => {
-    notifySuccess(
-      service ? SERVICE_NOTICE_COPY.saved(saved.name) : SERVICE_NOTICE_COPY.created(saved.name),
-    );
-  };
-
-  const applyFailure = (next: ServiceFormFailure): void => {
-    setFailure({ fieldErrors: next.fieldErrors });
-    if (next.message) notifyError(next.message);
+  const announceSaved = (saved: ServiceResponse, toastId: string | number): void => {
+    const message = service
+      ? SERVICE_NOTICE_COPY.saved(saved.name)
+      : SERVICE_NOTICE_COPY.created(saved.name);
+    notifySuccess(message, toastId);
   };
 
   const submitValues = async (values: ServiceFormValues): Promise<void> => {
-    setFailure(EMPTY_FAILURE);
+    failure.clearFailure();
+    const toastId = notifyLoading(SAVE_COPY.saving);
     try {
       const saved = await saveService(buildServiceRequest(values));
       await invalidateServiceQueries(queryClient);
-      announceSaved(saved);
+      form.reset(buildServiceFormValues(saved));
+      announceSaved(saved, toastId);
       onClose();
     } catch (error) {
       if (error instanceof NetworkError) await invalidateServiceQueries(queryClient);
-      applyFailure(mapServiceError(error));
+      failure.applyFailure(mapServiceError(error), toastId);
     }
   };
 
   const form = useForm({
     defaultValues: service ? buildServiceFormValues(service) : SERVICE_FORM_DEFAULTS,
-    validators: {
-      onChange: SERVICE_FORM_SCHEMA,
-      onBlur: SERVICE_FORM_SCHEMA,
-      onSubmit: SERVICE_FORM_SCHEMA,
-    },
+    validators: validateWith(SERVICE_FORM_SCHEMA),
     onSubmit: ({ value }) => submitValues(value),
   });
-  const isSubmitting = useStore(form.store, (state) => state.isSubmitting);
-  const isSchemaValid = useSchemaValid(form.store, SERVICE_FORM_SCHEMA);
+  const { isSubmitting, isSaveDisabled } = useSaveGate(form.store, SERVICE_FORM_SCHEMA);
 
-  const handleSubmit = (): void => {
-    if (!isSubmitting) void form.handleSubmit();
-  };
-
-  const handleFieldChange = (name: ServiceFieldName): void => {
-    setFailure((current) => removeFieldError(current, name));
-  };
+  const handleSubmit = (): void => submitOnce(form);
 
   const handleOpenChange = (open: boolean): void => {
     if (!open && !isSubmitting) onClose();
@@ -93,9 +81,13 @@ export const useServiceForm = ({ service, onClose }: ServiceFormDialogProps) => 
     state: {
       isEdit: Boolean(service),
       isSubmitting,
-      isSubmitDisabled: isSubmitting || !isSchemaValid,
+      isSaveDisabled,
       fieldErrors: failure.fieldErrors,
     },
-    actions: { submit: handleSubmit, changeField: handleFieldChange, openChange: handleOpenChange },
+    actions: {
+      submit: handleSubmit,
+      changeField: failure.bindFieldChange,
+      openChange: handleOpenChange,
+    },
   };
 };

@@ -1,4 +1,4 @@
-import type { ServiceStatusButtonProps } from '../types/service-ui-props';
+import type { ServiceStatusTarget } from '../types/service-ui-props';
 
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -13,7 +13,7 @@ export const useServiceStatusAction = ({
   serviceId,
   serviceName,
   isOnSale,
-}: Pick<ServiceStatusButtonProps, 'serviceId' | 'serviceName' | 'isOnSale'>) => {
+}: Pick<ServiceStatusTarget, 'serviceId' | 'serviceName' | 'isOnSale'>) => {
   const queryClient = useQueryClient();
 
   return useStatusAction({

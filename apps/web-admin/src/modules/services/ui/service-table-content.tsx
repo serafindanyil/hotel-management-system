@@ -1,9 +1,13 @@
+'use client';
+
 import type { ServiceTableContentProps } from '../types/service-ui-props';
 
-import { ErrorState, LoadingState } from '@/shared/ui';
+import { useMemo } from 'react';
+
+import { DataTable, ErrorState, LoadingState } from '@/shared/ui';
 
 import { SERVICES_COPY } from '../config/service-copy';
-import { ServiceGrid } from './service-grid';
+import { buildServiceColumns } from './service-columns';
 
 export const ServiceTableContent = ({
   status,
@@ -11,6 +15,8 @@ export const ServiceTableContent = ({
   onEdit,
   onRetry,
 }: ServiceTableContentProps) => {
+  const columns = useMemo(() => buildServiceColumns(onEdit), [onEdit]);
+
   if (status === 'pending') return <LoadingState label={SERVICES_COPY.loading} />;
   if (status === 'error') {
     return (
@@ -21,6 +27,13 @@ export const ServiceTableContent = ({
       />
     );
   }
-  if (services.length === 0) return <p className="text-muted-foreground">{SERVICES_COPY.empty}</p>;
-  return <ServiceGrid services={services} onEdit={onEdit} />;
+  return (
+    <DataTable
+      data={services}
+      columns={columns}
+      emptyLabel={SERVICES_COPY.empty}
+      ariaLabel={SERVICES_COPY.tableLabel}
+      getRowId={(service) => service.id}
+    />
+  );
 };
