@@ -20,7 +20,7 @@ export const AccountMenu = () => {
   useDismissMenu({ isOpen: menu.isOpen, rootRef, triggerRef, onClose: menu.close });
 
   return (
-    <div ref={rootRef} className="w-full lg:w-auto">
+    <div ref={rootRef}>
       <button
         ref={triggerRef}
         type="button"
@@ -37,7 +37,7 @@ export const AccountMenu = () => {
         {SITE_HEADER_COPY.accountMenu}
       </button>
       {menu.isOpen && (
-        <ul className="flex flex-col gap-xs border border-neutral-400 bg-neutral-500 p-sm lg:absolute lg:top-full lg:right-margin lg:z-10 lg:mt-px lg:min-w-48">
+        <ul className="flex flex-col gap-xs border border-neutral-400 bg-neutral-500 absolute top-full right-margin z-10 mt-px min-w-48 p-sm">
           {ACCOUNT_MENU_LINKS.map(({ href, label }) => (
             <li key={href}>
               <LinkButton
